@@ -1,5 +1,6 @@
 ---
 name: rites-of-data-harvest
+alias: rites-of-issues-report
 description: Produce a short status report from a task management system via MCP (Linear, Jira, GitHub Issues). Surfaces blocked items, review-ready work, out-of-scope and off-radar issues, and up to three recommended next picks. Use when the user asks for status, standup, triage, "what should I work on", or invokes rites-of-data-harvest.
 ---
 
@@ -21,13 +22,13 @@ Use this skill when the user says "status", "standup", "what's blocked", "what s
 
 ## Report Sections
 
-| Section | Meaning |
-| ------- | ------- |
-| **Blocked** | Cannot proceed — blocking relation, blocked label/state, or explicit dependency in title/description |
-| **Review ready** | Implementation done; waiting on review, QA, or merge |
-| **Out of scope** | Explicitly deferred, canceled, or labeled/named as out of scope / won't do |
+| Section          | Meaning                                                                                                        |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Blocked**      | Cannot proceed — blocking relation, blocked label/state, or explicit dependency in title/description           |
+| **Review ready** | Implementation done; waiting on review, QA, or merge                                                           |
+| **Out of scope** | Explicitly deferred, canceled, or labeled/named as out of scope / won't do                                     |
 | **Out of radar** | Active but neglected — stale updates, no assignee, icebox/radar labels, or outside current cycle with no owner |
-| **Recommended** | Up to three issues to pick up next |
+| **Recommended**  | Up to three issues to pick up next                                                                             |
 
 Classification priority when multiple rules match: Out of scope → Blocked → Review ready → Out of radar → (eligible for Recommended).
 
@@ -45,7 +46,7 @@ Rank by:
 2. In current cycle/sprint over backlog
 3. Most recently updated among ties
 
-Each recommendation is one line: `IDENTIFIER — title — <why now>` where *why now* is brief (priority, cycle, unblocks others, review SLA, etc.).
+Each recommendation is one line: `IDENTIFIER — title — <why now>` where _why now_ is brief (priority, cycle, unblocks others, review SLA, etc.).
 
 ## Output Format
 

@@ -1,5 +1,6 @@
 ---
 name: rites-of-sacred-fabrication
+alias: rites-of-project-creation
 description: Fabricate or update a project-management project from context/foundation/prd.md and roadmap.md via MCP (Linear, Jira, GitHub Projects). Maps PRD entries to project metadata, roadmap streams to milestones, presents an overview for approval, then creates or syncs the project. On update, posts Liturgy of Holy Sustenance audit comments to the project and to linked PRs when a repository MCP is available. Use when the user asks to fabricate a project, sync PRD to Linear/Jira, create milestones from roadmap, or invokes rites-of-sacred-fabrication.
 ---
 
@@ -22,10 +23,10 @@ Use this skill when the user says "fabricate project", "sync PRD to Linear", "cr
 
 ## Mode Detection
 
-| Mode | Signal |
-| ---- | ------ |
+| Mode       | Signal                                                                                                             |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Create** | No existing project matches PRD `project` name (case-insensitive) or user explicitly says "create" / "new project" |
-| **Update** | A project with matching name exists, or user names an existing project ID/name to sync |
+| **Update** | A project with matching name exists, or user names an existing project ID/name to sync                             |
 
 On update, diff artifacts against the last known state:
 
@@ -119,11 +120,11 @@ On **update mode only**, post this exact format (Markdown body) to the project a
 <what changed; why>
 ```
 
-| Field | Rule |
-| ----- | ---- |
-| `<who>` | Current user display name from MCP if available; else `agent` — **uppercase inside brackets** in emitted output |
-| `<when>` | `YYYY-MM-DD` (today) |
-| `<what changed; why>` | One or two sentences from the diff — concrete IDs (`FR-003`, `S-02`, stream B) and rationale from PRD/roadmap |
+| Field                 | Rule                                                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `<who>`               | Current user display name from MCP if available; else `agent` — **uppercase inside brackets** in emitted output |
+| `<when>`              | `YYYY-MM-DD` (today)                                                                                            |
+| `<what changed; why>` | One or two sentences from the diff — concrete IDs (`FR-003`, `S-02`, stream B) and rationale from PRD/roadmap   |
 
 Post the **same body** on project, affected milestones (when supported), and each in-scope PR. Do not paraphrase differently per target.
 

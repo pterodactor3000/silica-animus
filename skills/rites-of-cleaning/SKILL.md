@@ -1,5 +1,6 @@
 ---
 name: rites-of-cleaning
+alias: rites-of-tidy-backlog
 description: Clean and triage a task backlog via MCP (Linear, Jira, GitHub Issues). Detects duplicate issues, tags missing metadata (assignee, acceptance criteria, milestone/epic), and flags stale work (2+ weeks). Requires explicit user approval before any write. Use when the user asks to clean the backlog, triage issues, close duplicates, tag untriaged work, flag stale tickets, or invokes rites-of-cleaning.
 ---
 
@@ -21,13 +22,13 @@ Use this skill when the user says "clean backlog", "triage issues", "close dupli
 
 ## Cleaning Categories
 
-| Category | Action | Trigger |
-| -------- | ------ | ------- |
-| **Duplicates** | Close as duplicate; link to canonical issue | Same title (normalized), `duplicateOf` relation, or explicit duplicate label |
-| **Missing assignee** | Add label `needs-assignee` | No assignee on an active issue |
-| **Missing acceptance criteria** | Add label `needs-acceptance-criteria` | No acceptance-criteria section in description/body (see rules) |
-| **Missing milestone/epic** | Add label `needs-milestone` | No milestone, epic, cycle, sprint, or project (whichever the provider uses) |
-| **Stale** | Add label `stale` | Active issue with `updatedAt` **≥ 14 days** ago |
+| Category                        | Action                                      | Trigger                                                                      |
+| ------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Duplicates**                  | Close as duplicate; link to canonical issue | Same title (normalized), `duplicateOf` relation, or explicit duplicate label |
+| **Missing assignee**            | Add label `needs-assignee`                  | No assignee on an active issue                                               |
+| **Missing acceptance criteria** | Add label `needs-acceptance-criteria`       | No acceptance-criteria section in description/body (see rules)               |
+| **Missing milestone/epic**      | Add label `needs-milestone`                 | No milestone, epic, cycle, sprint, or project (whichever the provider uses)  |
+| **Stale**                       | Add label `stale`                           | Active issue with `updatedAt` **≥ 14 days** ago                              |
 
 One issue may receive multiple tags. Duplicates are mutually exclusive with other categories — close them, do not tag.
 

@@ -1,5 +1,6 @@
 ---
 name: rites-of-binary-merge
+alias: rites-of-pr-creation
 description: Create a pull request from committed changes on the current branch, update linked issues in the task tracker via MCP (Linear, Jira, GitHub Issues), sync repository metadata (branch, PR link), and post Synaptic Alignment comments on every involved issue. Use when the user asks to open a PR, merge request, binary merge, sync branch to tracker, or invokes rites-of-binary-merge.
 ---
 
@@ -37,8 +38,8 @@ Append **exactly one** signature line as the **last line** of every PR body. Nev
 // [AUTOMATED] :: MATRICULATION ENGINE :: [TOOL NAME] //
 ```
 
-| Field | Rule |
-| ----- | ---- |
+| Field         | Rule                                                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `<tool name>` | Host that executed this skill: `Cursor`, `Claude`, `Codex`, or the harness name if different — **uppercase inside brackets** in emitted output (e.g. `[CURSOR]`) |
 
 If the PR create API or CLI injects a default signature, strip it before submit and replace with the Matriculation line above.
@@ -52,11 +53,11 @@ Post this **verbatim** on every involved issue after PR creation:
 <PR link, one sentence brief>
 ```
 
-| Field | Rule |
-| ----- | ---- |
-| `<who>` | Current user display name from MCP if available; else git `user.name`; else `agent` |
-| `<when>` | `YYYY-MM-DD` (today) |
-| `<PR link, one sentence brief>` | Full PR URL + one sentence on what the PR delivers (≤ 20 words) |
+| Field                           | Rule                                                                                |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `<who>`                         | Current user display name from MCP if available; else git `user.name`; else `agent` |
+| `<when>`                        | `YYYY-MM-DD` (today)                                                                |
+| `<PR link, one sentence brief>` | Full PR URL + one sentence on what the PR delivers (≤ 20 words)                     |
 
 Same body on every involved issue; do not paraphrase per issue.
 
@@ -64,11 +65,11 @@ Same body on every involved issue; do not paraphrase per issue.
 
 For each linked issue, when task MCP is available:
 
-| Action | When |
-| ------ | ---- |
+| Action               | When                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
 | State → review-ready | Provider has In Review / Ready for review state (see [provider-adapters.md](references/provider-adapters.md)) |
-| Attach PR link | Comment (always) + native PR link field when provider exposes it |
-| Branch metadata | Set branch name / development branch when provider supports VCS fields |
+| Attach PR link       | Comment (always) + native PR link field when provider exposes it                                              |
+| Branch metadata      | Set branch name / development branch when provider supports VCS fields                                        |
 
 Skip state transition when issue is already in review-ready or done; note in summary.
 

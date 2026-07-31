@@ -1,5 +1,6 @@
 ---
 name: rites-of-diagnostic-interrogation
+alias: rites-of-code-review
 description: Review code changes against team engineering conventions, testing standards and security expectations. Use when reviewing pull requests, examining code changes, or when the user asks for a code review, diagnostic interrogation, or invokes rites-of-diagnostic-interrogation.
 ---
 

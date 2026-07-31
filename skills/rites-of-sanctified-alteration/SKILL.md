@@ -1,5 +1,6 @@
 ---
 name: rites-of-sanctified-alteration
+alias: rites-of-slice-creation
 description: Add a new vertical slice to context/foundation/roadmap.md with acceptance criteria, matching existing slice schema. Shows a roadmap preview and MCP issue-tracker preview, writes the slice on approval, then optionally creates a matching task via MCP (Linear, Jira, GitHub Issues). Issue titles use the // [S-NN]::[change-id] // conventional-commit prefix. Use when the user asks to add a roadmap slice, create a slice, alter the roadmap, or invokes rites-of-sanctified-alteration.
 ---
 
@@ -25,17 +26,17 @@ Use this skill when the user says "add a slice", "new roadmap slice", "create sl
 
 Ask in plain chat (never `AskQuestion` during preview). Minimum before preview:
 
-| Field | Required | Default |
-| ----- | -------- | ------- |
-| Slice title | yes | — |
-| Outcome (`user can …`) | yes | derive from title |
-| Change ID (kebab-case) | yes | propose from title |
-| Acceptance criteria | **yes** | — |
-| PRD refs (`FR-`, `US-`) | yes | warn if absent from PRD |
-| Prerequisites | yes | `—` if none |
-| Status | no | `proposed` |
-| Risk | no | one line from context |
-| Conventional-commit type | no | `feat` unless fix/chore/docs fits |
+| Field                    | Required | Default                           |
+| ------------------------ | -------- | --------------------------------- |
+| Slice title              | yes      | —                                 |
+| Outcome (`user can …`)   | yes      | derive from title                 |
+| Change ID (kebab-case)   | yes      | propose from title                |
+| Acceptance criteria      | **yes**  | —                                 |
+| PRD refs (`FR-`, `US-`)  | yes      | warn if absent from PRD           |
+| Prerequisites            | yes      | `—` if none                       |
+| Status                   | no       | `proposed`                        |
+| Risk                     | no       | one line from context             |
+| Conventional-commit type | no       | `feat` unless fix/chore/docs fits |
 
 Acceptance criteria format — prefer Given/When/Then bullets or a `#### Acceptance Criteria` checklist (≥ 2 items). Stored in the **issue description**, not in the roadmap slice body (schema has no AC field).
 
@@ -47,12 +48,12 @@ Use this prefix **verbatim** on every created issue:
 // [S-NN]::[change-id] // <type>: <description under 10 words>
 ```
 
-| Part | Rule |
-| ---- | ---- |
-| `S-NN` | Assigned slice ID |
-| `change-id` | Kebab-case Change ID from slice |
-| `<type>` | Conventional commit type: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `perf` |
-| `<description>` | Imperative, ≤ 10 words, no trailing period |
+| Part            | Rule                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------ |
+| `S-NN`          | Assigned slice ID                                                                    |
+| `change-id`     | Kebab-case Change ID from slice                                                      |
+| `<type>`        | Conventional commit type: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `perf` |
+| `<description>` | Imperative, ≤ 10 words, no trailing period                                           |
 
 Example: `// [S-04]::dashboard-tile-style // feat: themed header strip on dashboard`
 
