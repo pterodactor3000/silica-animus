@@ -6,6 +6,18 @@ description: Assess an existing codebase for AI-agent readiness across type safe
 
 # Rites of Core Scanning
 
+## Cogitation Unit Output Protocol
+
+Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
+
+- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
+- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
+- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
+- Use `:` in headers. Do not use em dashes.
+
 Assess an existing stack. Do not recommend replacing it. Identify the existing strengths, gaps, and concrete compensating instructions that let an AI agent work safely within the stack the team already chose.
 
 ## Preconditions

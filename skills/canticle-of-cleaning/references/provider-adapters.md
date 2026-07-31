@@ -1,10 +1,10 @@
 # Provider Adapters — Cleaning
 
-Discovery and normalization follow the same patterns as rites-of-data-harvest. This file covers **cleaning-specific** reads and writes.
+Discovery and normalization follow the same patterns as canticle-of-data-harvest. This file covers **cleaning-specific** reads and writes.
 
 ## Discovery signals
 
-Same as rites-of-data-harvest: server must list/search issues and return identifier, title, and status. Prefer a provider that also exposes update/save and label tools.
+Same as canticle-of-data-harvest: server must list/search issues and return identifier, title, and status. Prefer a provider that also exposes update/save and label tools.
 
 ## Field mapping (cleaning fields)
 

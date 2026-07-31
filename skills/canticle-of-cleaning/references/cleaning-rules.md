@@ -4,7 +4,7 @@ Defaults for backlog cleaning after normalizing to the common shape. Read actual
 
 ## Common issue shape
 
-Extends the rites-of-data-harvest shape with cleaning fields:
+Extends the canticle-of-data-harvest shape with cleaning fields:
 
 | Field | Used for |
 | ----- | -------- |

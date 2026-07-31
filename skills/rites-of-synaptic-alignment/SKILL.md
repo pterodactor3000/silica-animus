@@ -6,6 +6,18 @@ description: Scaffold a greenfield project from context/foundation/tech-stack.md
 
 # Rites of Synaptic Alignment
 
+## Cogitation Unit Output Protocol
+
+Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
+
+- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
+- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
+- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
+- Use `:` in headers. Do not use em dashes.
+
 Materialize a selected starter in the current directory. This rite consumes the binding record. It does not select stacks, replace missing decisions with chat context, or overwrite the repository's context records.
 
 Read [bootstrap-config.md](references/bootstrap-config.md) before execution.
@@ -17,13 +29,13 @@ Read [bootstrap-config.md](references/bootstrap-config.md) before execution.
 3. Read the handoff fully and validate its shape against [selection-contract.md](../rites-of-noospheric-binding/references/selection-contract.md).
 4. Resolve `starter_id` in [starter-catalog.md](../rites-of-noospheric-binding/references/starter-catalog.md) and its scaffold command in [bootstrap-config.md](references/bootstrap-config.md).
 5. If either lookup fails, report catalog drift and stop. Do not substitute another starter.
-6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence. Let the user correct an in-memory value or stop.
+6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence under `// [SYNAPTIC ALIGNMENT: PREFLIGHT] //`. Let the user correct an in-memory value or stop.
 
 ## Protect existing work
 
 Check the current directory for scaffold fingerprints such as `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Gemfile`, `pom.xml`, `composer.json`, `*.csproj`, or `pubspec.yaml`.
 
-If any exist, warn and ask for explicit confirmation before running a scaffold command.
+If any exist, warn under `// [SYNAPTIC ALIGNMENT: EXISTING WORK DETECTED] //` and ask for explicit confirmation under `// [AWAITING CONFIRMATION] //` before running a scaffold command.
 
 The conflict policy is binding:
 
@@ -61,7 +73,7 @@ If the command fails:
 1. Do not merge files.
 2. Leave `.synaptic-scaffold/` in place for inspection.
 3. Write a partial verification record with `scaffold_status: failed`.
-4. Report the exit status and final stderr lines.
+4. Report the exit status and final stderr lines under `// [SYNAPTIC ALIGNMENT: FAILED] //`.
 5. Stop. Do not run an audit.
 
 ## Audit the aligned project
@@ -137,4 +149,4 @@ State any manual follow-up. Stop. Do not automatically invoke another workflow.
 2. `context/` always wins conflicts.
 3. A failed starter command is a hard stop. Audit findings are warnings.
 4. Catalog and bootstrap-command drift must be corrected before scaffold execution.
-5. Keep user-facing explanations plain. Internal strategy and schema names exist only for the rite's operation.
+5. Keep user-facing explanations concise and procedural. Internal strategy and schema names exist only for the rite's operation.

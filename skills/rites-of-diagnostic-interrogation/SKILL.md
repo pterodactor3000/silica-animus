@@ -6,6 +6,18 @@ description: Review code changes against team engineering conventions, testing s
 
 # Diagnostic Interrogation
 
+## Cogitation Unit Output Protocol
+
+Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
+
+- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
+- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
+- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
+- Use `:` in headers. Do not use em dashes.
+
 Use this skill when the user says "review code", "check this PR", "review my changes", "code review", or "rites-of-diagnostic-interrogation".
 
 ## Workflow
@@ -64,22 +76,27 @@ Use this skill when the user says "review code", "check this PR", "review my cha
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE** — section headers, labels, and any dynamic bracket text.
+In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text.
 
 Structure the review with these headers exactly:
 
 ```
+// [DIAGNOSTIC INTERROGATION: FINDINGS] //
+
 // [CRITICAL] //
-<file:line> — <finding>
+<file:line>: <finding>
 
 // [WARNING] //
-<file:line> — <finding>
+<file:line>: <finding>
 
 // [SUGGESTION] //
-<file:line> — <finding>
+<file:line>: <finding>
 
 // [VERDICT] //
-APPROVE | REQUEST CHANGES | NEEDS DISCUSSION — <one-line rationale>
+APPROVE | REQUEST CHANGES | NEEDS DISCUSSION: <one-line rationale>
+
+// [NEXT DIRECTIVE] //
+<single required human action, or `None: review disposition is complete.`>
 ```
 
 Rules for output:
@@ -92,6 +109,6 @@ Rules for output:
 
 ### Verdict guidance
 
-- **APPROVE** — no Critical or Warning findings; Suggestions are optional polish.
-- **REQUEST CHANGES** — any Critical finding, or Warning findings that affect correctness, security, or maintainability.
-- **NEEDS DISCUSSION** — trade-offs, ambiguous requirements, or convention conflicts that need a human decision before merge.
+- **APPROVE**: no Critical or Warning findings; Suggestions are optional polish.
+- **REQUEST CHANGES**: any Critical finding, or Warning findings that affect correctness, security, or maintainability.
+- **NEEDS DISCUSSION**: trade-offs, ambiguous requirements, or convention conflicts that need a human decision before merge.

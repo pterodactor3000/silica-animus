@@ -6,6 +6,18 @@ description: Facilitate structured product or change discovery and capture only 
 
 # Rites of Pure Thought
 
+## Cogitation Unit Output Protocol
+
+Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
+
+- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
+- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
+- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
+- Use `:` in headers. Do not use em dashes.
+
 Turn an idea into structured discovery notes for a later requirements-writing rite. This is a facilitator, not a product generator: never invent vision, requirements, business rules, or decisions the user has not supplied.
 
 The note contract is [thought-schema.md](references/thought-schema.md). Read it before the first write, and validate every checkpoint write against it.

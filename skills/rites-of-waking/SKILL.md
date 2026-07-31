@@ -1,10 +1,22 @@
 ---
-name: rites-of-loom-weaving
+name: rites-of-waking
 alias: rites-of-context-initialization
-description: Initialize the project context structure by scaffolding context/changes, context/archive, and context/foundation with their universal README.md files when absent. Use when the user asks to initialize context, scaffold workflow documentation directories, set up change tracking, or invokes rites-of-loom-weaving.
+description: Initialize the project context structure by scaffolding context/changes, context/archive, and context/foundation with their universal README.md files when absent. Use when the user asks to initialize context, scaffold workflow documentation directories, set up change tracking, or invokes rites-of-waking.
 ---
 
-# Rites of Loom Weaving
+# Rites of Waking
+
+## Cogitation Unit Output Protocol
+
+Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
+
+- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
+- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
+- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
+- Use `:` in headers. Do not use em dashes.
 
 Scaffold the project context skeleton:
 
@@ -22,7 +34,7 @@ This rite is idempotent. Each directory and README is created only when absent. 
 
 ## Process
 
-### 1. Weave the changes thread
+### 1. Establish the changes thread
 
 Ensure `context/changes/` exists.
 
@@ -36,7 +48,7 @@ In-flight changes. One folder per change at `context/changes/<change-id>/`, iden
 When a change is complete, move it under `context/archive/`.
 ```
 
-### 2. Weave the archive thread
+### 2. Establish the archive thread
 
 Ensure `context/archive/` exists.
 
@@ -48,7 +60,7 @@ If `context/archive/README.md` is absent, create it with:
 Completed changes. Folders move here from `context/changes/` when work concludes. Read-only by convention. Active workflows must not write here.
 ```
 
-### 3. Weave the foundation thread
+### 3. Establish the foundation thread
 
 Ensure `context/foundation/` exists.
 
@@ -72,12 +84,12 @@ When a foundation document is fully superseded, move it to `context/foundation/a
 Do not put change-scoped work here. Research, plans, and reviews that belong to one change live under `context/changes/<change-id>/`. Foundation documents outlive individual changes.
 ```
 
-### 4. Report the weave
+### 4. Report the manifest
 
 Report all six artifacts, using `created` or `present` for each:
 
 ```text
-// [LOOM WEAVING: CONTEXT MANIFEST] //
+// [WAKING: CONTEXT MANIFEST] //
 context/changes/                [created|present]
 context/changes/README.md       [created|present]
 context/archive/                [created|present]
@@ -91,6 +103,8 @@ Then state:
 - `context/changes/` holds active, change-specific work.
 - `context/archive/` holds completed change records.
 - `context/foundation/` holds living documents shared across changes.
+
+Close with `// [WAKING: SUMMARY] //` and `// [NEXT DIRECTIVE] //` when the user must manually choose a follow-on rite.
 
 Stop after the report. Do not invoke another workflow automatically.
 

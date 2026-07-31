@@ -11,7 +11,7 @@ Read tool schemas before calling — names below are typical, not guaranteed.
 
 **Task provider** — can read/update issues and post comments:
 
-- Linear, Jira, GitHub Issues (same as rites-of-data-harvest)
+- Linear, Jira, GitHub Issues (same as canticle-of-data-harvest)
 
 ## Git operations (local / gh)
 
