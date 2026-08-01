@@ -1,10 +1,10 @@
 ---
-name: rites-of-core-scanning
-alias: rites-of-stack-assessment
-description: Assess an existing codebase for AI-agent readiness across type safety, conventions, ecosystem familiarity, and documentation. Writes context/foundation/stack-assessment.md with evidence-backed scores and ready-to-paste instruction-file compensation rules. Use when the user asks to assess an existing stack, evaluate agent friendliness, or invokes rites-of-core-scanning.
+name: hymn-of-core-scanning
+alias: hymn-of-stack-assessment
+description: Assess an existing codebase for AI-agent readiness across type safety, conventions, ecosystem familiarity, and documentation. Writes context/foundation/stack-assessment.md with evidence-backed scores and ready-to-paste instruction-file compensation rules. Use when the user asks to assess an existing stack, evaluate agent friendliness, or invokes hymn-of-core-scanning.
 ---
 
-# Rites of Core Scanning
+# Hymn of Core Scanning
 
 ## Cogitation Unit Output Protocol
 

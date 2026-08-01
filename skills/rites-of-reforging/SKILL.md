@@ -20,7 +20,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 
 Generate a product requirements document from existing discovery notes. This rite is a document generator, not a discovery session. It never invents domain rules, success criteria, requirements, scenarios, priorities, or non-goals.
 
-Read [thought-schema.md](../rites-of-pure-thought/references/thought-schema.md) before generation. The schema defines the input note contract and the generated PRD contract.
+Read [thought-schema.md](../litany-of-pure-thought/references/thought-schema.md) before generation. The schema defines the input note contract and the generated PRD contract.
 
 ## When to use
 
@@ -80,7 +80,7 @@ If a required frontmatter value is missing, use the YAML scalar `TBD` and add th
 
 ### Sections
 
-Use the matching ordered section list in [thought-schema.md](../rites-of-pure-thought/references/thought-schema.md).
+Use the matching ordered section list in [thought-schema.md](../litany-of-pure-thought/references/thought-schema.md).
 
 - Transcribe input content faithfully. Only normalize formatting required by the contract.
 - Preserve requirement challenge notes verbatim.

@@ -1,10 +1,10 @@
 ---
-name: rites-of-clear-thought
-alias: rites-of-vitals-check
-description: Audit an existing project's dependency health, tests, CI/CD, and development configuration, then write an evidence-backed prioritized report to context/foundation/health-check.md. Use when the user asks for a project health check, dependency audit, readiness audit, or invokes rites-of-clear-thought.
+name: hymn-of-clear-thought
+alias: hymn-of-vitals-check
+description: Audit an existing project's dependency health, tests, CI/CD, and development configuration, then write an evidence-backed prioritized report to context/foundation/health-check.md. Use when the user asks for a project health check, dependency audit, readiness audit, or invokes hymn-of-clear-thought.
 ---
 
-# Rites of Clear Thought
+# Hymn of Clear Thought
 
 ## Cogitation Unit Output Protocol
 

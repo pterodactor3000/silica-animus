@@ -1,10 +1,10 @@
 ---
-name: rites-of-motive-implementation
+name: rites-of-ignition
 alias: rites-of-implementation
-description: Implement a prepared plan from context/changes/<change-id>/plan.md phase by phase, verify each phase, update canonical progress, and record approved commits. Use when the user asks to implement a prepared plan, execute a plan phase, continue implementation, or invokes rites-of-motive-implementation.
+description: Implement a prepared plan from context/changes/<change-id>/plan.md phase by phase, verify each phase, update canonical progress, and record approved commits. Use when the user asks to implement a prepared plan, execute a plan phase, continue implementation, or invokes rites-of-ignition.
 ---
 
-# Rites of Motive Implementation
+# Rites of Ignition
 
 Implement an approved plan one verified phase at a time. `plan.md` remains the plan contract. Its `## Progress` section is the only execution-state authority.
 
@@ -163,7 +163,7 @@ Plan: context/changes/<change-id>/plan.md
 Status: implemented
 
 // [NEXT DIRECTIVE] //
-Recommend rites-of-diagnostic-interrogation for code review, rites-of-consecration only when the plan changes, or stop.
+Recommend hymn-of-prevention-of-malfunction for code review, hymn-of-consecration-of-a-new-machine only when the plan changes, or stop.
 ```
 
 ## Guardrails
@@ -173,4 +173,4 @@ Recommend rites-of-diagnostic-interrogation for code review, rites-of-consecrati
 3. Preserve unrelated dirty files unless the user explicitly includes them.
 4. Never bypass hooks, amend prior commits, or use destructive Git commands.
 5. Stop on material plan mismatch. Replanning is safer than improvising scope.
-6. Implementation follows the approved plan. Plan review belongs to **rites-of-consecration** and code review belongs to **rites-of-diagnostic-interrogation**.
+6. Implementation follows the approved plan. Plan review belongs to **hymn-of-consecration-of-a-new-machine** and code review belongs to **hymn-of-prevention-of-malfunction**.

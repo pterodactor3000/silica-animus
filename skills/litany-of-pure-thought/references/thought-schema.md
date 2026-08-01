@@ -1,6 +1,6 @@
 # Pure Thought Note Contract
 
-This reference defines `context/foundation/shape-notes.md`, the artifact produced by Rites of Pure Thought. A later requirements-writing workflow consumes these notes. Update this contract before changing either workflow.
+This reference defines `context/foundation/shape-notes.md`, the artifact produced by Litany of Pure Thought. A later requirements-writing workflow consumes these notes. Update this contract before changing either workflow.
 
 ## Frontmatter
 

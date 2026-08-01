@@ -1,10 +1,10 @@
 ---
-name: rites-of-diagnostic-interrogation
-alias: rites-of-code-review
-description: Review code changes against team engineering conventions, testing standards and security expectations. Use when reviewing pull requests, examining code changes, or when the user asks for a code review, diagnostic interrogation, or invokes rites-of-diagnostic-interrogation.
+name: hymn-of-prevention-of-malfunction
+alias: hymn-of-code-review
+description: Review code changes against team engineering conventions, testing standards and security expectations. Use when reviewing pull requests, examining code changes, or when the user asks for a code review, diagnostic interrogation, or invokes hymn-of-prevention-of-malfunction.
 ---
 
-# Diagnostic Interrogation
+# Hymn of Prevention of Malfunction
 
 ## Cogitation Unit Output Protocol
 
@@ -18,7 +18,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
 
-Use this skill when the user says "review code", "check this PR", "review my changes", "code review", or "rites-of-diagnostic-interrogation".
+Use this skill when the user says "review code", "check this PR", "review my changes", "code review", or "hymn-of-prevention-of-malfunction".
 
 ## Workflow
 

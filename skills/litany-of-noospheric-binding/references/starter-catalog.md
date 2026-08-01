@@ -1,6 +1,6 @@
 # Starter Catalog
 
-This catalog is the curated candidate source for Rites of Noospheric Binding. Custom-path recommendations must pass all four quality gates. Vetted defaults remain available with their known limitations stated explicitly.
+This catalog is the curated candidate source for Litany of Noospheric Binding. Custom-path recommendations must pass all four quality gates. Vetted defaults remain available with their known limitations stated explicitly.
 
 ## Vetted defaults
 

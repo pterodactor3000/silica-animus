@@ -1,10 +1,10 @@
 ---
-name: rites-of-motive-consecration
-alias: rites-of-implementation-review
-description: Review implemented plan work for plan drift, scope violations, safety risks, architecture and pattern compliance, and success-criteria evidence. Use when the user asks to review implementation against a plan, review a completed phase, validate implemented work, or invokes rites-of-motive-consecration.
+name: hymn-of-engine-commencement
+alias: hymn-of-implementation-review
+description: Review implemented plan work for plan drift, scope violations, safety risks, architecture and pattern compliance, and success-criteria evidence. Use when the user asks to review implementation against a plan, review a completed phase, validate implemented work, or invokes hymn-of-engine-commencement.
 ---
 
-# Rites of Motive Consecration
+# Hymn of Engine Commencement
 
 Compare implementation to its approved plan before drift and unsafe decisions compound. This rite reviews one completed phase or all completed plan phases. It does not modify code unless the user selects a fix during triage.
 
@@ -162,7 +162,7 @@ Verdict: <updated verdict>
 Report: <path>
 
 // [NEXT DIRECTIVE] //
-<Recommend rites-of-motive-implementation for approved fixes, canticle-of-binary-merge for review-ready committed work, or stop.>
+<Recommend rites-of-ignition for approved fixes, canticle-of-binary-merge for review-ready committed work, or stop.>
 ```
 
 ## Guardrails

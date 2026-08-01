@@ -1,10 +1,10 @@
 ---
-name: rites-of-synaptic-alignment
+name: rites-of-engine-invocation
 alias: rites-of-bootstrap-scaffold
-description: Scaffold a greenfield project from context/foundation/tech-stack.md, preserve existing context files, verify the resulting dependency tree, and record the run. Use when the user asks to bootstrap, scaffold, initialize, or set up the selected project stack, or invokes rites-of-synaptic-alignment.
+description: Scaffold a greenfield project from context/foundation/tech-stack.md, preserve existing context files, verify the resulting dependency tree, and record the run. Use when the user asks to bootstrap, scaffold, initialize, or set up the selected project stack, or invokes rites-of-engine-invocation.
 ---
 
-# Rites of Synaptic Alignment
+# Rites of Engine Invocation
 
 ## Cogitation Unit Output Protocol
 
@@ -26,8 +26,8 @@ Read [bootstrap-config.md](references/bootstrap-config.md) before execution.
 
 1. Resolve a supplied handoff path, stripping a leading `@`, or default to `context/foundation/tech-stack.md`.
 2. If it is absent, report the path and stop. Direct the user to the stack-selection rite. Do not conduct an inline stack interview.
-3. Read the handoff fully and validate its shape against [selection-contract.md](../rites-of-noospheric-binding/references/selection-contract.md).
-4. Resolve `starter_id` in [starter-catalog.md](../rites-of-noospheric-binding/references/starter-catalog.md) and its scaffold command in [bootstrap-config.md](references/bootstrap-config.md).
+3. Read the handoff fully and validate its shape against [selection-contract.md](../litany-of-noospheric-binding/references/selection-contract.md).
+4. Resolve `starter_id` in [starter-catalog.md](../litany-of-noospheric-binding/references/starter-catalog.md) and its scaffold command in [bootstrap-config.md](references/bootstrap-config.md).
 5. If either lookup fails, report catalog drift and stop. Do not substitute another starter.
 6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence under `// [SYNAPTIC ALIGNMENT: PREFLIGHT] //`. Let the user correct an in-memory value or stop.
 

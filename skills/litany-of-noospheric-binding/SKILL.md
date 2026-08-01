@@ -1,10 +1,10 @@
 ---
-name: rites-of-noospheric-binding
-alias: rites-of-stack-selection
-description: Select a greenfield project starter and technology stack from a written PRD, applying agent-friendly quality gates and recording the decision in context/foundation/tech-stack.md. Use when the user asks what stack, framework, language, starter, deployment target, or CI/CD shape to choose, or invokes rites-of-noospheric-binding.
+name: litany-of-noospheric-binding
+alias: litany-of-stack-selection
+description: Select a greenfield project starter and technology stack from a written PRD, applying agent-friendly quality gates and recording the decision in context/foundation/tech-stack.md. Use when the user asks what stack, framework, language, starter, deployment target, or CI/CD shape to choose, or invokes litany-of-noospheric-binding.
 ---
 
-# Rites of Noospheric Binding
+# Litany of Noospheric Binding
 
 ## Cogitation Unit Output Protocol
 

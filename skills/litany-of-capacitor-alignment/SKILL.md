@@ -1,10 +1,10 @@
 ---
-name: rites-of-capacitor-alignment
-alias: rites-of-frame
-description: Challenge assumptions about what to build before planning how to build it, then write a verified Frame Brief. Use when a bug and its proposed fix, a scope question, a design choice, or an assumed cause are presented as one fact, or when the user invokes rites-of-capacitor-alignment.
+name: litany-of-capacitor-alignment
+alias: litany-of-frame
+description: Challenge assumptions about what to build before planning how to build it, then write a verified Frame Brief. Use when a bug and its proposed fix, a scope question, a design choice, or an assumed cause are presented as one fact, or when the user invokes litany-of-capacitor-alignment.
 ---
 
-# Rites of Capacitor Alignment
+# Litany of Capacitor Alignment
 
 Separate observation from claimed cause and proposed response before planning begins. This rite produces a verified framing record, not a technical plan or implementation.
 

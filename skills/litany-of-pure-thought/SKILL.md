@@ -1,10 +1,10 @@
 ---
-name: rites-of-pure-thought
-alias: rites-of-shape
-description: Facilitate structured product or change discovery and capture only user-provided decisions in context/foundation/shape-notes.md. Use when a user has a new project idea, wants to define a substantial existing-system change, needs to resume product discovery, or invokes rites-of-pure-thought.
+name: litany-of-pure-thought
+alias: litany-of-shape
+description: Facilitate structured product or change discovery and capture only user-provided decisions in context/foundation/shape-notes.md. Use when a user has a new project idea, wants to define a substantial existing-system change, needs to resume product discovery, or invokes litany-of-pure-thought.
 ---
 
-# Rites of Pure Thought
+# Litany of Pure Thought
 
 ## Cogitation Unit Output Protocol
 

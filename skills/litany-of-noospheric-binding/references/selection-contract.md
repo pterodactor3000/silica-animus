@@ -1,6 +1,6 @@
 # Noospheric Binding Contract
 
-This reference defines the `context/foundation/tech-stack.md` handoff written by Rites of Noospheric Binding. The selected `starter_id` must exist in [starter-catalog.md](starter-catalog.md).
+This reference defines the `context/foundation/tech-stack.md` handoff written by Litany of Noospheric Binding. The selected `starter_id` must exist in [starter-catalog.md](starter-catalog.md).
 
 ## Handoff format
 

@@ -1,10 +1,10 @@
 ---
-name: rites-of-unbroken-thread
-alias: rites-of-research
-description: Research a codebase or project question using parallel evidence gathering, then write a self-contained research record with code references, architecture insights, historical context, and open questions. Use when the user asks to research the codebase, investigate a feature, trace behavior, or invokes rites-of-unbroken-thread.
+name: prayer-of-unbroken-thread
+alias: prayer-of-research
+description: Research a codebase or project question using parallel evidence gathering, then write a self-contained research record with code references, architecture insights, historical context, and open questions. Use when the user asks to research the codebase, investigate a feature, trace behavior, or invokes prayer-of-unbroken-thread.
 ---
 
-# Rites of Unbroken Thread
+# Prayer of Unbroken Thread
 
 Research the project before framing or planning. This rite investigates and records evidence. It does not modify product behavior, choose an implementation, or write a plan.
 
@@ -173,7 +173,7 @@ Findings: <count> · Open Questions: <count>
 Key evidence: <up to three path:line references>
 
 // [NEXT DIRECTIVE] //
-<Recommend rites-of-capacitor-alignment, rites-of-true-aim, follow-up investigation, or stop.>
+<Recommend litany-of-capacitor-alignment, rites-of-true-aim, follow-up investigation, or stop.>
 ```
 
 Do not automatically invoke the recommended rite.

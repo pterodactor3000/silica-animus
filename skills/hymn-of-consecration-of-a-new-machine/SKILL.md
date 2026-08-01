@@ -1,10 +1,10 @@
 ---
-name: rites-of-consecration
-alias: rites-of-plan-review
-description: Review an implementation plan for roadmap alignment, substance, feasibility, codebase fit, and completeness before implementation. Use when the user asks to review a plan, validate a feature plan, check whether a plan will work, or invokes rites-of-consecration.
+name: hymn-of-consecration-of-a-new-machine
+alias: hymn-of-plan-review
+description: Review an implementation plan for roadmap alignment, substance, feasibility, codebase fit, and completeness before implementation. Use when the user asks to review a plan, validate a feature plan, check whether a plan will work, or invokes hymn-of-consecration-of-a-new-machine.
 ---
 
-# Rites of Consecration
+# Hymn of Consecration of a New Machine
 
 ## Cogitation Unit Output Protocol
 
