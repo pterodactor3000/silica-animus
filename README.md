@@ -4,7 +4,7 @@ Abominable intelligence for cogitation purposes across machine spirits
 
 ## npm package
 
-`@pterodactor3000/silica-animus` distributes team AI artifacts — Agent Skills and engineering conventions — to consumer repositories through [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry).
+`@pterodactor3000/silica-animus` distributes team AI artifacts (Agent Skills and engineering conventions) to consumer repositories through [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry).
 
 ### What gets installed
 
@@ -13,10 +13,81 @@ On `npm install`, the postinstall script copies managed content into your projec
 | Artifact | Cursor | Claude Code |
 | -------- | ------ | ----------- |
 | Skills | `.cursor/skills/<skill-name>/` | `.claude/skills/<skill-name>/` |
+| Output conventions | `.cursor/skills/conventions.md` | `.claude/skills/conventions.md` |
 | Conventions | sentinel block in `AGENTS.md` | sentinel block in `CLAUDE.md` |
 | Manifest | `.cursor/.silica-animus-manifest.json` | (listed in manifest) |
 
-Current skills: `rites-of-binary-merge`, `rites-of-cleaning`, `rites-of-data-harvest`, `rites-of-diagnostic-interrogation`, `rites-of-sacred-fabrication`, `rites-of-sanctified-alteration`.
+### Skill naming
+
+Skill directory names use `{class}-of-{stem}`. The class prefix must match what the skill does:
+
+| Prefix | Use when |
+| ------ | -------- |
+| `litany-` | Main loop is agent ↔ user dialogue (facilitation, confirmation, decision interview) |
+| `hymn-` | Review or audit of codebase, plan, implementation, or project readiness |
+| `rites-` | Generate or scaffold artifacts, or execute implementation |
+| `prayer-` | Everything else that does not fit the classes above |
+| `canticle-` | Issue-tracker and project-management workflows via MCP |
+
+Stems may draw from official Adeptus Mechanicus liturgy titles. The class prefix still follows the table above, even when the printed liturgy type differs.
+
+### Quote sources
+
+Each skill opens with an initialization quote taken verbatim from official Warhammer 40,000 Adeptus Mechanicus liturgy (Codex Adeptus Mechanicus, Cult Mechanicus publications, and related lore). Skill stems often mirror the source text name (for example, `hymn-of-credo-omnissiah` uses the *Credo Omnissiah*, `rites-of-gethsemenoth` uses the *Canticles of Gethsemenoth*).
+
+Cross-reference index: [Adeptus Mechanicus Quotes (Lexicanum)](https://wh40k.lexicanum.com/wiki/Adeptus_Mechanicus_Quotes).
+
+Warhammer 40,000, Adeptus Mechanicus, and related terms are trademarks of Games Workshop Limited. This project is unofficial fan content and is not endorsed by Games Workshop.
+
+### Current skills
+
+#### Litany
+
+- `litany-of-benediction-bhinaric-of-the-omnissiah`: validate ideas with behavior-based Mom Test research
+- `litany-of-capacitor-alignment`: challenge framing before planning
+- `litany-of-noospheric-binding`: select greenfield tech stack
+- `litany-of-pure-thought`: facilitate product discovery notes
+- `litany-of-sacred-priming`: research and record MVP deployment-platform decision
+- `litany-of-war-doctrina-alpha`: map friction to build, buy, complement, or wait decisions
+
+#### Hymn
+
+- `hymn-of-clear-thought`: audit project health readiness
+- `hymn-of-consecration-of-a-new-machine`: review implementation plan quality
+- `hymn-of-core-scanning`: assess agent-ready stack fitness
+- `hymn-of-credo-omnissiah`: audit AI rules artifact quality and propose fixes
+- `hymn-of-engine-commencement`: review implementation against plan
+- `hymn-of-prevention-of-malfunction`: review code against conventions
+- `hymn-of-primus-analyticum-infinitus`: run implementation review in CI against pull requests
+
+#### Rites
+
+- `rites-of-bulwark-imperative`: create phased brownfield test-rollout strategy
+- `rites-of-commission`: create change identity folder
+- `rites-of-electro-traction`: generate repository-specific AGENTS.md for AI agents
+- `rites-of-engine-invocation`: scaffold selected project starter
+- `rites-of-gethsemenoth`: autonomously execute approved plans under /goal
+- `rites-of-ignition`: execute prepared plan phases
+- `rites-of-protector-imperative`: execute plan phases test-first (red-green-refactor)
+- `rites-of-reforging`: generate PRD from notes
+- `rites-of-rousing`: generate roadmap from PRD
+- `rites-of-sanctified-alteration`: add roadmap slice issue
+- `rites-of-the-doctrina-augmentata`: archive a completed change
+- `rites-of-true-aim`: write implementation plan
+- `rites-of-vows-acquisitorius`: drive browser-level E2E plan phases with Playwright
+- `rites-of-waking`: scaffold context directory tree
+
+#### Prayer
+
+- `prayer-of-iron-soul`: record recurring engineering lessons
+- `prayer-of-unbroken-thread`: research and record evidence
+
+#### Canticle
+
+- `canticle-of-binary-merge`: open PR, sync tracker
+- `canticle-of-cleaning`: triage and clean backlog
+- `canticle-of-data-harvest`: report backlog status picks
+- `canticle-of-sacred-fabrication`: sync PRD to project tracker
 
 Sentinel markers:
 
@@ -25,7 +96,7 @@ Sentinel markers:
 <!-- END @pterodactor3000/silica-animus -->
 ```
 
-Re-running install replaces managed blocks idempotently — no duplication.
+Re-running install replaces managed blocks idempotently: no duplication.
 
 ### Consumer setup
 

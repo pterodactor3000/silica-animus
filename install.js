@@ -59,6 +59,23 @@ function installSkills(projectRoot, installedFiles) {
   }
 }
 
+function installSkillConventions(projectRoot, installedFiles) {
+  const source = path.join(__dirname, "skills", "conventions.md");
+  if (!fs.existsSync(source)) return;
+
+  const targetRoots = [
+    path.join(projectRoot, ".cursor", "skills"),
+    path.join(projectRoot, ".claude", "skills"),
+  ];
+
+  for (const targetRoot of targetRoots) {
+    fs.mkdirSync(targetRoot, { recursive: true });
+    const target = path.join(targetRoot, "conventions.md");
+    fs.copyFileSync(source, target);
+    installedFiles.push(path.relative(projectRoot, target));
+  }
+}
+
 function applyRulesBlock(existing, teamRules) {
   const block = `${BEGIN}\n${teamRules.trim()}\n${END}`;
   const start = existing.indexOf(BEGIN);
@@ -111,6 +128,7 @@ function main() {
   const installedFiles = [];
 
   installSkills(projectRoot, installedFiles);
+  installSkillConventions(projectRoot, installedFiles);
   installRules(projectRoot, installedFiles);
   writeManifest(projectRoot, installedFiles);
 
