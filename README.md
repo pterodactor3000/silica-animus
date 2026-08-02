@@ -31,6 +31,14 @@ Skill directory names use `{class}-of-{stem}`. The class prefix must match what 
 
 Stems may draw from official Adeptus Mechanicus liturgy titles. The class prefix still follows the table above, even when the printed liturgy type differs.
 
+### Quote sources
+
+Each skill opens with an initialization quote taken verbatim from official Warhammer 40,000 Adeptus Mechanicus liturgy (Codex Adeptus Mechanicus, Cult Mechanicus publications, and related lore). Skill stems often mirror the source text name (for example, `hymn-of-credo-omnissiah` uses the *Credo Omnissiah*, `rites-of-gethsemenoth` uses the *Canticles of Gethsemenoth*).
+
+Cross-reference index: [Adeptus Mechanicus Quotes (Lexicanum)](https://wh40k.lexicanum.com/wiki/Adeptus_Mechanicus_Quotes).
+
+Warhammer 40,000, Adeptus Mechanicus, and related terms are trademarks of Games Workshop Limited. This project is unofficial fan content and is not endorsed by Games Workshop.
+
 ### Current skills
 
 #### Litany
