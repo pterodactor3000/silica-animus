@@ -8,6 +8,14 @@ description: Implement a prepared plan from context/changes/<change-id>/plan.md 
 
 Implement an approved plan one verified phase at a time. `plan.md` remains the plan contract. Its `## Progress` section is the only execution-state authority.
 
+## Initialization
+
+The first emitted content on every invocation must be:
+
+:: *The soul of the Machine God surrounds thee. The power of the Machine God invests thee. The hate of the Machine God drives thee. The Machine God endows thee with life. Live!* ::
+
+Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
+
 ## Cogitation Unit Output Protocol
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.

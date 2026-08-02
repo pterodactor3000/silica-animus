@@ -8,6 +8,17 @@ description: Challenge assumptions about what to build before planning how to bu
 
 Separate observation from claimed cause and proposed response before planning begins. This rite produces a verified framing record, not a technical plan or implementation.
 
+## Initialization
+
+The first emitted content on every invocation must be:
+
+:: *Iron over flesh,
+cogitation over thought,
+information over conjecture.
+Thus is purity, and victory, assured.* ::
+
+Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
+
 ## Cogitation Unit Output Protocol
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.

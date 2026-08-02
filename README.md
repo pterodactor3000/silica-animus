@@ -39,25 +39,34 @@ Stems may draw from official Adeptus Mechanicus liturgy titles. The class prefix
 - `litany-of-capacitor-alignment`: challenge framing before planning
 - `litany-of-noospheric-binding`: select greenfield tech stack
 - `litany-of-pure-thought`: facilitate product discovery notes
+- `litany-of-sacred-priming`: research and record MVP deployment-platform decision
+- `litany-of-war-doctrina-alpha`: map friction to build, buy, complement, or wait decisions
 
 #### Hymn
 
 - `hymn-of-clear-thought`: audit project health readiness
 - `hymn-of-consecration-of-a-new-machine`: review implementation plan quality
 - `hymn-of-core-scanning`: assess agent-ready stack fitness
+- `hymn-of-credo-omnissiah`: audit AI rules artifact quality and propose fixes
 - `hymn-of-engine-commencement`: review implementation against plan
 - `hymn-of-prevention-of-malfunction`: review code against conventions
+- `hymn-of-primus-analyticum-infinitus`: run implementation review in CI against pull requests
 
 #### Rites
 
+- `rites-of-bulwark-imperative`: create phased brownfield test-rollout strategy
 - `rites-of-commission`: create change identity folder
+- `rites-of-electro-traction`: generate repository-specific AGENTS.md for AI agents
 - `rites-of-engine-invocation`: scaffold selected project starter
+- `rites-of-gethsemenoth`: autonomously execute approved plans under /goal
 - `rites-of-ignition`: execute prepared plan phases
+- `rites-of-protector-imperative`: execute plan phases test-first (red-green-refactor)
 - `rites-of-reforging`: generate PRD from notes
 - `rites-of-rousing`: generate roadmap from PRD
 - `rites-of-sanctified-alteration`: add roadmap slice issue
 - `rites-of-the-doctrina-augmentata`: archive a completed change
 - `rites-of-true-aim`: write implementation plan
+- `rites-of-vows-acquisitorius`: drive browser-level E2E plan phases with Playwright
 - `rites-of-waking`: scaffold context directory tree
 
 #### Prayer

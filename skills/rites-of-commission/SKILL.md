@@ -6,6 +6,14 @@ description: Initialize context/changes/<change-id>/ with its change.md identity
 
 # Rites of Commission
 
+## Initialization
+
+The first emitted content on every invocation must be:
+
+:: *This machine is discharged into your care. Fight with this machine, and guard it from the shame of defeat. Serve this machine, as you would have fight it for you. (response) - I shall.* ::
+
+Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
+
 ## Cogitation Unit Output Protocol
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.

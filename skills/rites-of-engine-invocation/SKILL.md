@@ -6,6 +6,14 @@ description: Scaffold a greenfield project from context/foundation/tech-stack.md
 
 # Rites of Engine Invocation
 
+## Initialization
+
+The first emitted content on every invocation must be:
+
+:: *Thus we invoke the Master of All Knowledge. Shed Your powers upon this machine. Invest this device with Your holy charge.* ::
+
+Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
+
 ## Cogitation Unit Output Protocol
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.

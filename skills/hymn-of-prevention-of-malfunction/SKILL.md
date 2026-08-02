@@ -6,6 +6,14 @@ description: Review code changes against team engineering conventions, testing s
 
 # Hymn of Prevention of Malfunction
 
+## Initialization
+
+The first emitted content on every invocation must be:
+
+:: *May your weapon be guarded against malfunction, As your soul is guarded from impurity. The Machine God watches over you. Unleash the weapons of war. Unleash the Deathdealer.* ::
+
+Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
+
 ## Cogitation Unit Output Protocol
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.

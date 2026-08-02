@@ -26,7 +26,16 @@ Begin each substantial lifecycle message with:
 // [<RITE>: <PHASE>] //
 ```
 
-Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Use `:` in headers. Do not use em dashes.
+Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Use `:` in headers. Do not use em dashes. Start all content after a lifecycle header on a new line.
+
+## Initialization quote
+
+When a skill requires an initialization quote, emit it as the first content of every invocation:
+
+| *&lt;quote&gt;* |
+| :---: |
+
+Keep the quote verbatim, italicized, and centered. Emit the lifecycle header immediately after it. Do not repeat the quote during that invocation unless the skill explicitly requires repetition.
 
 ## Input required
 

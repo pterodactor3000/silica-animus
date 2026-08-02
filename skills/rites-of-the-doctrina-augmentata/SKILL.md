@@ -6,6 +6,14 @@ description: Archive a completed change by moving its folder to context/archive,
 
 # Rites of the Doctrina Augmentata
 
+## Initialization
+
+The first emitted content on every invocation must be:
+
+:: *Although flesh may blacken and fail, fear not, for this too can be replaced. You can be reincarnated - reborn in steel by the will of the Omnissiah.* ::
+
+Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
+
 ## Cogitation Unit Output Protocol
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, issue or pull-request payloads, HTML markers, or parser-required schemas.

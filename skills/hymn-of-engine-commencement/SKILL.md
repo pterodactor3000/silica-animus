@@ -8,6 +8,14 @@ description: Review implemented plan work for plan drift, scope violations, safe
 
 Compare implementation to its approved plan before drift and unsafe decisions compound. This rite reviews one completed phase or all completed plan phases. It does not modify code unless the user selects a fix during triage.
 
+## Initialization
+
+The first emitted content on every invocation must be:
+
+:: *The machine is my temple. Each one a sacred shrine. I name each piston blessed, and every gear divine.* ::
+
+Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
+
 ## Cogitation Unit Output Protocol
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
