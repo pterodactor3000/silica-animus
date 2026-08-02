@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's findings and report schema take precedence.
 
 Assess an existing stack. Do not recommend replacing it. Identify the existing strengths, gaps, and concrete compensating instructions that let an AI agent work safely within the stack the team already chose.
 
@@ -57,7 +58,14 @@ Use these evidence sources:
 | .NET                     | project and solution files                                                  |
 | Dart                     | `pubspec.yaml`                                                              |
 
-Ask the user to confirm or correct the detected stack before assessing it. Corrections apply only to this run.
+Present the detected stack under `// [CORE SCAN: DETECTED STACK] //`, then ask:
+
+```text
+// [AWAITING CONFIRMATION] //
+Confirm detected stack or transmit corrections. Corrections apply only to this run.
+```
+
+Then wait.
 
 ## Evaluate the four readiness qualities
 
@@ -130,7 +138,7 @@ The verdict is informational. Never turn a low verdict into a demand to migrate.
 
 ## Write assessment artifact
 
-Build the assessment in memory. If `context/foundation/stack-assessment.md` exists, ask whether to overwrite it, save as the next `stack-assessment-vN.md`, or cancel.
+Build the assessment in memory. If `context/foundation/stack-assessment.md` exists, ask under `// [AWAITING CONFIRMATION] //` whether to overwrite it, save as the next `stack-assessment-vN.md`, or cancel.
 
 Write:
 

@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, clarification, confirmation, failure, and completion. This litany's selection record schema takes precedence.
 
 Bind a written product definition to a practical starter and stack. This rite facilitates an explicit engineering decision over a curated catalog. It does not select from memory alone or silently impose a stack.
 
@@ -44,7 +45,14 @@ Report the extracted priors and detected technology-forcing feature signals:
 - File storage
 - Internationalization
 
-Ask the user to confirm or correct the priors. Keep corrections in memory only. The PRD remains unchanged.
+Present the priors under `// [NOOSPHERIC BINDING: PRIORS DETECTED] //`, then ask:
+
+```text
+// [AWAITING CONFIRMATION] //
+Confirm extracted priors or transmit corrections. The PRD remains unchanged.
+```
+
+Keep corrections in memory only.
 
 ## Choose the path
 
@@ -56,6 +64,7 @@ Find the product type and language family in [starter-catalog.md](references/sta
 - If no default exists, take the custom path.
 
 The default is editorial, never silent. The user must explicitly accept it.
+Present every candidate, preference, and record-collision choice under a concrete `// [NOOSPHERIC BINDING: <PHASE>] //` header followed by `// [AWAITING CONFIRMATION] //`.
 
 ### Standard path
 

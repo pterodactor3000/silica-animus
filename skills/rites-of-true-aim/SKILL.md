@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's plan and brief schemas take precedence.
 
 Turn one roadmap item into a complete, actionable implementation plan. This rite plans one Change ID at a time. It does not implement the plan.
 
@@ -28,7 +29,16 @@ Accept one of:
 - A roadmap ID, such as `S-01` or `F-01`.
 - A task description or path to a frame brief, research document, or existing plan.
 
-When no input is supplied, ask the user for a ready roadmap item or task description.
+When no input is supplied, emit:
+
+```text
+// [TRUE AIM: INPUT REQUIRED] //
+Transmit:
+1. Ready roadmap Change ID or roadmap ID.
+2. Task description, frame brief, research record, or existing plan path.
+```
+
+Then wait.
 
 When a roadmap identifier is supplied:
 

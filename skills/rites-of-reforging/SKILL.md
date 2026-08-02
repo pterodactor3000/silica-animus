@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's PRD schema takes precedence.
 
 Generate a product requirements document from existing discovery notes. This rite is a document generator, not a discovery session. It never invents domain rules, success criteria, requirements, scenarios, priorities, or non-goals.
 
@@ -36,7 +37,20 @@ Do not use when the user is still exploring the problem and has no notes. Direct
 
 1. Use the supplied path, stripping a leading `@`, or default to `context/foundation/shape-notes.md`.
 2. If the file exists, read it fully.
-3. If it does not, offer: provide raw notes, begin discovery first, or cancel.
+3. If it does not, emit:
+
+   ```text
+   // [REFORGING: INPUT REQUIRED] //
+   Source record unavailable: <path>
+
+   Transmit:
+   1. Raw product or change notes.
+   2. A replacement note path.
+   3. `discovery` to begin product discovery.
+   4. `cancel` to stop.
+   ```
+
+   Then wait.
 4. Determine `context_type` from input frontmatter.
 5. If it is absent, inspect the workspace:
    - Git history, lockfiles, or substantive source files indicate brownfield.
@@ -54,7 +68,17 @@ Before generating, score the input from 0 to 4:
 
 For brownfield input, also require a `## Current System` section as part of the checkpoint signal.
 
-If the score is below 2, name every missing signal and its consequence. Offer to return to discovery, proceed with TODOs, or cancel. Proceed only with explicit user approval.
+If the score is below 2, name every missing signal and its consequence, then emit:
+
+```text
+// [REFORGING: INPUT DEFICIENT] //
+<missing signals and consequences>
+
+// [AWAITING CONFIRMATION] //
+Choose `discovery`, `proceed with TODOs`, or `cancel`.
+```
+
+Proceed only on explicit `proceed with TODOs`.
 
 ## Generate in memory
 
@@ -108,7 +132,7 @@ If validation fails, do not write. Report each exact failure and stop.
 
 If `context/foundation/prd.md` does not exist, write the validated document there.
 
-If it exists, ask the user to choose:
+If it exists, ask under `// [AWAITING CONFIRMATION] //`:
 
 - Save as the next available `prd-vN.md` (Recommended).
 - Overwrite `prd.md`.

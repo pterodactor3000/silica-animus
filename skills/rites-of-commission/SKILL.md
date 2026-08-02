@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's change-record schema takes precedence.
 
 Create one active change folder and its identity record. A change is one unit of work. Its research, planning, implementation, reviews, and related artifacts live under `context/changes/<change-id>/`.
 
@@ -32,13 +33,18 @@ rites-of-commission <change-id> [freeform intent]
 
 The first token is a Change ID reference. Everything after it is freeform intent.
 
-When no argument is provided, ask for a kebab-case Change ID and optional intent. Show examples:
+When no argument is provided, emit:
 
 ```text
+// [COMMISSION: INPUT REQUIRED] //
+Transmit a kebab-case Change ID and optional intent.
+
 rites-of-commission oauth-login
 rites-of-commission oauth-login add Google sign-in for faster onboarding
 rites-of-commission @context/changes/oauth-login/
 ```
+
+Then wait.
 
 ## Parse the Change ID
 

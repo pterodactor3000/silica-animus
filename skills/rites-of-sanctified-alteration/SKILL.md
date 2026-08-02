@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's roadmap and tracker schemas take precedence.
 
 Use this skill when the user says "add a slice", "new roadmap slice", "create slice", "alter roadmap", or "rites-of-sanctified-alteration".
 
@@ -26,7 +27,7 @@ Use this skill when the user says "add a slice", "new roadmap slice", "create sl
 
 1. **Locate artifacts**: read `context/foundation/roadmap.md` fully. Read `context/foundation/prd.md` when validating PRD refs. If roadmap is missing, stop and point at `/10x-roadmap` unless the user supplies a path.
 2. **Parse baseline**: list existing `S-NN` / `F-NN` IDs, slice body pattern, and `## At a glance` / `## Backlog Handoff` table shape from the live file. Next slice ID = highest `S-NN` + 1 (zero-padded).
-3. **Intake**: gather fields per [slice-schema.md](references/slice-schema.md). Infer what you can from the user's message; ask in chat for gaps. **Always collect acceptance criteria** before preview (Step 4).
+3. **Intake**: gather fields per [slice-schema.md](references/slice-schema.md). Infer what you can from the user's message; ask for gaps under `// [SANCTIFIED ALTERATION: COGITATION REQUIRED] //` with a numbered `Transmit:` list. **Always collect acceptance criteria** before preview (Step 4).
 4. **Build draft**: assemble slice body, At a glance row, and Backlog Handoff row. Validate PRD refs against `prd.md` when available.
 5. **Preview**: emit roadmap preview and issue-tracker preview (see Output Format). End with roadmap approval ask. **No tools in this turn.**
 6. **Write roadmap**: on `approve`, insert slice in dependency order under `## Slices`, append At a glance and Backlog Handoff rows, bump roadmap frontmatter `updated`. Do not reorder unrelated slices.
@@ -36,7 +37,7 @@ Use this skill when the user says "add a slice", "new roadmap slice", "create sl
 
 ## Intake: Required Questions
 
-Ask in plain chat (never `AskQuestion` during preview). Minimum before preview:
+Ask in compact Cogitation Unit chat (never `AskQuestion` during preview). Minimum before preview:
 
 | Field                    | Required | Default                           |
 | ------------------------ | -------- | --------------------------------- |
@@ -74,6 +75,7 @@ Example: `// [S-04]::dashboard-tile-style // feat: themed header strip on dashbo
 ### Gate 1: roadmap (after preview)
 
 ```
+// [AWAITING CONFIRMATION] //
 Approve **roadmap slice S-NN**? Reply: `approve` · `skip` · or describe edits.
 ```
 
@@ -83,6 +85,7 @@ Approve **roadmap slice S-NN**? Reply: `approve` · `skip` · or describe edits.
 ### Gate 2: issue (after roadmap write)
 
 ```
+// [AWAITING CONFIRMATION] //
 Create matching task in <provider>? Reply: `yes` · `no` · or `<team/project/milestone overrides>`.
 ```
 

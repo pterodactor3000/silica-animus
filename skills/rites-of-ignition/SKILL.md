@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Use `// [ANALYSIS] //`, `// [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [FAILED] //`, `// [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's phase and verification templates take precedence.
 
 ## Resolve the plan
 

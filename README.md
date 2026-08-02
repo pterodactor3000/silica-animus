@@ -13,6 +13,7 @@ On `npm install`, the postinstall script copies managed content into your projec
 | Artifact | Cursor | Claude Code |
 | -------- | ------ | ----------- |
 | Skills | `.cursor/skills/<skill-name>/` | `.claude/skills/<skill-name>/` |
+| Output conventions | `.cursor/skills/conventions.md` | `.claude/skills/conventions.md` |
 | Conventions | sentinel block in `AGENTS.md` | sentinel block in `CLAUDE.md` |
 | Manifest | `.cursor/.silica-animus-manifest.json` | (listed in manifest) |
 
@@ -32,13 +33,14 @@ Stems may draw from official Adeptus Mechanicus liturgy titles. The class prefix
 
 ### Current skills
 
-**Litany**
+#### Litany
 
+- `litany-of-benediction-bhinaric-of-the-omnissiah`: validate ideas with behavior-based Mom Test research
 - `litany-of-capacitor-alignment`: challenge framing before planning
 - `litany-of-noospheric-binding`: select greenfield tech stack
 - `litany-of-pure-thought`: facilitate product discovery notes
 
-**Hymn**
+#### Hymn
 
 - `hymn-of-clear-thought`: audit project health readiness
 - `hymn-of-consecration-of-a-new-machine`: review implementation plan quality
@@ -46,7 +48,7 @@ Stems may draw from official Adeptus Mechanicus liturgy titles. The class prefix
 - `hymn-of-engine-commencement`: review implementation against plan
 - `hymn-of-prevention-of-malfunction`: review code against conventions
 
-**Rites**
+#### Rites
 
 - `rites-of-commission`: create change identity folder
 - `rites-of-engine-invocation`: scaffold selected project starter
@@ -54,14 +56,16 @@ Stems may draw from official Adeptus Mechanicus liturgy titles. The class prefix
 - `rites-of-reforging`: generate PRD from notes
 - `rites-of-rousing`: generate roadmap from PRD
 - `rites-of-sanctified-alteration`: add roadmap slice issue
+- `rites-of-the-doctrina-augmentata`: archive a completed change
 - `rites-of-true-aim`: write implementation plan
 - `rites-of-waking`: scaffold context directory tree
 
-**Prayer**
+#### Prayer
 
+- `prayer-of-iron-soul`: record recurring engineering lessons
 - `prayer-of-unbroken-thread`: research and record evidence
 
-**Canticle**
+#### Canticle
 
 - `canticle-of-binary-merge`: open PR, sync tracker
 - `canticle-of-cleaning`: triage and clean backlog

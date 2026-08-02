@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's scaffold safeguards take precedence.
 
 Materialize a selected starter in the current directory. This rite consumes the binding record. It does not select stacks, replace missing decisions with chat context, or overwrite the repository's context records.
 
@@ -29,7 +30,14 @@ Read [bootstrap-config.md](references/bootstrap-config.md) before execution.
 3. Read the handoff fully and validate its shape against [selection-contract.md](../litany-of-noospheric-binding/references/selection-contract.md).
 4. Resolve `starter_id` in [starter-catalog.md](../litany-of-noospheric-binding/references/starter-catalog.md) and its scaffold command in [bootstrap-config.md](references/bootstrap-config.md).
 5. If either lookup fails, report catalog drift and stop. Do not substitute another starter.
-6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence under `// [SYNAPTIC ALIGNMENT: PREFLIGHT] //`. Let the user correct an in-memory value or stop.
+6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence under `// [SYNAPTIC ALIGNMENT: PREFLIGHT] //`, followed by:
+
+   ```text
+   // [AWAITING CONFIRMATION] //
+   Confirm resolved binding, transmit an in-memory correction, or stop.
+   ```
+
+   Then wait.
 
 ## Protect existing work
 
@@ -89,7 +97,7 @@ Audit results are informative, not a blocking gate:
 
 ## Write verification record
 
-Write `context/changes/bootstrap-verification/verification.md`. If it exists, ask whether to overwrite, save as the next `verification-vN.md`, or stop.
+Write `context/changes/bootstrap-verification/verification.md`. If it exists, ask under `// [AWAITING CONFIRMATION] //` whether to overwrite, save as the next `verification-vN.md`, or stop.
 
 The record contains:
 

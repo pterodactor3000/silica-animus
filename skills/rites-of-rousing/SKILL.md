@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's roadmap schema takes precedence.
 
 Turn a product requirements document into an ordered roadmap. This rite decomposes and sequences work. It does not choose frameworks, libraries, schemas, file paths, implementation details, estimates, points, or delivery dates.
 
@@ -80,6 +81,7 @@ For every question:
 - Include at most two genuine alternatives, each with a one-line reason it is reasonable.
 - Include `Something else, I'll explain`.
 - Skip only values stated unambiguously in the artifacts. State the supporting quote when skipping.
+- Emit the request under `// [ROUSING: COGITATION REQUIRED] //` with `Transmit:` and end material choices under `// [AWAITING CONFIRMATION] //`.
 
 Do not ask separately about investment areas. Derive them from the main goal, non-functional requirements, baseline gaps, and unanswered questions. Present a short framing recap under `// [ROUSING: SEQUENCING COGITATION] //`, followed by `// [AWAITING CONFIRMATION] //`. Accept user overrides.
 

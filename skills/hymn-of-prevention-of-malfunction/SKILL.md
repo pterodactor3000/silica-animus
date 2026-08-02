@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's diagnostic schema takes precedence.
 
 Use this skill when the user says "review code", "check this PR", "review my changes", "code review", or "hymn-of-prevention-of-malfunction".
 
@@ -26,6 +27,17 @@ Use this skill when the user says "review code", "check this PR", "review my cha
 2. Read each changed file fully before judging it.
 3. Evaluate against the six categories below using the team's engineering conventions.
 4. Emit findings in severity order, then deliver a single verdict.
+
+If review scope is unavailable, emit:
+
+```text
+// [DIAGNOSTIC INTERROGATION: INPUT REQUIRED] //
+Transmit:
+1. Staged diff, pull request, branch, or file paths.
+2. Optional review focus.
+```
+
+Then wait.
 
 ## Review Categories
 

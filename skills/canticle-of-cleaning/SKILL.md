@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "clean backlog", "triage issues", "close duplicates", "tag untriaged", "flag stale", or "canticle-of-cleaning".
 
@@ -157,6 +158,7 @@ TEC-20: Dashboard tile style
   What: Themed header strip and uniform handout tiles on dashboard
   Flag: no assignee · Todo · milestone: Polish & theming
 
+// [AWAITING CONFIRMATION] //
 Approve **needs-assignee** for all 5 issues above? Reply: `approve all` · `skip` · or list IDs.
 ```
 

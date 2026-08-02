@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, clarification, confirmation, failure, and completion. This litany's discovery and note schemas take precedence.
 
 Turn an idea into structured discovery notes for a later requirements-writing rite. This is a facilitator, not a product generator: never invent vision, requirements, business rules, or decisions the user has not supplied.
 
@@ -59,12 +60,13 @@ State the proposed work in your own words:
 6. Write the confirmed context type and an empty checkpoint before discovery begins.
 
 Never replay a completed phase on resume. Continue at the next incomplete phase.
+Present every preflight or resume choice under `// [COGITATOR ARRAY: PREFLIGHT] //` followed by `// [AWAITING CONFIRMATION] //`.
 
 ## Facilitation loop
 
 Use this loop for every phase:
 
-1. State the artifact the phase will produce, then ask one open question.
+1. State the artifact the phase will produce under `// [COGITATOR ARRAY: <PHASE>] //`, then request the needed response with `Transmit:` and one open question.
 2. Identify ambiguity. Use a multi-select decision prompt for 3 to 5 real alternatives where useful.
 3. Put the recommended option first and label it `(Recommended)`. Include `Not sure yet` whenever it is plausible.
 4. Repeat the user's decision as a compact confirmation.

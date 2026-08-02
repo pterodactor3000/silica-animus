@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's findings and report schema take precedence.
 
 Examine the current project state before substantial agent-assisted work. This rite is read-only: it identifies risk, explains impact, and produces a prioritized report. It never installs packages, upgrades dependencies, edits configuration, or runs automatic security fixes.
 
@@ -168,7 +169,7 @@ List CI/CD, deployment configuration, and agent instruction files as follow-up w
 
 ## Write the report
 
-Build the report in memory. If `context/foundation/health-check.md` exists, ask whether to overwrite it, save as the next `health-check-vN.md`, or cancel.
+Build the report in memory. If `context/foundation/health-check.md` exists, ask under `// [AWAITING CONFIRMATION] //` whether to overwrite it, save as the next `health-check-vN.md`, or cancel.
 
 Write:
 

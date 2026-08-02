@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "open PR", "create pull request", "binary merge", "push and PR", or "canticle-of-binary-merge".
 
@@ -90,6 +91,7 @@ Skip state transition when issue is already in review-ready or done; note in sum
 After Step 6 preview, wait for chat reply. **Never use `AskQuestion`.**
 
 ```
+// [AWAITING CONFIRMATION] //
 Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve` · `skip` · or describe edits.
 ```
 
@@ -134,6 +136,7 @@ Test plan:
 // <who> :: Synaptic Alignment :: <when> //
 <https://…/pull/N: one sentence brief (draft)>
 
+// [AWAITING CONFIRMATION] //
 Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve` · `skip` · or describe edits.
 ```
 

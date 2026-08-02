@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "fabricate project", "sync PRD to Linear", "create project from roadmap", "update project from PRD", or "canticle-of-sacred-fabrication".
 
@@ -32,6 +33,8 @@ Use this skill when the user says "fabricate project", "sync PRD to Linear", "cr
 6. **Execute approved plan**: create or update project, milestones, and project description. Apply only what the overview promised.
 7. **Audit propagation (update mode only)**: post Liturgy audit comments on the project (and each affected milestone when the provider supports it). If repository MCP is available, find PRs linked to in-scope issues and post the same audit comment on each qualifying PR.
 8. **Emit summary**: report what was planned, approved, created/updated, and any failures.
+
+For a missing required artifact or unavailable project-management provider, emit `// [SACRED FABRICATION: FAILED] //` with `Operation:` and `Reason:`, then stop.
 
 ## Mode Detection
 
@@ -52,6 +55,7 @@ Record every detected change for the audit comment and overview.
 After Step 5 overview, wait for chat reply. **Never use `AskQuestion`**: overview must stay visible.
 
 ```
+// [AWAITING CONFIRMATION] //
 Approve **<create | update>** for project "<name>"? Reply: `approve` · `skip` · or describe edits.
 ```
 
@@ -87,6 +91,7 @@ Description sections: <comma-separated section names to write, e.g. Vision, Succ
 <PR #N>: linked issue <IDENTIFIER>: in scope: <yes | no>: <reason>
 … or `No repository MCP.` · or `No linked PRs in scope.`
 
+// [AWAITING CONFIRMATION] //
 Approve **<create | update>** for project "<name>"? Reply: `approve` · `skip` · or describe edits.
 ```
 

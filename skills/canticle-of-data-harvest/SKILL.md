@@ -17,12 +17,21 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific status schema takes precedence.
 
 Use this skill when the user says "status", "standup", "what's blocked", "what should I take", "triage", or "canticle-of-data-harvest".
 
 ## Workflow
 
-1. **Discover provider**: scan enabled MCP servers for issue/task tools (`list_issues`, `search_issues`, `get_issue`, or equivalent). If the user names a provider, use it when available. If multiple qualify, prefer the named one; otherwise pick the first that can list issues assigned to the current user. If none is available, say so and stop.
+1. **Discover provider**: scan enabled MCP servers for issue/task tools (`list_issues`, `search_issues`, `get_issue`, or equivalent). If the user names a provider, use it when available. If multiple qualify, prefer the named one; otherwise pick the first that can list issues assigned to the current user. If none is available, emit:
+
+   ```text
+   // [DATA HARVEST: FAILED] //
+   Operation: discover task-management provider
+   Reason: No enabled provider exposes issue-listing tools.
+   ```
+
+   Then stop.
 2. **Read tool schemas**: list and read MCP tool descriptors for the chosen provider before calling anything. Never guess parameter names.
 3. **Resolve scope**: default to issues assigned to the current user. If the user names a team, project, sprint, or cycle, narrow to that.
 4. **Fetch metadata once**: pull statuses/states and labels (or equivalent) from the provider and build a local map. Do not hardcode team-specific state names.

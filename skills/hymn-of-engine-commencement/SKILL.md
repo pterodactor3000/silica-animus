@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Use `// [ANALYSIS] //`, `// [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [FAILED] //`, `// [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's review schema takes precedence.
 
 ## Resolve input
 
@@ -27,7 +28,17 @@ Accept:
 - A direct plan path.
 - An optional `phase N` scope.
 
-With no input, select the most recently updated active change whose status is `implementing` or `implemented`, then ask the user to confirm it.
+With no input, select the most recently updated active change whose status is `implementing` or `implemented`, then emit:
+
+```text
+// [MOTIVE CONSECRATION: REVIEW TARGET] //
+Candidate: <change-id> · <plan path>
+
+// [AWAITING CONFIRMATION] //
+Confirm candidate, transmit another Change ID or plan path, or stop.
+```
+
+Then wait.
 
 Refuse archived plans. In fresh mode, read the plan, its `## Progress`, sibling `change.md`, and `context/foundation/lessons.md` fully. Read a sibling `plan-brief.md` when present.
 

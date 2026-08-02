@@ -17,6 +17,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Use `:` in headers. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's findings and report schema take precedence.
 
 Find plan defects before implementation begins. This rite reviews plans. It does not rewrite a plan unless the user selects a fix during triage.
 
@@ -29,7 +30,16 @@ Accept:
 - A direct path to `plan.md`.
 - `--quick`, which skips deep codebase verification.
 
-With no input, list active `context/changes/*/plan.md` files ordered by `change.md.updated` and ask the user to choose.
+With no input, list active `context/changes/*/plan.md` files ordered by `change.md.updated`, then emit:
+
+```text
+// [CONSECRATION: INPUT REQUIRED] //
+Transmit:
+1. Change ID or direct plan path.
+2. Optional `--quick` mode.
+```
+
+Then wait.
 
 Do not review archived plans. If the resolved plan is under `context/archive/`, stop and explain that archived changes must be replanned as a new change.
 
