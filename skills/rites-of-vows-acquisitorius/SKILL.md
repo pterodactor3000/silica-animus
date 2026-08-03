@@ -12,7 +12,10 @@ Drive approved E2E phases from `context/changes/<change-id>/plan.md`. This rite 
 
 The first emitted content on every invocation must be:
 
-:: *The Quest for Knowledge is our sacred task. Ours is not to understand or question, ours is to possess, to reclaim, to seize. Ours is the logic and the power.* ::
+| ::
+*The Quest for Knowledge is our sacred task. Ours is not to understand or question, ours is to possess, to reclaim, to seize. Ours is the logic and the power.*
+:: |
+| :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 
@@ -20,7 +23,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) to every chat message. This rite's templates take precedence.
 
-- Begin substantial lifecycle messages with `// [VOWS ACQUISITORIUS: <PHASE>] //`.
+- Begin substantial lifecycle messages with `// [VOWS ACQUISITORIUS: <PHASE>] //`. Content after every lifecycle header must start on a new line.
 - State verified risk, application status, action, and result in compact procedural diction.
 - Gate every write, progress update, and commit under `// [AWAITING CONFIRMATION] //`.
 - Never invoke a downstream rite automatically.

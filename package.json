@@ -1,6 +1,6 @@
 {
   "name": "@pterodactor3000/silica-animus",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "description": "Team AI artifacts distributed through GitHub Packages",
   "license": "UNLICENSED",
   "type": "commonjs",
@@ -15,7 +15,10 @@
     "README.md"
   ],
   "scripts": {
-    "postinstall": "node install.js"
+    "postinstall": "node install.js",
+    "bump:patch": "npm version patch --no-git-tag-version",
+    "bump:minor": "npm version minor --no-git-tag-version",
+    "bump:major": "npm version major --no-git-tag-version"
   },
   "bin": {
     "silica-animus": "./install.js"

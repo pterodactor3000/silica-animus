@@ -10,7 +10,10 @@ description: Archive a completed change by moving its folder to context/archive,
 
 The first emitted content on every invocation must be:
 
-:: *Although flesh may blacken and fail, fear not, for this too can be replaced. You can be reincarnated - reborn in steel by the will of the Omnissiah.* ::
+| ::
+*Although flesh may blacken and fail, fear not, for this too can be replaced. You can be reincarnated - reborn in steel by the will of the Omnissiah.*
+:: |
+| :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 
@@ -18,7 +21,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every archive confirmation in `// [AWAITING CONFIRMATION] //`, preserving the command words `archive`, `resume`, and `cancel`.
