@@ -10,7 +10,10 @@ description: Initialize context/changes/<change-id>/ with its change.md identity
 
 The first emitted content on every invocation must be:
 
-:: *This machine is discharged into your care. Fight with this machine, and guard it from the shame of defeat. Serve this machine, as you would have fight it for you. (response) - I shall.* ::
+| ::
+*This machine is discharged into your care. Fight with this machine, and guard it from the shame of defeat. Serve this machine, as you would have fight it for you. (response) - I shall.*
+:: |
+| :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 
@@ -18,7 +21,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.

@@ -12,10 +12,13 @@ Research the project before framing or planning. This rite investigates and reco
 
 The first emitted content on every invocation must be:
 
-:: *Iron over flesh,
+| ::
+*Iron over flesh,
 cogitation over thought,
 information over conjecture.
-Thus is purity, and victory, assured.* ::
+Thus is purity, and victory, assured.*
+:: |
+| :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 
@@ -23,7 +26,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [UNBROKEN THREAD: <PHASE>] //`. All text between `[` and `]` is uppercase.
+- Begin each substantial lifecycle message with `// [UNBROKEN THREAD: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state scope, evidence, confidence, and result.
 - Use `// [ANALYSIS] //`, `// [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [FAILED] //`, `// [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.

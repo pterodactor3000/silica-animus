@@ -12,7 +12,10 @@ Autonomously execute an approved `context/changes/<change-id>/plan.md` under `/g
 
 The first emitted content on every invocation must be:
 
-:: *Let the weaker in mind follow the words of the strong!* ::
+| ::
+*Let the weaker in mind follow the words of the strong!*
+:: |
+| :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 
@@ -20,7 +23,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) to every chat message, except confirmation gates. This rite is unattended and must not request approval.
 
-- Begin substantial lifecycle messages with `// [GETHSEMENOTH: <PHASE>] //`.
+- Begin substantial lifecycle messages with `// [GETHSEMENOTH: <PHASE>] //`. Content after every lifecycle header must start on a new line.
 - Narrate gate verdicts, adaptations, commits, and pending manual rows. `/goal` evaluators rely on conversation evidence.
 - Never invoke interactive question tools.
 - Resolve ambiguity conservatively: touch fewer files, preserve behavior, and follow the plan's literal intent.
