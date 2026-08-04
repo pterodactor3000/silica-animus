@@ -10,12 +10,7 @@ description: Add a new vertical slice to context/foundation/roadmap.md with acce
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -24,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's roadmap and tracker schemas take precedence.
 
 Use this skill when the user says "add a slice", "new roadmap slice", "create slice", "alter roadmap", or "rites-of-sanctified-alteration".
@@ -41,7 +36,7 @@ Use this skill when the user says "add a slice", "new roadmap slice", "create sl
 
 1. **Locate artifacts**: read `context/foundation/roadmap.md` fully. Read `context/foundation/prd.md` when validating PRD refs. If roadmap is missing, stop and point at `/10x-roadmap` unless the user supplies a path.
 2. **Parse baseline**: list existing `S-NN` / `F-NN` IDs, slice body pattern, and `## At a glance` / `## Backlog Handoff` table shape from the live file. Next slice ID = highest `S-NN` + 1 (zero-padded).
-3. **Intake**: gather fields per [slice-schema.md](references/slice-schema.md). Infer what you can from the user's message; ask for gaps under `// [SANCTIFIED ALTERATION: COGITATION REQUIRED] //` with a numbered `Transmit:` list. **Always collect acceptance criteria** before preview (Step 4).
+3. **Intake**: gather fields per [slice-schema.md](references/slice-schema.md). Infer what you can from the user's message; ask for gaps under `// [SANCTIFIED ALTERATION] :: [COGITATION REQUIRED] //` with a numbered `Transmit:` list. **Always collect acceptance criteria** before preview (Step 4).
 4. **Build draft**: assemble slice body, At a glance row, and Backlog Handoff row. Validate PRD refs against `prd.md` when available.
 5. **Preview**: emit roadmap preview and issue-tracker preview (see Output Format). End with roadmap approval ask. **No tools in this turn.**
 6. **Write roadmap**: on `approve`, insert slice in dependency order under `## Slices`, append At a glance and Backlog Handoff rows, bump roadmap frontmatter `updated`. Do not reorder unrelated slices.
@@ -113,13 +108,13 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE** in s
 ### Preview (before roadmap approval)
 
 ```
-// [SANCTIFIED ALTERATION: PREVIEW] //
+// [SANCTIFIED ALTERATION] :: [PREVIEW] //
 Next ID: S-NN · Change ID: <kebab-case> · Status: <proposed | ready | blocked>
 
-// [ROADMAP: AT A GLANCE ROW] //
+// [ROADMAP] :: [AT A GLANCE ROW] //
 | S-NN | <change-id> | <outcome truncated> | <prerequisites> | <PRD refs> | <status> |
 
-// [ROADMAP: SLICE BODY] //
+// [ROADMAP] :: [SLICE BODY] //
 ### S-NN: <Slice title>
 
 - **Outcome:** <user can …>
@@ -132,7 +127,7 @@ Next ID: S-NN · Change ID: <kebab-case> · Status: <proposed | ready | blocked>
 - **Risk:** <one line>
 - **Status:** <status>
 
-// [ROADMAP: BACKLOG HANDOFF ROW] //
+// [ROADMAP] :: [BACKLOG HANDOFF ROW] //
 | S-NN | <change-id> | <suggested issue title sans prefix> | <yes | no> | <notes> |
 
 // [ISSUE TRACKER PREVIEW] //

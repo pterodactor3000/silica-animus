@@ -10,12 +10,7 @@ description: Clean and triage a task backlog via MCP (Linear, Jira, GitHub Issue
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -24,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "clean backlog", "triage issues", "close duplicates", "tag untriaged", "flag stale", or "canticle-of-cleaning".
@@ -74,7 +69,7 @@ After Step 4 findings, approve in this **fixed order**: one category per turn:
 For each category where N > 0:
 
 **Part A: overview (required)**
-Post the full `// [CLEANING: OVERVIEW <CATEGORY>] //` block: every issue with plain title, **What**, and **Flag**. User must be able to decide without opening Linear.
+Post the full `// [CLEANING] :: [OVERVIEW <CATEGORY>] //` block: every issue with plain title, **What**, and **Flag**. User must be able to decide without opening Linear.
 
 **Part B: approval ask (same message, after overview)**
 One line at the bottom:
@@ -129,7 +124,7 @@ Findings rules:
 **Must be visible chat text**, not a tool prompt. One block per category turn.
 
 ```
-// [OVERVIEW: <CATEGORY NAME>] //
+// [OVERVIEW] :: [<CATEGORY NAME>] //
 Action: <what will happen if approved, e.g. "Add label needs-assignee">
 
 <IDENTIFIER>: <short plain title, not raw tracker slug>
@@ -161,7 +156,7 @@ Counts: duplicates 0 · unassigned 5 · missing AC 0 · missing milestone 0 · s
 Already clean: duplicates closed; AC tagged; milestones set; updated yesterday
 Proposed: needs-assignee (5)
 
-// [OVERVIEW: NEEDS-ASSIGNEE] //
+// [OVERVIEW] :: [NEEDS-ASSIGNEE] //
 Action: Add label needs-assignee
 
 TEC-19: Square UI containers

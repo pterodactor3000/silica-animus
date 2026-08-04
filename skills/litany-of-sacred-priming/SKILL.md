@@ -12,12 +12,7 @@ Research and record an MVP deployment decision in `context/foundation/infrastruc
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -26,7 +21,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) to every chat message. This litany's templates take precedence.
 
-- Begin substantial lifecycle messages with `// [SACRED PRIMING: <PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [SACRED PRIMING] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
 - State verified constraints, research status, recommendation, and result in compact procedural diction.
 - Gate every file write under `// [AWAITING CONFIRMATION] //`.
 - Never invoke a downstream rite automatically.
@@ -100,7 +95,7 @@ Before writing, inspect `context/foundation/infrastructure.md`.
 Present:
 
 ```text
-// [SACRED PRIMING: DECISION READY] //
+// [SACRED PRIMING] :: [DECISION READY] //
 Recommended platform: <platform>
 Runner-up: <platform>
 Hard constraints: <list>
@@ -153,7 +148,7 @@ The artifact must include:
 After a successful write, emit:
 
 ```text
-// [SACRED PRIMING: INFRASTRUCTURE DECISION RECORDED] //
+// [SACRED PRIMING] :: [INFRASTRUCTURE DECISION RECORDED] //
 Platform: <recommended platform>
 Runner-up: <platform>
 Artifact: <path>

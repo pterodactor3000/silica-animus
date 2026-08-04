@@ -10,9 +10,7 @@ description: Initialize context/changes/<change-id>/ with its change.md identity
 
 The first emitted content on every invocation must be:
 
-| ::
-*This machine is discharged into your care. Fight with this machine, and guard it from the shame of defeat. Serve this machine, as you would have fight it for you. (response) - I shall.*
-:: |
+| _This machine is discharged into your care. Fight with this machine, and guard it from the shame of defeat. Serve this machine, as you would have fight it for you. (response) - I shall._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's change-record schema takes precedence.
 
 Create one active change folder and its identity record. A change is one unit of work. Its research, planning, implementation, reviews, and related artifacts live under `context/changes/<change-id>/`.
@@ -47,7 +45,7 @@ The first token is a Change ID reference. Everything after it is freeform intent
 When no argument is provided, emit:
 
 ```text
-// [COMMISSION: INPUT REQUIRED] //
+// [COMMISSION] :: [INPUT REQUIRED] //
 Transmit a kebab-case Change ID and optional intent.
 
 rites-of-commission oauth-login
@@ -80,7 +78,7 @@ Check all conditions before creating any file:
 On invalid ID, stop with:
 
 ```text
-// [COMMISSION: FAILED] //
+// [COMMISSION] :: [FAILED] //
 Operation: validate Change ID
 Reason: "<id>" is not kebab-case. Use lowercase letters, digits, and single hyphens only, such as "oauth-login".
 ```
@@ -88,12 +86,12 @@ Reason: "<id>" is not kebab-case. Use lowercase letters, digits, and single hyph
 On collision, stop with:
 
 ```text
-// [COMMISSION: FAILED] //
+// [COMMISSION] :: [FAILED] //
 Operation: reserve Change ID
 Reason: change "<id>" already exists at <path>. Pick a different Change ID or work inside the existing folder.
 ```
 
-If `context/changes/` is absent, stop with `// [COMMISSION: FAILED] //`, identify the missing parent, and direct the user to **rites-of-waking**. Do not create the parent structure here.
+If `context/changes/` is absent, stop with `// [COMMISSION] :: [FAILED] //`, identify the missing parent, and direct the user to **rites-of-waking**. Do not create the parent structure here.
 
 ## Create the identity record
 
@@ -131,7 +129,7 @@ Use today's date for both dates.
 
 ## Roadmap compatibility
 
-When `context/foundation/roadmap.md` exists, search it for the Change ID and report under `// [COMMISSION: ROADMAP COMPATIBILITY] //`:
+When `context/foundation/roadmap.md` exists, search it for the Change ID and report under `// [COMMISSION] :: [ROADMAP COMPATIBILITY] //`:
 
 - If found, report its roadmap ID and status.
 - If found but blocked, explain that planning must wait for its recorded blocker.
@@ -143,7 +141,7 @@ When `context/foundation/roadmap.md` exists, search it for the Change ID and rep
 After success, report:
 
 ```text
-// [COMMISSION: SUMMARY] //
+// [COMMISSION] :: [SUMMARY] //
 Change ID: <change-id> · Status: new
 Record: context/changes/<change-id>/change.md · Created: <YYYY-MM-DD>
 

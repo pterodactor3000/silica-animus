@@ -10,9 +10,7 @@ description: Validate a product, feature, service, workflow, or internal tool be
 
 The first emitted content on every invocation must be:
 
-| ::
-*The Magi of the forge-temples are the blessed intermediaries. They are sanctified in the augurs of the Machine God by their knowledge. In pure and logical benediction do they grant us the word of the Omnissiah.*
-:: |
+| _The Magi of the forge-temples are the blessed intermediaries. They are sanctified in the augurs of the Machine God by their knowledge. In pure and logical benediction do they grant us the word of the Omnissiah._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [BENEDICTION: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [BENEDICTION] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, clarification, confirmation, failure, and completion. This skill's explicit templates take precedence.
 
 Validate an idea before implementation. Extract evidence from past behavior and concrete pain, not approval of a proposed solution.
@@ -56,7 +54,7 @@ Accept:
 If no input exists, emit:
 
 ```text
-// [BENEDICTION: INPUT REQUIRED] //
+// [BENEDICTION] :: [INPUT REQUIRED] //
 Transmit:
 1. Proposed machine, feature, service, workflow, or process.
 2. Target operators, customers, or roles.
@@ -95,7 +93,7 @@ Before generating questions, test:
 Ask at most three clarifying questions when needed. Use a Cogitation Unit request, not conversational filler:
 
 ```text
-// [BENEDICTION: COGITATION REQUIRED] //
+// [BENEDICTION] :: [COGITATION REQUIRED] //
 Verified input: <what is established>.
 Unresolved datum: <what prevents evidence-based validation>.
 
@@ -116,7 +114,7 @@ Classify each draft question:
 For each recalibration, emit:
 
 ```text
-// [BENEDICTION: QUESTION RECALIBRATION] //
+// [BENEDICTION] :: [QUESTION RECALIBRATION] //
 Submitted query:
 [weak question]
 
@@ -129,7 +127,7 @@ Expected signal:
 
 ### 4. Produce interview protocol
 
-Emit an interview protocol under `// [BENEDICTION: INTERVIEW PROTOCOL] //`. Create a 20 to 30 minute protocol with 8 to 12 neutral questions:
+Emit an interview protocol under `// [BENEDICTION] :: [INTERVIEW PROTOCOL] //`. Create a 20 to 30 minute protocol with 8 to 12 neutral questions:
 
 1. Operational context: role, workflow, frequency.
 2. Recent occurrence: reconstruct the last real incident.
@@ -143,7 +141,7 @@ Include optional follow-ups only where an answer exposes useful evidence. Questi
 
 ### 5. Produce survey protocol
 
-Emit a survey protocol under `// [BENEDICTION: SURVEY PROTOCOL] //`. Create a survey of 6 to 10 questions:
+Emit a survey protocol under `// [BENEDICTION] :: [SURVEY PROTOCOL] //`. Create a survey of 6 to 10 questions:
 
 - Include one screener to verify the respondent performs the relevant workflow.
 - Prefer ranges for frequency and effort.
@@ -153,7 +151,7 @@ Emit a survey protocol under `// [BENEDICTION: SURVEY PROTOCOL] //`. Create a su
 
 ### 6. Define decision criteria
 
-Emit decision criteria under `// [BENEDICTION: DECISION CRITERIA] //`. End with:
+Emit decision criteria under `// [BENEDICTION] :: [DECISION CRITERIA] //`. End with:
 
 - **Proceed**: observable threshold for recurring, costly friction.
 - **Narrow scope**: mixed evidence that identifies a smaller verified problem.
@@ -171,7 +169,7 @@ Use context-appropriate thresholds. Examples:
 When validation material is complete, offer to write results to `context/team/mom-test-validation.md` when `context/` exists or the user requests a durable artifact. Create `context/team/` if needed. Respect a user-selected path. Ask:
 
 ```text
-// [BENEDICTION: VALIDATION COMPLETE] //
+// [BENEDICTION] :: [VALIDATION COMPLETE] //
 Evidence protocol compiled: <interview, survey, or both>.
 Artifact path: context/team/mom-test-validation.md
 

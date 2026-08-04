@@ -10,12 +10,7 @@ description: Fabricate or update a project-management project from context/found
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -24,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "fabricate project", "sync PRD to Linear", "create project from roadmap", "update project from PRD", or "canticle-of-sacred-fabrication".
@@ -48,7 +43,7 @@ Use this skill when the user says "fabricate project", "sync PRD to Linear", "cr
 7. **Audit propagation (update mode only)**: post Liturgy audit comments on the project (and each affected milestone when the provider supports it). If repository MCP is available, find PRs linked to in-scope issues and post the same audit comment on each qualifying PR.
 8. **Emit summary**: report what was planned, approved, created/updated, and any failures.
 
-For a missing required artifact or unavailable project-management provider, emit `// [SACRED FABRICATION: FAILED] //` with `Operation:` and `Reason:`, then stop.
+For a missing required artifact or unavailable project-management provider, emit `// [SACRED FABRICATION] :: [FAILED] //` with `Operation:` and `Reason:`, then stop.
 
 ## Mode Detection
 
@@ -83,7 +78,7 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE**: sec
 ### Overview (before approval: required)
 
 ```
-// [SACRED FABRICATION: OVERVIEW] //
+// [SACRED FABRICATION] :: [OVERVIEW] //
 Mode: <create | update> · Provider: <name> · Project: <PRD project name>
 PRD: v<version> · Roadmap: <slice count> slices · <stream count> streams
 
@@ -97,11 +92,11 @@ Description sections: <comma-separated section names to write, e.g. Vision, Succ
   Scope: <one line from stream Note or derived from slice outcomes>
 … one block per stream; or `None: roadmap has no Streams section.`
 
-// [CHANGES: UPDATE MODE ONLY] //
+// [CHANGES] :: [UPDATE MODE ONLY] //
 <field or milestone>: <what changed>: <why, from PRD/roadmap diff>
 … or `None: already in sync.`
 
-// [PR AUDIT: UPDATE MODE ONLY] //
+// [PR AUDIT] :: [UPDATE MODE ONLY] //
 <PR #N>: linked issue <IDENTIFIER>: in scope: <yes | no>: <reason>
 … or `No repository MCP.` · or `No linked PRs in scope.`
 
@@ -147,15 +142,15 @@ Provider: <name> · Mode: <create | update> · Executed: <YYYY-MM-DD>
 On **update mode only**, post this exact format (Markdown body) to the project and to each in-scope linked PR:
 
 ```
-// [WHO] // :: Liturgy of Holy Sustenance :: // <when> //
+// <who> :: Liturgy of Holy Sustenance :: <when> //
 <what changed; why>
 ```
 
-| Field                 | Rule                                                                                                            |
-| --------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `<who>`               | Current user display name from MCP if available; else `agent`: **uppercase inside brackets** in emitted output |
-| `<when>`              | `YYYY-MM-DD` (today)                                                                                            |
-| `<what changed; why>` | One or two sentences from the diff: concrete IDs (`FR-003`, `S-02`, stream B) and rationale from PRD/roadmap   |
+| Field                 | Rule                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `<who>`               | Current user display name from MCP if available; else `agent`                                                 |
+| `<when>`              | `YYYY-MM-DD` (today)                                                                                          |
+| `<what changed; why>` | One or two sentences from the diff: concrete IDs (`FR-003`, `S-02`, stream B) and rationale from PRD/roadmap |
 
 Post the **same body** on project, affected milestones (when supported), and each in-scope PR. Do not paraphrase differently per target.
 

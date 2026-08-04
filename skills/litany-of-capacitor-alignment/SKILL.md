@@ -12,12 +12,7 @@ Separate observation from claimed cause and proposed response before planning be
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -26,9 +21,9 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [CAPACITOR ALIGNMENT: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [CAPACITOR ALIGNMENT] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, hypothesis status, and result.
-- Use `// [ANALYSIS] //`, `// [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [FAILED] //`, `// [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
+- Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, clarification, confirmation, failure, and completion. This litany's framing templates take precedence.
@@ -55,7 +50,7 @@ Accept a problem statement, a Change ID, or a file path.
 When no input is supplied, emit:
 
 ```text
-// [CAPACITOR ALIGNMENT: AWAITING PRIMARY IMPULSE] //
+// [CAPACITOR ALIGNMENT] :: [AWAITING PRIMARY IMPULSE] //
 Transmit:
 1. Observation: what is happening or what scope is in question.
 2. Initial framing: suspected cause or proposed approach.
@@ -76,7 +71,7 @@ Record these separately and preserve the user's wording:
 Echo the separation before investigation:
 
 ```text
-// [CAPACITOR ALIGNMENT: INITIAL IMPULSE] //
+// [CAPACITOR ALIGNMENT] :: [INITIAL IMPULSE] //
 Observation: <literal observable>
 Initial framing: <user theory or approach>
 Proposed direction: <requested response>
@@ -94,7 +89,7 @@ Read the relevant code, documents, and adjacent context. Build only plausible di
 Present:
 
 ```text
-// [CAPACITOR ALIGNMENT: DIMENSION MAP] //
+// [CAPACITOR ALIGNMENT] :: [DIMENSION MAP] //
 1. <dimension>: <what evidence would indicate a break here>
 2. <dimension>: <what evidence would indicate a break here> [INITIAL FRAMING]
 3. <dimension>: <what evidence would indicate a break here>
@@ -191,7 +186,7 @@ Keep the brief focused. Do not include implementation phases, file-change prescr
 Emit:
 
 ```text
-// [CAPACITOR ALIGNMENT: FRAME SEALED] //
+// [CAPACITOR ALIGNMENT] :: [FRAME SEALED] //
 Change: <change-id> · Confidence: <HIGH | MEDIUM | LOW>
 Observation: <one line>
 Initial framing: <one line>

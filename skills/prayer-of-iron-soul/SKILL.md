@@ -10,12 +10,7 @@ description: Record one recurring engineering lesson in context/foundation/lesso
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -24,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [IRON SOUL: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [IRON SOUL] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `append`, `edit`, and `cancel`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, clarification, confirmation, failure, and completion. This prayer's lesson-record schema takes precedence.
 
 Append one recurring rule to `context/foundation/lessons.md`. A lesson is a reusable rule, not a one-off incident record.
@@ -40,7 +35,7 @@ Append one recurring rule to `context/foundation/lessons.md`. A lesson is a reus
 If a freeform description is included, retain it only as a Rule suggestion. Otherwise, emit:
 
 ```text
-// [IRON SOUL: INPUT REQUIRED] //
+// [IRON SOUL] :: [INPUT REQUIRED] //
 Transmit:
 1. Context: subsystem, phase, or file pattern.
 2. Problem: concrete failure without the rule.
@@ -55,7 +50,7 @@ Then wait.
 1. Collect all four fields from the user. Do not pre-fill them. If a freeform intent exists, surface it only as a Rule suggestion.
 2. Derive a short imperative H2 title from the Rule field. Render:
 
-   // [IRON SOUL: LESSON PREVIEW] //
+   // [IRON SOUL] :: [LESSON PREVIEW] //
 
    ```markdown
    ## <Short imperative rule title>
@@ -86,7 +81,7 @@ Then wait.
 7. Emit:
 
    ```text
-   // [IRON SOUL: LESSON SEALED] //
+   // [IRON SOUL] :: [LESSON SEALED] //
    Artifact: context/foundation/lessons.md
    Rule: <title>
    ```

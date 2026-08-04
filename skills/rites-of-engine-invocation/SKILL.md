@@ -10,9 +10,7 @@ description: Scaffold a greenfield project from context/foundation/tech-stack.md
 
 The first emitted content on every invocation must be:
 
-| ::
-*Thus we invoke the Master of All Knowledge. Shed Your powers upon this machine. Invest this device with Your holy charge.*
-:: |
+| _Thus we invoke the Master of All Knowledge. Shed Your powers upon this machine. Invest this device with Your holy charge._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's scaffold safeguards take precedence.
 
 Materialize a selected starter in the current directory. This rite consumes the binding record. It does not select stacks, replace missing decisions with chat context, or overwrite the repository's context records.
@@ -41,7 +39,7 @@ Read [bootstrap-config.md](references/bootstrap-config.md) before execution.
 3. Read the handoff fully and validate its shape against [selection-contract.md](../litany-of-noospheric-binding/references/selection-contract.md).
 4. Resolve `starter_id` in [starter-catalog.md](../litany-of-noospheric-binding/references/starter-catalog.md) and its scaffold command in [bootstrap-config.md](references/bootstrap-config.md).
 5. If either lookup fails, report catalog drift and stop. Do not substitute another starter.
-6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence under `// [SYNAPTIC ALIGNMENT: PREFLIGHT] //`, followed by:
+6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence under `// [SYNAPTIC ALIGNMENT] :: [PREFLIGHT] //`, followed by:
 
    ```text
    // [AWAITING CONFIRMATION] //
@@ -54,7 +52,7 @@ Read [bootstrap-config.md](references/bootstrap-config.md) before execution.
 
 Check the current directory for scaffold fingerprints such as `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Gemfile`, `pom.xml`, `composer.json`, `*.csproj`, or `pubspec.yaml`.
 
-If any exist, warn under `// [SYNAPTIC ALIGNMENT: EXISTING WORK DETECTED] //` and ask for explicit confirmation under `// [AWAITING CONFIRMATION] //` before running a scaffold command.
+If any exist, warn under `// [SYNAPTIC ALIGNMENT] :: [EXISTING WORK DETECTED] //` and ask for explicit confirmation under `// [AWAITING CONFIRMATION] //` before running a scaffold command.
 
 The conflict policy is binding:
 
@@ -92,7 +90,7 @@ If the command fails:
 1. Do not merge files.
 2. Leave `.synaptic-scaffold/` in place for inspection.
 3. Write a partial verification record with `scaffold_status: failed`.
-4. Report the exit status and final stderr lines under `// [SYNAPTIC ALIGNMENT: FAILED] //`.
+4. Report the exit status and final stderr lines under `// [SYNAPTIC ALIGNMENT] :: [FAILED] //`.
 5. Stop. Do not run an audit.
 
 ## Audit the aligned project
@@ -153,7 +151,7 @@ audit_command: <command|skipped>
 ## Completion response
 
 ```text
-// [SYNAPTIC ALIGNMENT: MATERIALIZATION COMPLETE] //
+// [SYNAPTIC ALIGNMENT] :: [MATERIALIZATION COMPLETE] //
 Starter: <starter id>
 Scaffold: <files moved and conflicts>
 Audit: <summary>

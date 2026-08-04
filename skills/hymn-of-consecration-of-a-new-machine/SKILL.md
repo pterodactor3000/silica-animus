@@ -10,9 +10,7 @@ description: Review an implementation plan for roadmap alignment, substance, fea
 
 The first emitted content on every invocation must be:
 
-| ::
-*Oh great Vessel of Honour, May your servo-motors be guarded, Against malfunction, As your spirit is guarded from impurity. We beseech the Machine God to watch over you. Let flow the sacred oils, And let not the sorrows of the Seven Perplexities trouble thine pistons. Let flow the blessed unguents, And may thine circuitry remain divinely blessed.*
-:: |
+| _Oh great Vessel of Honour, May your servo-motors be guarded, Against malfunction, As your spirit is guarded from impurity. We beseech the Machine God to watch over you. Let flow the sacred oils, And let not the sorrows of the Seven Perplexities trouble thine pistons. Let flow the blessed unguents, And may thine circuitry remain divinely blessed._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's findings and report schema take precedence.
 
 Find plan defects before implementation begins. This rite reviews plans. It does not rewrite a plan unless the user selects a fix during triage.
@@ -44,7 +42,7 @@ Accept:
 With no input, list active `context/changes/*/plan.md` files ordered by `change.md.updated`, then emit:
 
 ```text
-// [CONSECRATION: INPUT REQUIRED] //
+// [CONSECRATION] :: [INPUT REQUIRED] //
 Transmit:
 1. Change ID or direct plan path.
 2. Optional `--quick` mode.
@@ -154,7 +152,7 @@ Assign a verdict for each dimension: `PASS`, `WARNING`, or `FAIL`.
 
 Sort findings by severity: Critical, Warning, Observation.
 
-Present the chat report under `// [CONSECRATION: PLAN REVIEW] //`, with `// [ANALYSIS] //`, `// [FINDINGS] //`, and `// [VERDICT] //` sections. Preserve the following markdown structure when saving the report artifact:
+Present the chat report under `// [CONSECRATION] :: [PLAN REVIEW] //`, with `// [ANALYSIS] //`, `// [FINDINGS] //`, and `// [VERDICT] //` sections. Preserve the following markdown structure when saving the report artifact:
 
 ```markdown
 # Plan Review: <Plan title>
@@ -228,7 +226,7 @@ Mark non-edits as `SKIPPED`, `ACCEPTED`, or `DISMISSED`. Never argue after a use
 
 In resume mode, read all saved findings and process only `Decision: PENDING` entries.
 
-After triage, report fixed, skipped, accepted, and dismissed findings under `// [CONSECRATION: TRIAGE SUMMARY] //`. Recompute the verdict when fixes materially affect it, then provide a `// [NEXT DIRECTIVE] //`.
+After triage, report fixed, skipped, accepted, and dismissed findings under `// [CONSECRATION] :: [TRIAGE SUMMARY] //`. Recompute the verdict when fixes materially affect it, then provide a `// [NEXT DIRECTIVE] //`.
 
 ## Review boundaries
 

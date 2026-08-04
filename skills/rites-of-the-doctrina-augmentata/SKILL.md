@@ -10,9 +10,7 @@ description: Archive a completed change by moving its folder to context/archive,
 
 The first emitted content on every invocation must be:
 
-| ::
-*Although flesh may blacken and fail, fear not, for this too can be replaced. You can be reincarnated - reborn in steel by the will of the Omnissiah.*
-:: |
+| _Although flesh may blacken and fail, fear not, for this too can be replaced. You can be reincarnated - reborn in steel by the will of the Omnissiah._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every archive confirmation in `// [AWAITING CONFIRMATION] //`, preserving the command words `archive`, `resume`, and `cancel`.
-- Report errors in `// [DOCTRINA AUGMENTATA: FAILED] //` with operation and decisive reason.
+- Report errors in `// [DOCTRINA AUGMENTATA] :: [FAILED] //` with operation and decisive reason.
 - End completion with `// [NEXT DIRECTIVE] //` only when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's archive and roadmap schemas take precedence.
 
 Move a completed change from `context/changes/<change-id>/` to `context/archive/<created-date>-<change-id>/`. Stamp `change.md` with archived status, preserve history with `git mv` when available, and close an exact matching roadmap item when present.
@@ -41,7 +39,7 @@ Accept a kebab-case Change ID or a path to `context/changes/<change-id>/`.
 When no input is supplied, emit:
 
 ```text
-// [DOCTRINA AUGMENTATA: INPUT REQUIRED] //
+// [DOCTRINA AUGMENTATA] :: [INPUT REQUIRED] //
 Transmit:
 1. Change ID.
 2. Active change-folder path.
@@ -57,7 +55,7 @@ Normalize the first whitespace-delimited token:
 
 Resolve `context/changes/<change-id>/` and read its `change.md` frontmatter.
 
-Stop with `// [DOCTRINA AUGMENTATA: FAILED] //` when:
+Stop with `// [DOCTRINA AUGMENTATA] :: [FAILED] //` when:
 
 - The active change folder does not exist. Check `context/archive/` for a directory ending in `-<change-id>` and report it as already archived when found.
 - `change.md` reports `status: archived` while the folder remains active.
@@ -73,7 +71,7 @@ Before warning or moving anything, verify:
 When either check fails, emit:
 
 ```text
-// [DOCTRINA AUGMENTATA: FAILED] //
+// [DOCTRINA AUGMENTATA] :: [FAILED] //
 Operation: archive preflight
 Reason: <uncommitted change-folder path or pre-existing staged path>
 Required action: Commit, stash, or unstage the reported work, then invoke this rite again.
@@ -96,7 +94,7 @@ Collect these non-blocking warnings:
 Present all warnings together:
 
 ```text
-// [DOCTRINA AUGMENTATA: ARCHIVE ASSESSMENT] //
+// [DOCTRINA AUGMENTATA] :: [ARCHIVE ASSESSMENT] //
 Change: <change-id>
 Source: context/changes/<change-id>/
 Destination: context/archive/<created-date>-<change-id>/
@@ -166,7 +164,7 @@ Do not pass `--no-verify`, signing-bypass flags, or amend options. If a hook fai
 Emit:
 
 ```text
-// [DOCTRINA AUGMENTATA: ARCHIVISATION SEALED] //
+// [DOCTRINA AUGMENTATA] :: [ARCHIVISATION SEALED] //
 Change: <change-id>
 Archive: context/archive/<created-date>-<change-id>/
 change.md: status archived · archived_at <timestamp>

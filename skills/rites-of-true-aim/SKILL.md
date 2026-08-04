@@ -10,12 +10,7 @@ description: Create an implementation plan for a ready roadmap item by researchi
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -24,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's plan and brief schemas take precedence.
 
 Turn one roadmap item into a complete, actionable implementation plan. This rite plans one Change ID at a time. It does not implement the plan.
@@ -46,7 +41,7 @@ Accept one of:
 When no input is supplied, emit:
 
 ```text
-// [TRUE AIM: INPUT REQUIRED] //
+// [TRUE AIM] :: [INPUT REQUIRED] //
 Transmit:
 1. Ready roadmap Change ID or roadmap ID.
 2. Task description, frame brief, research record, or existing plan path.
@@ -106,7 +101,7 @@ Assess complexity from the verified scope:
 Present the assessment and ask the user to confirm it under:
 
 ```text
-// [TRUE AIM: COMPLEXITY ASSESSMENT] //
+// [TRUE AIM] :: [COMPLEXITY ASSESSMENT] //
 Change: <change-id> · Assessment: <Low | Medium | High>
 Evidence: <verified scope and integration factors>
 Questions remaining: <count and decision areas>
@@ -144,7 +139,7 @@ Build a phased plan before writing it:
 Present the phase outline and get user approval before writing plan files:
 
 ```text
-// [TRUE AIM: PHASE PROPOSAL] //
+// [TRUE AIM] :: [PHASE PROPOSAL] //
 Phase 1: <name> · <outcome>
 Phase 2: <name> · <outcome>
 ...
@@ -329,4 +324,4 @@ Before reporting completion, verify:
 7. References point to real files and code locations.
 8. The plan contains no unresolved material questions.
 
-Report completion under `// [TRUE AIM: PLAN SEALED] //` with the plan and brief paths, roadmap item, phase count, and key risks. Follow with `// [NEXT DIRECTIVE] //` and one recommended manual action. Do not implement automatically.
+Report completion under `// [TRUE AIM] :: [PLAN SEALED] //` with the plan and brief paths, roadmap item, phase count, and key risks. Follow with `// [NEXT DIRECTIVE] //` and one recommended manual action. Do not implement automatically.

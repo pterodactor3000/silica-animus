@@ -12,9 +12,7 @@ Turn repeated friction or unmet need into a build, buy, complement, or wait deci
 
 The first emitted content on every invocation must be:
 
-| ::
-*Broadcast the psalms of war to drive the macroclades to triumph.*
-:: |
+| _Broadcast the psalms of war to drive the macroclades to triumph._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -23,7 +21,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) to every chat message. This litany's templates take precedence.
 
-- Begin substantial lifecycle messages with `// [WAR DOCTRINA ALPHA: <PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [WAR DOCTRINA ALPHA] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
 - Use compact procedural diction. State signal, evidence, decision, and consequence.
 - Gate each artifact write under `// [AWAITING CONFIRMATION] //`.
 - Never invoke another rite automatically.
@@ -37,7 +35,7 @@ If no concrete signal is supplied, request three to five recurring frictions and
 Ask one data question:
 
 ```text
-// [WAR DOCTRINA ALPHA: DATA CONSTRAINT] //
+// [WAR DOCTRINA ALPHA] :: [DATA CONSTRAINT] //
 Transmit:
 1. Mock, local, read-only, or non-sensitive data.
 2. Real company, customer, or production data.
@@ -112,7 +110,7 @@ State the consequence of the selected route. Do not start another workflow unles
 Offer to save the final map:
 
 ```text
-// [WAR DOCTRINA ALPHA: MAP READY] //
+// [WAR DOCTRINA ALPHA] :: [MAP READY] //
 Signals classified: <count>
 Recommended candidate: <candidate|none>
 Data constraint: <classification>
@@ -146,7 +144,7 @@ Create the target directory only after explicit approval. Use this structure:
 On completion:
 
 ```text
-// [WAR DOCTRINA ALPHA: MAP SEALED] //
+// [WAR DOCTRINA ALPHA] :: [MAP SEALED] //
 Artifact: <path>
 Decision: <build|buy|complement|wait>
 Candidate: <name|none>

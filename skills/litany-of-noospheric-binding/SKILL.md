@@ -10,12 +10,7 @@ description: Select a greenfield project starter and technology stack from a wri
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -24,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, clarification, confirmation, failure, and completion. This litany's selection record schema takes precedence.
 
 Bind a written product definition to a practical starter and stack. This rite facilitates an explicit engineering decision over a curated catalog. It does not select from memory alone or silently impose a stack.
@@ -59,7 +54,7 @@ Report the extracted priors and detected technology-forcing feature signals:
 - File storage
 - Internationalization
 
-Present the priors under `// [NOOSPHERIC BINDING: PRIORS DETECTED] //`, then ask:
+Present the priors under `// [NOOSPHERIC BINDING] :: [PRIORS DETECTED] //`, then ask:
 
 ```text
 // [AWAITING CONFIRMATION] //
@@ -78,7 +73,7 @@ Find the product type and language family in [starter-catalog.md](references/sta
 - If no default exists, take the custom path.
 
 The default is editorial, never silent. The user must explicitly accept it.
-Present every candidate, preference, and record-collision choice under a concrete `// [NOOSPHERIC BINDING: <PHASE>] //` header followed by `// [AWAITING CONFIRMATION] //`.
+Present every candidate, preference, and record-collision choice under a concrete `// [NOOSPHERIC BINDING] :: [<PHASE>] //` header followed by `// [AWAITING CONFIRMATION] //`.
 
 ### Standard path
 
@@ -129,7 +124,7 @@ If the user explicitly wants a failing candidate, name every failed gate, presen
 For every lead, provide:
 
 ```text
-// [NOOSPHERIC BINDING: CANDIDATE VERDICT] //
+// [NOOSPHERIC BINDING] :: [CANDIDATE VERDICT] //
 Lead: <starter id> - <name>
 Scaffolding confidence: <verified | first-class | best-effort>
 Rationale: <one concise paragraph>
@@ -158,7 +153,7 @@ Write only after an explicit choice. The body is one paragraph, no more than 200
 ## Completion response
 
 ```text
-// [NOOSPHERIC BINDING: SEAL APPLIED] //
+// [NOOSPHERIC BINDING] :: [SEAL APPLIED] //
 Starter: <starter id>
 Path: <standard | custom>
 Scaffolding confidence: <verified | first-class | best-effort>
