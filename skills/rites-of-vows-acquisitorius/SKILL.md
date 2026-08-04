@@ -12,9 +12,7 @@ Drive approved E2E phases from `context/changes/<change-id>/plan.md`. This rite 
 
 The first emitted content on every invocation must be:
 
-| ::
-*The Quest for Knowledge is our sacred task. Ours is not to understand or question, ours is to possess, to reclaim, to seize. Ours is the logic and the power.*
-:: |
+| _The Quest for Knowledge is our sacred task. Ours is not to understand or question, ours is to possess, to reclaim, to seize. Ours is the logic and the power._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -23,7 +21,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) to every chat message. This rite's templates take precedence.
 
-- Begin substantial lifecycle messages with `// [VOWS ACQUISITORIUS: <PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [VOWS ACQUISITORIUS] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
 - State verified risk, application status, action, and result in compact procedural diction.
 - Gate every write, progress update, and commit under `// [AWAITING CONFIRMATION] //`.
 - Never invoke a downstream rite automatically.
@@ -43,7 +41,7 @@ For plan-driven work, read the whole plan, especially `## Progress`, then read `
 If no plan or standalone risk is available, emit:
 
 ```text
-// [VOWS ACQUISITORIUS: INPUT REQUIRED] //
+// [VOWS ACQUISITORIUS] :: [INPUT REQUIRED] //
 Transmit:
 1. Change ID and optional phase, plan path, or browser-level risk.
 ```
@@ -119,7 +117,7 @@ If the test stays green, its assertion is decorative. Return to PLAN or GENERATE
 After a green run and reverted deliberate break, present:
 
 ```text
-// [VOWS ACQUISITORIUS: RISK VERIFIED] //
+// [VOWS ACQUISITORIUS] :: [RISK VERIFIED] //
 Risk: <named risk>
 Spec: <path>
 Verification: green; deliberate break detected
@@ -150,7 +148,7 @@ When another eligible phase remains, report status and await confirmation to con
 When all relevant Progress rows are complete, update `change.md` to `status: implemented` only after user approval. Commit remaining plan and status changes separately if needed.
 
 ```text
-// [VOWS ACQUISITORIUS: E2E SEALED] //
+// [VOWS ACQUISITORIUS] :: [E2E SEALED] //
 Change: <change-id>
 Risks protected: <count>
 Specs added: <paths>

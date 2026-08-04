@@ -10,9 +10,7 @@ description: Initialize the project context structure by scaffolding context/cha
 
 The first emitted content on every invocation must be:
 
-| ::
-*As the blood of the slain is laid upon you, so may you lay the enemy's blood at the feet of the Omnissiah. Lay blood at the Machine God's feet. As the rune of protection is inscribed upon you, so may the litanies of protection ward your soul. May your soul be guarded from impurity. As the warriors within you guide your weapons, may you, in your turn, guide their lives. Stand true against the trials of war.*
-:: |
+| _As the blood of the slain is laid upon you, so may you lay the enemy's blood at the feet of the Omnissiah. Lay blood at the Machine God's feet. As the rune of protection is inscribed upon you, so may the litanies of protection ward your soul. May your soul be guarded from impurity. As the warriors within you guide your weapons, may you, in your turn, guide their lives. Stand true against the trials of war._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's context-tree schema takes precedence.
 
 Scaffold the project context skeleton:
@@ -101,7 +99,7 @@ Do not put change-scoped work here. Research, plans, and reviews that belong to 
 Report all six artifacts, using `created` or `present` for each:
 
 ```text
-// [WAKING: CONTEXT MANIFEST] //
+// [WAKING] :: [CONTEXT MANIFEST] //
 context/changes/                [created|present]
 context/changes/README.md       [created|present]
 context/archive/                [created|present]
@@ -116,7 +114,7 @@ Then state:
 - `context/archive/` holds completed change records.
 - `context/foundation/` holds living documents shared across changes.
 
-Close with `// [WAKING: SUMMARY] //` and `// [NEXT DIRECTIVE] //` when the user must manually choose a follow-on rite.
+Close with `// [WAKING] :: [SUMMARY] //` and `// [NEXT DIRECTIVE] //` when the user must manually choose a follow-on rite.
 
 Stop after the report. Do not invoke another workflow automatically.
 

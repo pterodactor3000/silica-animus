@@ -8,13 +8,13 @@ These conventions govern agent chat output only. Do not alter generated artifact
 
 Use `{class}-of-{stem}` for a skill directory and its frontmatter `name`. Select the class by primary workflow:
 
-| Prefix | Use when |
-| --- | --- |
-| `litany-` | Main loop is agent and user dialogue: facilitation, confirmation, or decision interview. |
-| `hymn-` | Review or audit of codebase, plan, implementation, or project readiness. |
-| `rites-` | Generate or scaffold artifacts, or execute an implementation workflow. |
-| `prayer-` | Work does not fit another class. |
-| `canticle-` | Issue-tracker or project-management workflow using MCP. |
+| Prefix      | Use when                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------- |
+| `litany-`   | Main loop is agent and user dialogue: facilitation, confirmation, or decision interview. |
+| `hymn-`     | Review or audit of codebase, plan, implementation, or project readiness.                 |
+| `rites-`    | Generate or scaffold artifacts, or execute an implementation workflow.                   |
+| `prayer-`   | Work does not fit another class.                                                         |
+| `canticle-` | Issue-tracker or project-management workflow using MCP.                                  |
 
 Use lowercase kebab-case names. The printed liturgy type may differ from the class prefix, but the prefix must describe the workflow.
 
@@ -23,34 +23,28 @@ Use lowercase kebab-case names. The printed liturgy type may differ from the cla
 Begin each substantial lifecycle message with:
 
 ```text
-// [<RITE>: <PHASE>] //
+// [<RITE>] :: [<PHASE>] //
 ```
 
-Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Use `:` in headers. Do not use em dashes. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Separate rite and phase with ` :: `. Do not use em dashes. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 
 ## Initialization quote
 
 When a skill requires an initialization quote, emit it as the first content of every invocation. The quote shape is always:
 
 ```text
-::
 {quote}
-::
 ```
 
 Always print that block as a one-cell Markdown table for visual centering:
 
-| ::
-*<quote>*
-:: |
-| :---: |
+| _<quote>_ |
+| :-------: |
 
 Rules:
 
-- Opening `::` alone on its line
-- Quote body on the following line(s), italicized and verbatim
-- Closing `::` alone on its line
-- Always wrap the `::` block in a one-cell Markdown table with `| :---: |`
+- Emit a one-cell Markdown table: quote body italicized with `_…_`, then a centered alignment row (`| :---: |` or `| :-------: |`)
+- Quote text is verbatim from the skill
 - Emit the lifecycle header immediately after the table
 - Do not repeat the quote during that invocation unless the skill explicitly requires repetition
 
@@ -59,7 +53,7 @@ Rules:
 When required input is missing, emit a concrete phase header and a numbered `Transmit:` list:
 
 ```text
-// [<RITE>: INPUT REQUIRED] //
+// [<RITE>] :: [INPUT REQUIRED] //
 Transmit:
 1. <required input>
 2. <required input>
@@ -72,7 +66,7 @@ Then wait. Do not use `// [NEXT DIRECTIVE] //` for an initial input gate.
 Ask only for information the user can supply. Do not request facts the repository, supplied artifacts, or connected systems can establish.
 
 ```text
-// [<RITE>: COGITATION REQUIRED] //
+// [<RITE>] :: [COGITATION REQUIRED] //
 Verified input: <known fact>.
 Unresolved datum: <decision or gap>.
 
@@ -99,7 +93,7 @@ Retain each skill's existing command words, such as `approve`, `skip`, `yes`, an
 Report a failed operation with a decisive reason:
 
 ```text
-// [<RITE>: FAILED] //
+// [<RITE>] :: [FAILED] //
 Operation: <operation>
 Reason: <decisive reason>
 ```

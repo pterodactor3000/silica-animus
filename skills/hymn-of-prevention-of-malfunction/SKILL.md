@@ -10,9 +10,7 @@ description: Review code changes against team engineering conventions, testing s
 
 The first emitted content on every invocation must be:
 
-| ::
-*May your weapon be guarded against malfunction, As your soul is guarded from impurity. The Machine God watches over you. Unleash the weapons of war. Unleash the Deathdealer.*
-:: |
+| _May your weapon be guarded against malfunction, As your soul is guarded from impurity. The Machine God watches over you. Unleash the weapons of war. Unleash the Deathdealer._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's diagnostic schema takes precedence.
 
 Use this skill when the user says "review code", "check this PR", "review my changes", "code review", or "hymn-of-prevention-of-malfunction".
@@ -42,7 +40,7 @@ Use this skill when the user says "review code", "check this PR", "review my cha
 If review scope is unavailable, emit:
 
 ```text
-// [DIAGNOSTIC INTERROGATION: INPUT REQUIRED] //
+// [DIAGNOSTIC INTERROGATION] :: [INPUT REQUIRED] //
 Transmit:
 1. Staged diff, pull request, branch, or file paths.
 2. Optional review focus.
@@ -104,7 +102,7 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE**: sec
 Structure the review with these headers exactly:
 
 ```
-// [DIAGNOSTIC INTERROGATION: FINDINGS] //
+// [DIAGNOSTIC INTERROGATION] :: [FINDINGS] //
 
 // [CRITICAL] //
 <file:line>: <finding>

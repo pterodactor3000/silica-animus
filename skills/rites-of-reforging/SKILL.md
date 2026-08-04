@@ -10,9 +10,7 @@ description: Generate context/foundation/prd.md from context/foundation/shape-no
 
 The first emitted content on every invocation must be:
 
-| ::
-*Thus do we invoke the Machine God. Thus do we make whole that which was sundered.*
-:: |
+| _Thus do we invoke the Machine God. Thus do we make whole that which was sundered._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's PRD schema takes precedence.
 
 Generate a product requirements document from existing discovery notes. This rite is a document generator, not a discovery session. It never invents domain rules, success criteria, requirements, scenarios, priorities, or non-goals.
@@ -51,7 +49,7 @@ Do not use when the user is still exploring the problem and has no notes. Direct
 3. If it does not, emit:
 
    ```text
-   // [REFORGING: INPUT REQUIRED] //
+   // [REFORGING] :: [INPUT REQUIRED] //
    Source record unavailable: <path>
 
    Transmit:
@@ -82,7 +80,7 @@ For brownfield input, also require a `## Current System` section as part of the 
 If the score is below 2, name every missing signal and its consequence, then emit:
 
 ```text
-// [REFORGING: INPUT DEFICIENT] //
+// [REFORGING] :: [INPUT DEFICIENT] //
 <missing signals and consequences>
 
 // [AWAITING CONFIRMATION] //

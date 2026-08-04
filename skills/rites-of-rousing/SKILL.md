@@ -10,9 +10,7 @@ description: Generate context/foundation/roadmap.md from a PRD as ordered, verti
 
 The first emitted content on every invocation must be:
 
-| ::
-*Let chime ring out! Part the veil of circuit and gear. For now is the hour of motion.*
-:: |
+| _Let chime ring out! Part the veil of circuit and gear. For now is the hour of motion._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -21,13 +19,13 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
-- Use named sections where applicable: `// [ANALYSIS] //`, `// [PREVIEW] //`, `// [FINDINGS] //`, `// [SUMMARY] //`, `// [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
-- Report errors in `// [FAILED] //` with the operation and decisive reason.
+- Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Use `:` in headers. Do not use em dashes.
+- Separate rite and phase with ` :: `. Do not use em dashes.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's roadmap schema takes precedence.
 
 Turn a product requirements document into an ordered roadmap. This rite decomposes and sequences work. It does not choose frameworks, libraries, schemas, file paths, implementation details, estimates, points, or delivery dates.
@@ -56,7 +54,7 @@ Score one point for each:
 Show the score and Open Question count under:
 
 ```text
-// [ROUSING: PRD READINESS SCAN] //
+// [ROUSING] :: [PRD READINESS SCAN] //
 Vision: <present | absent> · User story: <present | absent>
 Must-have requirement: <present | absent> · Business logic: <present | absent>
 Readiness: <N>/4 · Open Questions: <N>
@@ -76,7 +74,7 @@ Inspect the codebase before asking the user what exists. Use parallel subagents 
 - Deploy / infrastructure
 - Observability
 
-If `tech-stack.md` declares a layer, record it as declared there rather than probing it again. Present the compact inventory under `// [ROUSING: BASELINE SCAN] //`, then use `// [AWAITING CONFIRMATION] //` to ask the user to confirm or correct it before using it.
+If `tech-stack.md` declares a layer, record it as declared there rather than probing it again. Present the compact inventory under `// [ROUSING] :: [BASELINE SCAN] //`, then use `// [AWAITING CONFIRMATION] //` to ask the user to confirm or correct it before using it.
 
 ## Roadmap framing
 
@@ -92,9 +90,9 @@ For every question:
 - Include at most two genuine alternatives, each with a one-line reason it is reasonable.
 - Include `Something else, I'll explain`.
 - Skip only values stated unambiguously in the artifacts. State the supporting quote when skipping.
-- Emit the request under `// [ROUSING: COGITATION REQUIRED] //` with `Transmit:` and end material choices under `// [AWAITING CONFIRMATION] //`.
+- Emit the request under `// [ROUSING] :: [COGITATION REQUIRED] //` with `Transmit:` and end material choices under `// [AWAITING CONFIRMATION] //`.
 
-Do not ask separately about investment areas. Derive them from the main goal, non-functional requirements, baseline gaps, and unanswered questions. Present a short framing recap under `// [ROUSING: SEQUENCING COGITATION] //`, followed by `// [AWAITING CONFIRMATION] //`. Accept user overrides.
+Do not ask separately about investment areas. Derive them from the main goal, non-functional requirements, baseline gaps, and unanswered questions. Present a short framing recap under `// [ROUSING] :: [SEQUENCING COGITATION] //`, followed by `// [AWAITING CONFIRMATION] //`. Accept user overrides.
 
 ## Build the roadmap in memory
 
@@ -258,7 +256,7 @@ Abort the write and report failures if any check fails:
 
 ## Collision handling
 
-If `context/foundation/roadmap.md` already exists, ask before writing under `// [ROUSING: COLLISION DETECTED] //` and `// [AWAITING CONFIRMATION] //`:
+If `context/foundation/roadmap.md` already exists, ask before writing under `// [ROUSING] :: [COLLISION DETECTED] //` and `// [AWAITING CONFIRMATION] //`:
 
 - **Archive and replace (Recommended):** move it to `context/foundation/archive/<YYYY-MM-DD>-roadmap.md`, adding `-2`, `-3`, and so on on same-day collision.
 - **Overwrite without archiving:** replace it in place.
@@ -266,7 +264,7 @@ If `context/foundation/roadmap.md` already exists, ask before writing under `// 
 
 ## Hand off
 
-After writing, report the path, main goal, top blocker, baseline-present layers, Foundation and Slice counts, status breakdown, PRD coverage, open-question count, and parked-item count under `// [ROUSING: ROADMAP SEALED] //`. Follow with `// [NEXT DIRECTIVE] //` containing one recommended manual planning move.
+After writing, report the path, main goal, top blocker, baseline-present layers, Foundation and Slice counts, status breakdown, PRD coverage, open-question count, and parked-item count under `// [ROUSING] :: [ROADMAP SEALED] //`. Follow with `// [NEXT DIRECTIVE] //` containing one recommended manual planning move.
 
 Recommend one next planning move:
 

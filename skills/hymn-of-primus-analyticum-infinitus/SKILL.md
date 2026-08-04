@@ -12,9 +12,7 @@ Run a non-interactive implementation review against a pull request in CI. Read a
 
 The first emitted content on every invocation must be:
 
-| ::
-*Thou shalt not suffer to live those who practice auto-idolatry or false worship of illogical deities in the sight of the Omnissiah. Cleanse forever the galactic noosphere of their datacorrosive taint, and thus know His blessing.*
-:: |
+| _Thou shalt not suffer to live those who practice auto-idolatry or false worship of illogical deities in the sight of the Omnissiah. Cleanse forever the galactic noosphere of their datacorrosive taint, and thus know His blessing._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -23,7 +21,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md), except confirmation gates. CI has no user available for decisions.
 
-- Begin substantial lifecycle messages with `// [PRIMUS ANALYTICUM INFINITUS: <PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [PRIMUS ANALYTICUM INFINITUS] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
 - Never invoke interactive question tools.
 - Resolve ambiguity conservatively and record it in report.
 - Do not edit source code, tests, plans, or configuration.

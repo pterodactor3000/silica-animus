@@ -12,12 +12,7 @@ Research the project before framing or planning. This rite investigates and reco
 
 The first emitted content on every invocation must be:
 
-| ::
-*Iron over flesh,
-cogitation over thought,
-information over conjecture.
-Thus is purity, and victory, assured.*
-:: |
+| _No task that is easy is ever worthwhile._ |
 | :---: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
@@ -26,9 +21,9 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [UNBROKEN THREAD: <PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [UNBROKEN THREAD] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
 - Use compact, procedural Cogitation Unit diction: state scope, evidence, confidence, and result.
-- Use `// [ANALYSIS] //`, `// [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [FAILED] //`, `// [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
+- Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
 - Follow [Cogitation Output Conventions](../conventions.md) for every input gate, clarification, confirmation, failure, and completion. This prayer's investigation and research-record schemas take precedence.
@@ -40,7 +35,7 @@ Accept a research question, Change ID, or path to relevant files.
 When no research question is supplied, emit:
 
 ```text
-// [UNBROKEN THREAD: AWAITING QUERY] //
+// [UNBROKEN THREAD] :: [AWAITING QUERY] //
 Transmit research question or target area.
 Optional: Change ID, relevant files, known constraints, and desired depth.
 ```
@@ -67,7 +62,7 @@ Decompose the question into focused research dimensions. For an ambiguous reques
 Present the chosen scope:
 
 ```text
-// [UNBROKEN THREAD: INVESTIGATION SCOPE] //
+// [UNBROKEN THREAD] :: [INVESTIGATION SCOPE] //
 Question: <original query>
 Dimensions: <area A>; <area B>; <area C>
 Depth: <targeted | comprehensive>
@@ -181,7 +176,7 @@ For follow-up questions, append a `## Follow-up Research: <timestamp>` section t
 Emit:
 
 ```text
-// [UNBROKEN THREAD: INVESTIGATION SEALED] //
+// [UNBROKEN THREAD] :: [INVESTIGATION SEALED] //
 Change: <change-id> · Topic: <topic>
 Record: context/changes/<change-id>/research.md
 Findings: <count> · Open Questions: <count>
