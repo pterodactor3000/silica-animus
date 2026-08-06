@@ -173,7 +173,7 @@ Plan: context/changes/<change-id>/plan.md
 Status: implemented
 
 // [NEXT DIRECTIVE] //
-Recommend hymn-of-prevention-of-malfunction for code review, hymn-of-consecration-of-a-new-machine only when the plan changes, or stop.
+Recommend hymn-of-engine-commencement <change-id> for implementation review, hymn-of-prevention-of-malfunction for convention code review, hymn-of-consecration-of-a-new-machine only when the plan changes, or stop.
 ```
 
 ## Guardrails
@@ -183,4 +183,4 @@ Recommend hymn-of-prevention-of-malfunction for code review, hymn-of-consecratio
 3. Preserve unrelated dirty files unless the user explicitly includes them.
 4. Never bypass hooks, amend prior commits, or use destructive Git commands.
 5. Stop on material plan mismatch. Replanning is safer than improvising scope.
-6. Implementation follows the approved plan. Plan review belongs to **hymn-of-consecration-of-a-new-machine** and code review belongs to **hymn-of-prevention-of-malfunction**.
+6. Implementation follows the approved plan. Plan-vs-implementation review belongs to **hymn-of-engine-commencement**. Plan review belongs to **hymn-of-consecration-of-a-new-machine**. Convention code review belongs to **hymn-of-prevention-of-malfunction**.

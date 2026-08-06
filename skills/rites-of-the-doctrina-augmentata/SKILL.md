@@ -106,7 +106,7 @@ Destination: context/archive/<created-date>-<change-id>/
 `archive` despite warnings, `resume` implementation, or `cancel`.
 ```
 
-With no warnings, continue directly. On `resume`, provide `/10x-implement <change-id>` and stop. On `cancel`, leave all paths unchanged and stop.
+With no warnings, continue directly. On `resume`, provide `/rites-of-ignition <change-id>` and stop. On `cancel`, leave all paths unchanged and stop.
 
 ## Archive operation
 
@@ -172,7 +172,7 @@ Roadmap: <closed <roadmap-id> | no exact match | skipped>
 Commit: <short SHA | not created>
 
 // [NEXT DIRECTIVE] //
-Open a new change with `/10x-new <new-change-id>` when further work is required.
+Open a new change with `/rites-of-commission <new-change-id>` when further work is required.
 ```
 
 ## Boundaries

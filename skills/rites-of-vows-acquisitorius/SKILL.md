@@ -155,7 +155,7 @@ Specs added: <paths>
 Progress: <completed>/<total>
 
 // [NEXT DIRECTIVE] //
-Review implementation or stop.
+Invoke: hymn-of-engine-commencement <change-id>
 ```
 
 ## Guardrails

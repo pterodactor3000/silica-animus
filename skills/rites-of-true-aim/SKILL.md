@@ -324,4 +324,4 @@ Before reporting completion, verify:
 7. References point to real files and code locations.
 8. The plan contains no unresolved material questions.
 
-Report completion under `// [TRUE AIM] :: [PLAN SEALED] //` with the plan and brief paths, roadmap item, phase count, and key risks. Follow with `// [NEXT DIRECTIVE] //` and one recommended manual action. Do not implement automatically.
+Report completion under `// [TRUE AIM] :: [PLAN SEALED] //` with the plan and brief paths, roadmap item, phase count, and key risks. Follow with `// [NEXT DIRECTIVE] //`. Prefer `Invoke: hymn-of-consecration-of-a-new-machine <change-id>`, then `Invoke: rites-of-ignition <change-id> phase 1` after a passing review. Do not implement automatically.

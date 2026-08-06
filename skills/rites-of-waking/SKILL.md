@@ -114,7 +114,7 @@ Then state:
 - `context/archive/` holds completed change records.
 - `context/foundation/` holds living documents shared across changes.
 
-Close with `// [WAKING] :: [SUMMARY] //` and `// [NEXT DIRECTIVE] //` when the user must manually choose a follow-on rite.
+Close with `// [WAKING] :: [SUMMARY] //` and `// [NEXT DIRECTIVE] //` when the user must manually choose a follow-on rite. Prefer `Invoke: litany-of-pure-thought` for discovery, or `Invoke: rites-of-commission <change-id>` when a change is already scoped.
 
 Stop after the report. Do not invoke another workflow automatically.
 

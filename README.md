@@ -41,53 +41,52 @@ Warhammer 40,000, Adeptus Mechanicus, and related terms are trademarks of Games 
 
 ### Current skills
 
-#### Litany
+Listed in **workflow phase order** (not by class). Class prefixes still follow the naming table above.
 
-- `litany-of-benediction-bhinaric-of-the-omnissiah`: validate ideas with behavior-based Mom Test research
-- `litany-of-capacitor-alignment`: challenge framing before planning
-- `litany-of-noospheric-binding`: select greenfield tech stack
-- `litany-of-pure-thought`: facilitate product discovery notes
-- `litany-of-sacred-priming`: research and record MVP deployment-platform decision
+#### Phase 0 — Context and opportunity
+
+- `rites-of-waking`: scaffold context directory tree
 - `litany-of-war-doctrina-alpha`: map friction to build, buy, complement, or wait decisions
+- `litany-of-benediction-bhinaric-of-the-omnissiah`: validate ideas with behavior-based Mom Test research
 
-#### Hymn
+#### Phase 1 — Discover and specify
 
-- `hymn-of-clear-thought`: audit project health readiness
-- `hymn-of-consecration-of-a-new-machine`: review implementation plan quality
-- `hymn-of-core-scanning`: assess agent-ready stack fitness
+- `litany-of-pure-thought`: facilitate product discovery notes
+- `rites-of-reforging`: generate PRD from notes
+- `litany-of-noospheric-binding`: select greenfield tech stack
+- `rites-of-engine-invocation`: scaffold selected project starter
+- `hymn-of-core-scanning`: assess agent-ready stack fitness (brownfield)
+- `hymn-of-clear-thought`: audit project health readiness (brownfield)
+- `litany-of-sacred-priming`: research and record MVP deployment-platform decision
+- `rites-of-rousing`: generate roadmap from PRD
+- `rites-of-sanctified-alteration`: add roadmap slice issue
+- `rites-of-bulwark-imperative`: create phased brownfield test-rollout strategy
+- `rites-of-electro-traction`: generate repository-specific AGENTS.md for AI agents
 - `hymn-of-credo-omnissiah`: audit AI rules artifact quality and propose fixes
+
+#### Phase 2 — Change loop
+
+- `rites-of-commission`: create change identity folder
+- `prayer-of-unbroken-thread`: research and record evidence
+- `litany-of-capacitor-alignment`: challenge framing before planning
+- `rites-of-true-aim`: write implementation plan
+- `hymn-of-consecration-of-a-new-machine`: review implementation plan quality
+- `rites-of-ignition`: execute prepared plan phases
+- `rites-of-protector-imperative`: execute plan phases test-first (red-green-refactor)
+- `rites-of-vows-acquisitorius`: drive browser-level E2E plan phases with Playwright
+- `rites-of-gethsemenoth`: autonomously execute approved plans under /goal
 - `hymn-of-engine-commencement`: review implementation against plan
 - `hymn-of-prevention-of-malfunction`: review code against conventions
 - `hymn-of-primus-analyticum-infinitus`: run implementation review in CI against pull requests
-
-#### Rites
-
-- `rites-of-bulwark-imperative`: create phased brownfield test-rollout strategy
-- `rites-of-commission`: create change identity folder
-- `rites-of-electro-traction`: generate repository-specific AGENTS.md for AI agents
-- `rites-of-engine-invocation`: scaffold selected project starter
-- `rites-of-gethsemenoth`: autonomously execute approved plans under /goal
-- `rites-of-ignition`: execute prepared plan phases
-- `rites-of-protector-imperative`: execute plan phases test-first (red-green-refactor)
-- `rites-of-reforging`: generate PRD from notes
-- `rites-of-rousing`: generate roadmap from PRD
-- `rites-of-sanctified-alteration`: add roadmap slice issue
-- `rites-of-the-doctrina-augmentata`: archive a completed change
-- `rites-of-true-aim`: write implementation plan
-- `rites-of-vows-acquisitorius`: drive browser-level E2E plan phases with Playwright
-- `rites-of-waking`: scaffold context directory tree
-
-#### Prayer
-
 - `prayer-of-iron-soul`: record recurring engineering lessons
-- `prayer-of-unbroken-thread`: research and record evidence
+- `rites-of-the-doctrina-augmentata`: archive a completed change
 
-#### Canticle
+#### Phase 3 — Tracker and ops
 
-- `canticle-of-binary-merge`: open PR, sync tracker
-- `canticle-of-cleaning`: triage and clean backlog
-- `canticle-of-data-harvest`: report backlog status picks
 - `canticle-of-sacred-fabrication`: sync PRD to project tracker
+- `canticle-of-data-harvest`: report backlog status picks
+- `canticle-of-cleaning`: triage and clean backlog
+- `canticle-of-binary-merge`: open PR, sync tracker
 
 Sentinel markers:
 

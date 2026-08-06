@@ -155,7 +155,7 @@ Artifact: <path>
 Risks recorded: <count>
 
 // [NEXT DIRECTIVE] //
-Use the decision when preparing implementation. Do not deploy automatically.
+Invoke: rites-of-true-aim <change-id> when planning the next change, or rites-of-ignition <change-id> when a plan already exists. Do not deploy automatically.
 ```
 
 ## Guardrails

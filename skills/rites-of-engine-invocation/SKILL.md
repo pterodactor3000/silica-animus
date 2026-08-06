@@ -158,7 +158,7 @@ Audit: <summary>
 Verification record: <path>
 ```
 
-State any manual follow-up. Stop. Do not automatically invoke another workflow.
+State any manual follow-up. Emit `// [NEXT DIRECTIVE] //` with `Invoke: rites-of-rousing` when a PRD exists and roadmap is next, or `Invoke: litany-of-sacred-priming` when deployment platform is undecided. Stop. Do not automatically invoke another workflow.
 
 ## Binding rules
 

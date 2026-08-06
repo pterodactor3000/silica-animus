@@ -142,7 +142,7 @@ Tests: <key paths>
 Status: implemented
 
 // [NEXT DIRECTIVE] //
-Review implementation or stop.
+Invoke: hymn-of-engine-commencement <change-id>
 ```
 
 ## Guardrails

@@ -268,7 +268,7 @@ After writing, report the path, main goal, top blocker, baseline-present layers,
 
 Recommend one next planning move:
 
-1. The first proof if ready.
+1. The first proof if ready: `Invoke: rites-of-commission <change-id>`.
 2. Otherwise, its ready prerequisite Foundation.
 3. Otherwise, the highest-leverage unresolved question or blocker.
 4. Otherwise, the ready item with the greatest downstream fan-out.

@@ -226,7 +226,7 @@ Tests: <working | unavailable | not detected>
 Report: <path>
 ```
 
-Stop after reporting. Do not run fixes automatically.
+Stop after reporting. Emit `// [NEXT DIRECTIVE] //` with `Invoke: rites-of-electro-traction` when agent onboarding is next, or address prioritized fixes manually. Do not run fixes automatically.
 
 ## Binding rules
 
