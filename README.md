@@ -84,6 +84,7 @@ Listed in **workflow phase order** (not by class). Class prefixes still follow t
 #### Phase 3 — Tracker and ops
 
 - `canticle-of-sacred-fabrication`: sync PRD to project tracker
+- `canticle-of-infomemetatric`: create issues from roadmap (optional repo mirror)
 - `canticle-of-data-harvest`: report backlog status picks
 - `canticle-of-cleaning`: triage and clean backlog
 - `canticle-of-binary-merge`: open PR, sync tracker
