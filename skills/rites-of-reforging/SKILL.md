@@ -166,7 +166,7 @@ Status: draft
 <captured items, or None.>
 ```
 
-State which sections are complete and which contain TODOs. Then stop. Do not invoke another workflow automatically.
+State which sections are complete and which contain TODOs. Then emit `// [NEXT DIRECTIVE] //`: for greenfield recommend `Invoke: litany-of-noospheric-binding`; for brownfield recommend `Invoke: hymn-of-core-scanning`. Do not invoke another workflow automatically.
 
 ## Binding rules
 

@@ -207,7 +207,9 @@ Completed phases: <list>
 Requirements drafted: <count>
 Quality status: <accepted | warned>
 Artifact: context/foundation/shape-notes.md
-Directive: Submit artifact to the appointed requirements-writing workflow.
+
+// [NEXT DIRECTIVE] //
+Invoke: rites-of-reforging
 ```
 
 ## Binding guardrails

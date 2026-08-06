@@ -226,7 +226,7 @@ Mark non-edits as `SKIPPED`, `ACCEPTED`, or `DISMISSED`. Never argue after a use
 
 In resume mode, read all saved findings and process only `Decision: PENDING` entries.
 
-After triage, report fixed, skipped, accepted, and dismissed findings under `// [CONSECRATION] :: [TRIAGE SUMMARY] //`. Recompute the verdict when fixes materially affect it, then provide a `// [NEXT DIRECTIVE] //`.
+After triage, report fixed, skipped, accepted, and dismissed findings under `// [CONSECRATION] :: [TRIAGE SUMMARY] //`. Recompute the verdict when fixes materially affect it, then provide a `// [NEXT DIRECTIVE] //`. On a pass or accepted risk set, prefer `Invoke: rites-of-ignition <change-id> phase 1`. Broad rewrites require a return to **rites-of-true-aim**.
 
 ## Review boundaries
 

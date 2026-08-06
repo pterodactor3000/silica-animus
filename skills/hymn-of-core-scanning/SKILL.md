@@ -192,7 +192,7 @@ Assessment: <path>
 Compensation rules: <count>
 ```
 
-Stop after reporting. Do not modify instruction files automatically and do not invoke subsequent workflows.
+Stop after reporting. Emit `// [NEXT DIRECTIVE] //` with `Invoke: hymn-of-clear-thought`. Do not modify instruction files automatically and do not invoke subsequent workflows.
 
 ## Binding rules
 

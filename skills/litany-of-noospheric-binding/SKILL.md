@@ -161,7 +161,7 @@ Binding record: <path>
 Quality override: <true | false>
 ```
 
-State any known friction and the next manual action. Stop. Do not invoke a project-scaffolding workflow automatically.
+State any known friction and the next manual action. Emit `// [NEXT DIRECTIVE] //` with `Invoke: rites-of-engine-invocation`. Stop. Do not invoke a project-scaffolding workflow automatically.
 
 ## Binding rules
 

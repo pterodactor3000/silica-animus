@@ -39,7 +39,7 @@ Do not strip the prefix for any provider.
 
 ## Plan
 
-Run `/10x-plan <change-id>` when ready.
+Run `/rites-of-true-aim <change-id>` when ready.
 ```
 
 ## Field mapping

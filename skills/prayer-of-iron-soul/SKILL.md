@@ -73,7 +73,7 @@ Then wait.
    ```markdown
    # Lessons Learned
 
-   > Append-only register of recurring rules and patterns. Re-read at start by /10x-frame, /10x-research, /10x-plan, /10x-plan-review, /10x-implement, /10x-impl-review.
+   > Append-only register of recurring rules and patterns. Re-read at start by /litany-of-capacitor-alignment, /prayer-of-unbroken-thread, /rites-of-true-aim, /hymn-of-consecration-of-a-new-machine, /rites-of-ignition, /hymn-of-engine-commencement.
    ```
 
 5. Append the previewed entry only. Never reorder, deduplicate, reformat, edit, or remove existing entries.

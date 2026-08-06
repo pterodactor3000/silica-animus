@@ -34,7 +34,7 @@ Use this skill when the user says "add a slice", "new roadmap slice", "create sl
 
 ## Workflow
 
-1. **Locate artifacts**: read `context/foundation/roadmap.md` fully. Read `context/foundation/prd.md` when validating PRD refs. If roadmap is missing, stop and point at `/10x-roadmap` unless the user supplies a path.
+1. **Locate artifacts**: read `context/foundation/roadmap.md` fully. Read `context/foundation/prd.md` when validating PRD refs. If roadmap is missing, stop and point at `/rites-of-rousing` unless the user supplies a path.
 2. **Parse baseline**: list existing `S-NN` / `F-NN` IDs, slice body pattern, and `## At a glance` / `## Backlog Handoff` table shape from the live file. Next slice ID = highest `S-NN` + 1 (zero-padded).
 3. **Intake**: gather fields per [slice-schema.md](references/slice-schema.md). Infer what you can from the user's message; ask for gaps under `// [SANCTIFIED ALTERATION] :: [COGITATION REQUIRED] //` with a numbered `Transmit:` list. **Always collect acceptance criteria** before preview (Step 4).
 4. **Build draft**: assemble slice body, At a glance row, and Backlog Handoff row. Validate PRD refs against `prd.md` when available.
