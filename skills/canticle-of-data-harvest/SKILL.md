@@ -11,7 +11,7 @@ description: Produce a short status report from a task management system via MCP
 The first emitted content on every invocation must be:
 
 | _No task that is easy is ever worthwhile._ |
-| :---: |
+| :----------------------------------------: |
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 
@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
-- Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific status schema takes precedence.
+- Separate rite and phase with `::`. Do not use em dashes.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific status schema takes precedence.
 
 Use this skill when the user says "status", "standup", "what's blocked", "what should I take", "triage", or "canticle-of-data-harvest".
 
@@ -41,6 +41,7 @@ Use this skill when the user says "status", "standup", "what's blocked", "what s
    ```
 
    Then stop.
+
 2. **Read tool schemas**: list and read MCP tool descriptors for the chosen provider before calling anything. Never guess parameter names.
 3. **Resolve scope**: default to issues assigned to the current user. If the user names a team, project, sprint, or cycle, narrow to that.
 4. **Fetch metadata once**: pull statuses/states and labels (or equivalent) from the provider and build a local map. Do not hardcode team-specific state names.
@@ -48,17 +49,17 @@ Use this skill when the user says "status", "standup", "what's blocked", "what s
 6. **Normalize**: map each raw issue to the common shape in [provider-adapters.md](references/provider-adapters.md). Unknown fields stay empty; never invent data.
 7. **Classify**: apply rules in [triage-rules.md](references/triage-rules.md). Each issue lands in exactly one primary section.
 8. **Recommend picks**: choose at most three unblocked, in-scope issues (see Recommendations below).
-9. **Emit report**: use the output template exactly. Keep the whole report short; one line per issue unless the user asked for detail.
+9. **Emit report**: use the output template exactly. Keep the whole report short. Follow conventions line layout: header alone, one issue per line.
 
 ## Report Sections
 
-| Section          | Meaning                                                                                                        |
-| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| Section          | Meaning                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
 | **Blocked**      | Cannot proceed: blocking relation, blocked label/state, or explicit dependency in title/description           |
-| **Review ready** | Implementation done; waiting on review, QA, or merge                                                           |
-| **Out of scope** | Explicitly deferred, canceled, or labeled/named as out of scope / won't do                                     |
+| **Review ready** | Implementation done; waiting on review, QA, or merge                                                          |
+| **Out of scope** | Explicitly deferred, canceled, or labeled/named as out of scope / won't do                                    |
 | **Out of radar** | Active but neglected: stale updates, no assignee, icebox/radar labels, or outside current cycle with no owner |
-| **Recommended**  | Up to three issues to pick up next                                                                             |
+| **Recommended**  | Up to three issues to pick up next                                                                            |
 
 Classification priority when multiple rules match: Out of scope → Blocked → Review ready → Out of radar → (eligible for Recommended).
 
@@ -82,9 +83,9 @@ Each recommendation is one line: `IDENTIFIER: title: <why now>` where _why now_ 
 
 In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text.
 
-Structure the report with these headers exactly:
+Structure the report with these headers exactly. Line layout follows [Cogitation Output Conventions](../conventions.md): header alone on its line, one issue per following line, never mash items onto one line.
 
-```
+```text
 // [DATA HARVEST] :: [STATUS REPORT] //
 Provider: <name> · Scope: <me | team | project> · As of: <YYYY-MM-DD>
 
@@ -112,11 +113,38 @@ Provider: <name> · Scope: <me | team | project> · As of: <YYYY-MM-DD>
 <single recommended action, or state that blocked items require resolution>
 ```
 
+Example (multi-issue sections; newlines are mandatory):
+
+```text
+// [DATA HARVEST] :: [STATUS REPORT] //
+Provider: Linear · Scope: me · As of: 2026-08-08
+
+// [BLOCKED] //
+ENG-12: Fix auth refresh: blocked by ENG-9
+ENG-18: Ship billing webhook: waiting on vendor API key
+
+// [REVIEW READY] //
+ENG-7: Dashboard tiles: awaiting review
+
+// [OUT OF SCOPE] //
+None.
+
+// [OUT OF RADAR] //
+ENG-3: Icebox polish: stale 21d, unassigned
+
+// [RECOMMENDED] //
+1. ENG-15: Add invite flow: High, in current cycle
+2. ENG-22: Tighten rate limits: unblocks ENG-18
+
+// [NEXT DIRECTIVE] //
+Unblock ENG-12 and ENG-18, then take ENG-15.
+```
+
 Rules for output:
 
-- One issue per bullet; no paragraphs.
+- Follow conventions line layout. Recommended items use a numbered list (`1.` `2.` `3.`), still one issue per line.
 - Use the tracker's human identifier (e.g. `ENG-123`, `#42`, `PROJ-123`), not internal UUIDs.
-- If a section has no items, write `None.` under that header.
+- If a section has no items, write `None.` on the line under that header.
 - Do not invent issues, assignees, or blockers: only report what MCP returned.
 - If classification is ambiguous, pick the best fit and append `(?)` to the reason.
 

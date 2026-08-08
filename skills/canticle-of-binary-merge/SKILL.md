@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "open PR", "create pull request", "binary merge", "push and PR", or "canticle-of-binary-merge".
 
@@ -109,11 +109,11 @@ Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve` ·
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text. Markdown task checkboxes (`- [ ]`) are exempt.
+In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text. Markdown task checkboxes (`- [ ]`) are exempt. Line layout follows [Cogitation Output Conventions](../conventions.md): header alone, one issue/row per line.
 
 ### Preview (before approval)
 
-```
+```text
 // [BINARY MERGE] :: [PREVIEW] //
 Branch: <branch> → <base> · Commits: <N> · Provider: <repo MCP> · Tracker: <task MCP | none>
 
@@ -152,12 +152,12 @@ Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve` ·
 Preview rules:
 
 - Draft PR link as placeholder URL only if repo slug is known; otherwise `(<PR URL after create>)` in comment draft.
-- List every linked issue; cap at 20 with `… and N more.`
+- List every linked issue on its own line; cap at 20 with `… and N more.`
 - Do not invent issue links: only report resolved identifiers.
 
 ### Summary (after execution)
 
-```
+```text
 // [BINARY MERGE SUMMARY] //
 Branch: <branch> · Base: <base> · Executed: <YYYY-MM-DD>
 
@@ -173,6 +173,10 @@ Branch: <branch> · Base: <base> · Executed: <YYYY-MM-DD>
 <item>: <reason>
 … or `None.`
 ```
+
+Summary rules:
+
+- One issue or failure row per line under its header.
 
 ## Preconditions
 

@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "clean backlog", "triage issues", "close duplicates", "tag untriaged", "flag stale", or "canticle-of-cleaning".
 
@@ -95,13 +95,13 @@ When N = 0, skip the category silently.
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text (e.g. `[OVERVIEW: NEEDS-ASSIGNEE]`).
+In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text (e.g. `[OVERVIEW: NEEDS-ASSIGNEE]`). Line layout follows [Cogitation Output Conventions](../conventions.md).
 
 ### Findings (before approval: counts only)
 
 Show this first. Keep to **≤ 8 lines**. No per-issue detail here: that goes in category overviews.
 
-```
+```text
 // [FINDINGS] //
 Provider: <name> · Scope: <team | project> · Scanned: <N total>, <M active>
 
@@ -116,14 +116,14 @@ Then **in the same reply**, if the first category with N > 0 is duplicates, post
 
 Findings rules:
 
-- Counts and one-line "already clean" only in the findings header.
+- Counts and one-line "already clean" / `Proposed:` stay on their summary lines (not per-issue lists).
 - Per-issue detail always in the overview block below, never in findings alone.
 
 ### Category overview (required: user reads this before approving)
 
-**Must be visible chat text**, not a tool prompt. One block per category turn.
+**Must be visible chat text**, not a tool prompt. One block per category turn. Each issue starts on its own line; `What:` / `Flag:` may indent under it.
 
-```
+```text
 // [OVERVIEW] :: [<CATEGORY NAME>] //
 Action: <what will happen if approved, e.g. "Add label needs-assignee">
 
@@ -149,7 +149,7 @@ Overview rules:
 
 Example (full turn: this is the entire assistant reply for that category):
 
-```
+```text
 // [FINDINGS] //
 Provider: Linear · Scope: Tech Heresy · Scanned: 24 total, 5 active
 Counts: duplicates 0 · unassigned 5 · missing AC 0 · missing milestone 0 · stale 0
@@ -173,7 +173,7 @@ Approve **needs-assignee** for all 5 issues above? Reply: `approve all` · `skip
 
 ### Summary (after execution)
 
-```
+```text
 // [CLEANING SUMMARY] //
 Provider: <name> · Approved: <categories> · Executed: <YYYY-MM-DD>
 
@@ -192,7 +192,8 @@ Provider: <name> · Approved: <categories> · Executed: <YYYY-MM-DD>
 
 Output rules (plan + summary):
 
-- One issue per line; use human identifiers (`ENG-123`, `#42`), not UUIDs.
+- Follow [Cogitation Output Conventions](../conventions.md) line layout: header alone, one issue per line, no mashed lists.
+- Use human identifiers (`ENG-123`, `#42`), not UUIDs.
 - Cap each section at **20 items**; append `… and N more.` when truncated.
 - Do not invent issues or actions: only report MCP data and confirmed results.
 - Findings + first overview belong in one reply when starting approval; later categories get their own reply turns.

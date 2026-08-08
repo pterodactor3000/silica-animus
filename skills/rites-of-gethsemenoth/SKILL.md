@@ -19,9 +19,9 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 ## Cogitation Unit Output Protocol
 
-Apply [Cogitation Output Conventions](../conventions.md) to every chat message, except confirmation gates. This rite is unattended and must not request approval.
+Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message, except confirmation gates. This rite is unattended and must not request approval.
 
-- Begin substantial lifecycle messages with `// [GETHSEMENOTH] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [GETHSEMENOTH] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Narrate gate verdicts, adaptations, commits, and pending manual rows. `/goal` evaluators rely on conversation evidence.
 - Never invoke interactive question tools.
 - Resolve ambiguity conservatively: touch fewer files, preserve behavior, and follow the plan's literal intent.

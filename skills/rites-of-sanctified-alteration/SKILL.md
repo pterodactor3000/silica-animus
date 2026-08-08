@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's roadmap and tracker schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's roadmap and tracker schemas take precedence.
 
 Use this skill when the user says "add a slice", "new roadmap slice", "create slice", "alter roadmap", or "rites-of-sanctified-alteration".
 
@@ -103,11 +103,11 @@ Create matching task in <provider>? Reply: `yes` · `no` · or `<team/project/mi
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE** in section headers and labels. Issue title prefixes (`// [S-NN]::[change-id] //`) keep documented ID casing for tracker writes.
+In emitted output, **all characters between `[` and `]` must be UPPERCASE** in section headers and labels. Issue title prefixes (`// [S-NN]::[change-id] //`) keep documented ID casing for tracker writes. Line layout follows [Cogitation Output Conventions](../conventions.md).
 
 ### Preview (before roadmap approval)
 
-```
+```text
 // [SANCTIFIED ALTERATION] :: [PREVIEW] //
 Next ID: S-NN · Change ID: <kebab-case> · Status: <proposed | ready | blocked>
 
@@ -159,7 +159,7 @@ Preview rules:
 
 ### Summary (after execution)
 
-```
+```text
 // [ALTERATION SUMMARY] //
 Slice: S-NN · Change ID: <change-id> · Executed: <YYYY-MM-DD>
 

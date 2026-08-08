@@ -19,9 +19,9 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 ## Cogitation Unit Output Protocol
 
-Apply [Cogitation Output Conventions](../conventions.md) to every chat message. This rite's state and handoff templates take precedence.
+Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This rite's state and handoff templates take precedence.
 
-- Begin substantial lifecycle messages with `// [BULWARK IMPERATIVE] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [BULWARK IMPERATIVE] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - State evidence, risk, rollout status, and next handoff in compact procedural diction.
 - Gate guide creation and every guide update under `// [AWAITING CONFIRMATION] //`.
 - Stop at each downstream handoff. Never invoke another rite automatically.

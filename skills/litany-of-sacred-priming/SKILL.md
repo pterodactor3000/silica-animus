@@ -19,9 +19,9 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 ## Cogitation Unit Output Protocol
 
-Apply [Cogitation Output Conventions](../conventions.md) to every chat message. This litany's templates take precedence.
+Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This litany's templates take precedence.
 
-- Begin substantial lifecycle messages with `// [SACRED PRIMING] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [SACRED PRIMING] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - State verified constraints, research status, recommendation, and result in compact procedural diction.
 - Gate every file write under `// [AWAITING CONFIRMATION] //`.
 - Never invoke a downstream rite automatically.

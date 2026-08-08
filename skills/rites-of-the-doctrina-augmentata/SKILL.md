@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every archive confirmation in `// [AWAITING CONFIRMATION] //`, preserving the command words `archive`, `resume`, and `cancel`.
 - Report errors in `// [DOCTRINA AUGMENTATA] :: [FAILED] //` with operation and decisive reason.
 - End completion with `// [NEXT DIRECTIVE] //` only when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This rite's archive and roadmap schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's archive and roadmap schemas take precedence.
 
 Move a completed change from `context/changes/<change-id>/` to `context/archive/<created-date>-<change-id>/`. Stamp `change.md` with archived status, preserve history with `git mv` when available, and close an exact matching roadmap item when present.
 

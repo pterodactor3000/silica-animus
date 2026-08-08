@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This hymn's diagnostic schema takes precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This hymn's diagnostic schema takes precedence.
 
 Use this skill when the user says "review code", "check this PR", "review my changes", "code review", or "hymn-of-prevention-of-malfunction".
 
@@ -99,9 +99,9 @@ Then wait.
 
 In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text.
 
-Structure the review with these headers exactly:
+Structure the review with these headers exactly. Line layout follows [Cogitation Output Conventions](../conventions.md): header alone on its line, one finding per following line.
 
-```
+```text
 // [DIAGNOSTIC INTERROGATION] :: [FINDINGS] //
 
 // [CRITICAL] //
@@ -124,7 +124,7 @@ Rules for output:
 
 - List **Critical** findings first, then **Warning**, then **Suggestion**.
 - Include `file:line` when the location is known; omit the prefix only when the finding is cross-cutting.
-- One finding per bullet under each severity header.
+- One finding per line under each severity header. No paragraphs. Never join findings onto one line.
 - If a severity has no findings, write `None.` under that header.
 - End with exactly one verdict line under `// [VERDICT] //`.
 

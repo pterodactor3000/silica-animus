@@ -19,9 +19,9 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 ## Cogitation Unit Output Protocol
 
-Apply [Cogitation Output Conventions](../conventions.md), except confirmation gates. CI has no user available for decisions.
+Apply [Cogitation Output Conventions](../conventions.md) (including line layout), except confirmation gates. CI has no user available for decisions.
 
-- Begin substantial lifecycle messages with `// [PRIMUS ANALYTICUM INFINITUS] :: [<PHASE>] //`. Content after every lifecycle header must start on a new line.
+- Begin substantial lifecycle messages with `// [PRIMUS ANALYTICUM INFINITUS] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Never invoke interactive question tools.
 - Resolve ambiguity conservatively and record it in report.
 - Do not edit source code, tests, plans, or configuration.

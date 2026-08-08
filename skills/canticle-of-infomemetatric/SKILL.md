@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "create issues from roadmap", "sync roadmap to Linear", "seed tracker from roadmap", "mirror issues to GitHub", "canticle-of-issue-creation", or "canticle-of-infomemetatric".
 
@@ -111,11 +111,11 @@ Mirror <N> issues to <repository provider> (<repo>)? Reply: `yes` · `no` · or 
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE** in section headers and labels. Issue title prefixes (`// [S-NN]::[change-id] //`) keep documented ID casing for tracker writes.
+In emitted output, **all characters between `[` and `]` must be UPPERCASE** in section headers and labels. Issue title prefixes (`// [S-NN]::[change-id] //`) keep documented ID casing for tracker writes. Line layout follows [Cogitation Output Conventions](../conventions.md): header alone, one create/exists/ambiguous row per line.
 
 ### Overview (before Gate 1: required)
 
-```
+```text
 // [INFOMEMETATRIC] :: [OVERVIEW] //
 Provider: <primary name> · Repo MCP: <name + repo | none> · Roadmap: <slice count> · Create: <N> · Exists: <M> · Ambiguous: <K>
 
@@ -147,10 +147,11 @@ Overview rules:
 - Do not invent slices, milestones, or existing issue links: only report parsed roadmap and MCP data.
 - Ambiguous rows are never auto-created; user must exclude them or name the canonical identifier.
 - When team/project/milestone is unresolved, keep `: specify on approve` and accept overrides in the Gate 1 reply.
+- One create/exists/ambiguous candidate per top-level line (continuation fields may indent under it).
 
 ### Summary (after execution)
 
-```
+```text
 // [INFOMEMETATRIC SUMMARY] //
 Primary: <name> · Mirror: <name | none | declined> · Executed: <YYYY-MM-DD>
 
@@ -170,6 +171,10 @@ Primary: <name> · Mirror: <name | none | declined> · Executed: <YYYY-MM-DD>
 <item>: <reason>
 … or `None.`
 ```
+
+Summary rules:
+
+- One created, mirrored, skipped, or failed row per line under its header.
 
 ## Relationship to Sibling Rites
 

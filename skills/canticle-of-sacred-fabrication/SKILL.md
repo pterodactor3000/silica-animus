@@ -19,14 +19,14 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. Content after every lifecycle header must start on a new line.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
 
 Use this skill when the user says "fabricate project", "sync PRD to Linear", "create project from roadmap", "update project from PRD", or "canticle-of-sacred-fabrication".
 
@@ -73,11 +73,11 @@ Approve **<create | update>** for project "<name>"? Reply: `approve` · `skip` �
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text (e.g. `[PTERODACTOR3000]` in audit comments).
+In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text (e.g. `[PTERODACTOR3000]` in audit comments). Line layout follows [Cogitation Output Conventions](../conventions.md): header alone, one row/block per line, never mash multi-item sections onto one line.
 
 ### Overview (before approval: required)
 
-```
+```text
 // [SACRED FABRICATION] :: [OVERVIEW] //
 Mode: <create | update> · Provider: <name> · Project: <PRD project name>
 PRD: v<version> · Roadmap: <slice count> slices · <stream count> streams
@@ -108,12 +108,12 @@ Overview rules:
 
 - Milestones come from `## Streams` in roadmap.md. If Streams is absent, derive one milestone per `F-NN`/`S-NN` in `## At a glance` (cap at 10; note truncation).
 - PRD refs in milestone scope use literal IDs (`FR-001`, `US-01`) from the roadmap slice rows in that stream's chain.
-- Update mode must list every material diff; do not collapse into "misc updates".
+- Update mode must list every material diff on its own line; do not collapse into "misc updates".
 - Do not invent streams, milestones, or PR links: only report parsed artifacts and MCP data.
 
 ### Summary (after execution)
 
-```
+```text
 // [FABRICATION SUMMARY] //
 Provider: <name> · Mode: <create | update> · Executed: <YYYY-MM-DD>
 
@@ -136,6 +136,10 @@ Provider: <name> · Mode: <create | update> · Executed: <YYYY-MM-DD>
 <item>: <reason>
 … or `None.`
 ```
+
+Summary rules:
+
+- One milestone, audit target, or failure row per line under its header.
 
 ## Liturgy Audit Comment
 
