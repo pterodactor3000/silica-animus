@@ -51,6 +51,7 @@ function installSkills(projectRoot, installedFiles) {
     fs.mkdirSync(targetRoot, { recursive: true });
 
     for (const skill of fs.readdirSync(source, { withFileTypes: true })) {
+      console.log(`......installing skill ${skill.name}`);
       if (!skill.isDirectory()) continue;
       const target = path.join(targetRoot, skill.name);
       fs.rmSync(target, { recursive: true, force: true });
@@ -69,6 +70,7 @@ function installSkillConventions(projectRoot, installedFiles) {
   ];
 
   for (const targetRoot of targetRoots) {
+    console.log(`......installing skill conventions to ${targetRoot}`);
     fs.mkdirSync(targetRoot, { recursive: true });
     const target = path.join(targetRoot, "conventions.md");
     fs.copyFileSync(source, target);
@@ -96,6 +98,7 @@ function installRules(projectRoot, installedFiles) {
   const targets = ["AGENTS.md", "CLAUDE.md"];
 
   for (const name of targets) {
+    console.log(`......installing rules to ${name}`);
     const target = path.join(projectRoot, name);
     const existing = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : "";
     fs.writeFileSync(target, applyRulesBlock(existing, teamRules));
@@ -124,19 +127,48 @@ function writeManifest(projectRoot, installedFiles) {
 }
 
 function main() {
+  console.log(`${PACKAGE_NAME}: installing`);
   const projectRoot = findProjectRoot();
   const installedFiles = [];
 
+  console.log(`...installing to ${projectRoot}`);
   installSkills(projectRoot, installedFiles);
+  console.log(`...installed skills`);
   installSkillConventions(projectRoot, installedFiles);
+  console.log(`...installed skill conventions`);
   installRules(projectRoot, installedFiles);
+  console.log(`...installed rules`);
   writeManifest(projectRoot, installedFiles);
+  console.log(`...wrote manifest`);
 
-  console.log(`${PACKAGE_NAME}: installed ${installedFiles.length} file(s)`);
+  console.log(`...installed ${installedFiles.length} file(s)`);
 }
 
-try {
-  main();
-} catch (error) {
-  console.warn(`${PACKAGE_NAME}: postinstall warning: ${error.message}`);
+function runPostinstall() {
+  try {
+    main();
+  } catch (error) {
+    console.warn(`${PACKAGE_NAME}: postinstall warning: ${error.message}`);
+  }
 }
+
+if (require.main === module) {
+  runPostinstall();
+}
+
+module.exports = {
+  PACKAGE_NAME,
+  BEGIN,
+  END,
+  MANIFEST,
+  readPackageVersion,
+  findProjectRoot,
+  copyDir,
+  installSkills,
+  installSkillConventions,
+  applyRulesBlock,
+  installRules,
+  writeManifest,
+  main,
+  runPostinstall,
+};
