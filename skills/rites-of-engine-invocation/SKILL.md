@@ -10,8 +10,11 @@ description: Scaffold a greenfield project from context/foundation/tech-stack.md
 
 The first emitted content on every invocation must be:
 
-| _Thus we invoke the Master of All Knowledge. Shed Your powers upon this machine. Invest this device with Your holy charge._ |
-| :---: |
+<div align="center">
+
+_Thus we invoke the Master of All Knowledge. Shed Your powers upon this machine. Invest this device with Your holy charge._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

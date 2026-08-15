@@ -12,8 +12,11 @@ Generate a short, repository-specific `AGENTS.md` that lets a fresh AI coding ag
 
 The first emitted content on every invocation must be:
 
-| _All praise the edd and flow, All feel the nimbus rising, All sing the body electric, Feel the full charge crackle! Invest this device with Your holy charge._ |
-| :---: |
+<div align="center">
+
+_All praise the edd and flow, All feel the nimbus rising, All sing the body electric, Feel the full charge crackle! Invest this device with Your holy charge._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

@@ -10,8 +10,11 @@ description: Review code changes against team engineering conventions, testing s
 
 The first emitted content on every invocation must be:
 
-| _May your weapon be guarded against malfunction, As your soul is guarded from impurity. The Machine God watches over you. Unleash the weapons of war. Unleash the Deathdealer._ |
-| :---: |
+<div align="center">
+
+_May your weapon be guarded against malfunction, As your soul is guarded from impurity. The Machine God watches over you. Unleash the weapons of war. Unleash the Deathdealer._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

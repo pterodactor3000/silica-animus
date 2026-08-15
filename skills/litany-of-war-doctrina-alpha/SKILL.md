@@ -12,8 +12,11 @@ Turn repeated friction or unmet need into a build, buy, complement, or wait deci
 
 The first emitted content on every invocation must be:
 
-| _Broadcast the psalms of war to drive the macroclades to triumph._ |
-| :---: |
+<div align="center">
+
+_Broadcast the psalms of war to drive the macroclades to triumph._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

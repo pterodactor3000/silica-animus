@@ -10,8 +10,11 @@ description: Generate context/foundation/prd.md from context/foundation/shape-no
 
 The first emitted content on every invocation must be:
 
-| _Thus do we invoke the Machine God. Thus do we make whole that which was sundered._ |
-| :---: |
+<div align="center">
+
+_Thus do we invoke the Machine God. Thus do we make whole that which was sundered._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

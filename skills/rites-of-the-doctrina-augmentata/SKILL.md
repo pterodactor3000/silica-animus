@@ -10,8 +10,11 @@ description: Archive a completed change by moving its folder to context/archive,
 
 The first emitted content on every invocation must be:
 
-| _Although flesh may blacken and fail, fear not, for this too can be replaced. You can be reincarnated - reborn in steel by the will of the Omnissiah._ |
-| :---: |
+<div align="center">
+
+_Although flesh may blacken and fail, fear not, for this too can be replaced. You can be reincarnated - reborn in steel by the will of the Omnissiah._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

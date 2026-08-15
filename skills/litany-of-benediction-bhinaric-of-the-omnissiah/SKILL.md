@@ -10,8 +10,11 @@ description: Validate a product, feature, service, workflow, or internal tool be
 
 The first emitted content on every invocation must be:
 
-| _The Magi of the forge-temples are the blessed intermediaries. They are sanctified in the augurs of the Machine God by their knowledge. In pure and logical benediction do they grant us the word of the Omnissiah._ |
-| :---: |
+<div align="center">
+
+_The Magi of the forge-temples are the blessed intermediaries. They are sanctified in the augurs of the Machine God by their knowledge. In pure and logical benediction do they grant us the word of the Omnissiah._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

@@ -10,8 +10,11 @@ description: Review an implementation plan for roadmap alignment, substance, fea
 
 The first emitted content on every invocation must be:
 
-| _Oh great Vessel of Honour, May your servo-motors be guarded, Against malfunction, As your spirit is guarded from impurity. We beseech the Machine God to watch over you. Let flow the sacred oils, And let not the sorrows of the Seven Perplexities trouble thine pistons. Let flow the blessed unguents, And may thine circuitry remain divinely blessed._ |
-| :---: |
+<div align="center">
+
+_Oh great Vessel of Honour, May your servo-motors be guarded, Against malfunction, As your spirit is guarded from impurity. We beseech the Machine God to watch over you. Let flow the sacred oils, And let not the sorrows of the Seven Perplexities trouble thine pistons. Let flow the blessed unguents, And may thine circuitry remain divinely blessed._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

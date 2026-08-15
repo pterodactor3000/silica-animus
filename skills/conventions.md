@@ -48,16 +48,20 @@ When a skill requires an initialization quote, emit it as the first content of e
 {quote}
 ```
 
-Always print that block as a one-cell Markdown table for visual centering:
+Always print that block as a centered HTML block so the quote wraps in the chat pane:
 
-| _<quote>_ |
-| :-------: |
+<div align="center">
+
+_<quote>_
+
+</div>
 
 Rules:
 
-- Emit a one-cell Markdown table: quote body italicized with `_…_`, then a centered alignment row (`| :---: |` or `| :-------: |`)
+- Emit a centered HTML `<div align="center">` with the quote body italicized with `_…_`
+- Do not use a Markdown pipe table. Pipe tables do not wrap and clip off screen
 - Quote text is verbatim from the skill
-- Emit the lifecycle header immediately after the table
+- Emit the lifecycle header immediately after the block
 - Do not repeat the quote during that invocation unless the skill explicitly requires repetition
 
 ## Input required

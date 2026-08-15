@@ -12,8 +12,11 @@ Audit the condition of one rules-for-AI file. Default behavior is read-only. Pro
 
 The first emitted content on every invocation must be:
 
-| _There is no truth in flesh, Only betrayal, There is no strength in flesh, Only weakness, There is no constancy in flesh, Only decay, There is no certainty in flesh but death._ |
-| :---: |
+<div align="center">
+
+_There is no truth in flesh, Only betrayal, There is no strength in flesh, Only weakness, There is no constancy in flesh, Only decay, There is no certainty in flesh but death._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

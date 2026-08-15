@@ -10,8 +10,11 @@ description: Facilitate structured product or change discovery and capture only 
 
 The first emitted content on every invocation must be:
 
-| _Iron over flesh, cogitation over thought, information over conjecture. Thus is purity, and victory, assured._ |
-| :---: |
+<div align="center">
+
+_Iron over flesh, cogitation over thought, information over conjecture. Thus is purity, and victory, assured._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

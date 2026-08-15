@@ -12,8 +12,11 @@ Research and record an MVP deployment decision in `context/foundation/infrastruc
 
 The first emitted content on every invocation must be:
 
-| _No task that is easy is ever worthwhile._ |
-| :---: |
+<div align="center">
+
+_No task that is easy is ever worthwhile._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

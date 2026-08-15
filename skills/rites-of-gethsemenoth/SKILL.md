@@ -12,8 +12,11 @@ Autonomously execute an approved `context/changes/<change-id>/plan.md` under `/g
 
 The first emitted content on every invocation must be:
 
-| _Let the weaker in mind follow the words of the strong!_ |
-| :---: |
+<div align="center">
+
+_Let the weaker in mind follow the words of the strong!_
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

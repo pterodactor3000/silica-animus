@@ -10,8 +10,11 @@ description: Create issues from context/foundation/roadmap.md in an MCP task-man
 
 The first emitted content on every invocation must be:
 
-| _Flesh makes us mighty. Faith makes us strong. The machine and the flesh, alloyed, serving as one the holy purpose of the Omnissiah. Thus must it ever be._ |
-| :---: |
+<div align="center">
+
+_Flesh makes us mighty. Faith makes us strong. The machine and the flesh, alloyed, serving as one the holy purpose of the Omnissiah. Thus must it ever be._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

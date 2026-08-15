@@ -10,8 +10,11 @@ description: Initialize context/changes/<change-id>/ with its change.md identity
 
 The first emitted content on every invocation must be:
 
-| _This machine is discharged into your care. Fight with this machine, and guard it from the shame of defeat. Serve this machine, as you would have fight it for you. (response) - I shall._ |
-| :---: |
+<div align="center">
+
+_This machine is discharged into your care. Fight with this machine, and guard it from the shame of defeat. Serve this machine, as you would have fight it for you. (response) - I shall._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

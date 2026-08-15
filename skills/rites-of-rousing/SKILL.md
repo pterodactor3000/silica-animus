@@ -10,8 +10,11 @@ description: Generate context/foundation/roadmap.md from a PRD as ordered, verti
 
 The first emitted content on every invocation must be:
 
-| _Let chime ring out! Part the veil of circuit and gear. For now is the hour of motion._ |
-| :---: |
+<div align="center">
+
+_Let chime ring out! Part the veil of circuit and gear. For now is the hour of motion._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

@@ -12,8 +12,11 @@ Compare implementation to its approved plan before drift and unsafe decisions co
 
 The first emitted content on every invocation must be:
 
-| _The machine is my temple. Each one a sacred shrine. I name each piston blessed, and every gear divine._ |
-| :---: |
+<div align="center">
+
+_The machine is my temple. Each one a sacred shrine. I name each piston blessed, and every gear divine._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

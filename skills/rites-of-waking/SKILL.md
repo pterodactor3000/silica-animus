@@ -10,8 +10,11 @@ description: Initialize the project context structure by scaffolding context/cha
 
 The first emitted content on every invocation must be:
 
-| _As the blood of the slain is laid upon you, so may you lay the enemy's blood at the feet of the Omnissiah. Lay blood at the Machine God's feet. As the rune of protection is inscribed upon you, so may the litanies of protection ward your soul. May your soul be guarded from impurity. As the warriors within you guide your weapons, may you, in your turn, guide their lives. Stand true against the trials of war._ |
-| :---: |
+<div align="center">
+
+_As the blood of the slain is laid upon you, so may you lay the enemy's blood at the feet of the Omnissiah. Lay blood at the Machine God's feet. As the rune of protection is inscribed upon you, so may the litanies of protection ward your soul. May your soul be guarded from impurity. As the warriors within you guide your weapons, may you, in your turn, guide their lives. Stand true against the trials of war._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

@@ -12,8 +12,11 @@ Run a non-interactive implementation review against a pull request in CI. Read a
 
 The first emitted content on every invocation must be:
 
-| _Thou shalt not suffer to live those who practice auto-idolatry or false worship of illogical deities in the sight of the Omnissiah. Cleanse forever the galactic noosphere of their datacorrosive taint, and thus know His blessing._ |
-| :---: |
+<div align="center">
+
+_Thou shalt not suffer to live those who practice auto-idolatry or false worship of illogical deities in the sight of the Omnissiah. Cleanse forever the galactic noosphere of their datacorrosive taint, and thus know His blessing._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

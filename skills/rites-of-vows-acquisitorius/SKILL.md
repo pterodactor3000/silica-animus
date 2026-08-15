@@ -12,8 +12,11 @@ Drive approved E2E phases from `context/changes/<change-id>/plan.md`. This rite 
 
 The first emitted content on every invocation must be:
 
-| _The Quest for Knowledge is our sacred task. Ours is not to understand or question, ours is to possess, to reclaim, to seize. Ours is the logic and the power._ |
-| :---: |
+<div align="center">
+
+_The Quest for Knowledge is our sacred task. Ours is not to understand or question, ours is to possess, to reclaim, to seize. Ours is the logic and the power._
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 

@@ -12,8 +12,11 @@ Implement an approved plan one verified phase at a time. `plan.md` remains the p
 
 The first emitted content on every invocation must be:
 
-| _The soul of the Machine God surrounds thee. The power of the Machine God invests thee. The hate of the Machine God drives thee. The Machine God endows thee with life. Live!_ |
-| :---: |
+<div align="center">
+
+_The soul of the Machine God surrounds thee. The power of the Machine God invests thee. The hate of the Machine God drives thee. The Machine God endows thee with life. Live!_
+
+</div>
 
 Then emit the applicable lifecycle header. Never omit, move, alter, or repeat this quote during the invocation.
 
