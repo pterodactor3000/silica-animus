@@ -2,23 +2,13 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { findProjectRoot } = require("./find-project-root.js");
 
 const PACKAGE_NAME = "@pterodactor3000/silica-animus";
 const BEGIN = `<!-- BEGIN ${PACKAGE_NAME} -->`;
 const END = `<!-- END ${PACKAGE_NAME} -->`;
 const MANIFEST = ".silica-animus-manifest.json";
 const RULES_FILES = new Set(["AGENTS.md", "CLAUDE.md"]);
-
-function findProjectRoot() {
-  if (process.env.PROJECT_ROOT) return process.env.PROJECT_ROOT;
-
-  let dir = __dirname;
-  while (dir !== path.dirname(dir)) {
-    if (path.basename(dir) === "node_modules") return path.dirname(dir);
-    dir = path.dirname(dir);
-  }
-  return process.cwd();
-}
 
 function removeRulesBlock(content) {
   const start = content.indexOf(BEGIN);
@@ -37,7 +27,7 @@ function skillDirsFromManifest(files) {
 }
 
 function main() {
-  const projectRoot = findProjectRoot();
+  const projectRoot = findProjectRoot(__dirname);
   const manifestPath = path.join(projectRoot, ".cursor", MANIFEST);
   if (!fs.existsSync(manifestPath)) {
     console.log(`${PACKAGE_NAME}: no manifest found, nothing to uninstall`);

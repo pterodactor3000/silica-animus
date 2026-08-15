@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { findProjectRoot: resolveProjectRoot } = require("./find-project-root.js");
 
 const PACKAGE_NAME = "@pterodactor3000/silica-animus";
 const BEGIN = `<!-- BEGIN ${PACKAGE_NAME} -->`;
@@ -13,15 +14,8 @@ function readPackageVersion() {
   return JSON.parse(fs.readFileSync(pkgPath, "utf8")).version;
 }
 
-function findProjectRoot() {
-  if (process.env.PROJECT_ROOT) return process.env.PROJECT_ROOT;
-
-  let dir = __dirname;
-  while (dir !== path.dirname(dir)) {
-    if (path.basename(dir) === "node_modules") return path.dirname(dir);
-    dir = path.dirname(dir);
-  }
-  return process.cwd();
+function findProjectRoot(startDir = __dirname) {
+  return resolveProjectRoot(startDir);
 }
 
 function copyDir(source, target, installedFiles, root) {

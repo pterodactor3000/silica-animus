@@ -34,18 +34,81 @@ function withProjectRoot(projectRoot, callback) {
   }
 }
 
-function withClearedProjectRoot(callback) {
-  const previous = process.env.PROJECT_ROOT;
+function withClearedRootEnv(callback) {
+  const previousProjectRoot = process.env.PROJECT_ROOT;
+  const previousInitCwd = process.env.INIT_CWD;
   delete process.env.PROJECT_ROOT;
+  delete process.env.INIT_CWD;
+  try {
+    return callback();
+  } finally {
+    if (previousProjectRoot === undefined) {
+      delete process.env.PROJECT_ROOT;
+    } else {
+      process.env.PROJECT_ROOT = previousProjectRoot;
+    }
+    if (previousInitCwd === undefined) {
+      delete process.env.INIT_CWD;
+    } else {
+      process.env.INIT_CWD = previousInitCwd;
+    }
+  }
+}
+
+function withInitCwd(initCwd, callback) {
+  const previous = process.env.INIT_CWD;
+  process.env.INIT_CWD = initCwd;
   try {
     return callback();
   } finally {
     if (previous === undefined) {
-      delete process.env.PROJECT_ROOT;
+      delete process.env.INIT_CWD;
     } else {
-      process.env.PROJECT_ROOT = previous;
+      process.env.INIT_CWD = previous;
     }
   }
+}
+
+function pnpmPackageDir(consumerRoot, version = packageJson.version) {
+  return path.join(
+    consumerRoot,
+    "node_modules",
+    ".pnpm",
+    `@pterodactor3000+silica-animus@${version}`,
+    "node_modules",
+    "@pterodactor3000",
+    "silica-animus",
+  );
+}
+
+function stageInstallerPackage(packageDir) {
+  fs.mkdirSync(packageDir, { recursive: true });
+  fs.copyFileSync(INSTALL_SCRIPT, path.join(packageDir, "install.js"));
+  fs.copyFileSync(
+    path.join(REPO_ROOT, "find-project-root.js"),
+    path.join(packageDir, "find-project-root.js"),
+  );
+  fs.copyFileSync(
+    path.join(REPO_ROOT, "package.json"),
+    path.join(packageDir, "package.json"),
+  );
+  fs.symlinkSync(path.join(REPO_ROOT, "skills"), path.join(packageDir, "skills"));
+  fs.symlinkSync(path.join(REPO_ROOT, "rules"), path.join(packageDir, "rules"));
+}
+
+function spawnInstaller(packageDir, options = {}) {
+  const env = { ...process.env, ...options.env };
+  if (!Object.hasOwn(options.env || {}, "PROJECT_ROOT")) {
+    delete env.PROJECT_ROOT;
+  }
+  if (!Object.hasOwn(options.env || {}, "INIT_CWD")) {
+    delete env.INIT_CWD;
+  }
+  return spawnSync(process.execPath, [path.join(packageDir, "install.js")], {
+    cwd: options.cwd,
+    encoding: "utf8",
+    env,
+  });
 }
 
 function captureWarn(callback) {
@@ -100,8 +163,82 @@ describe("findProjectRoot", () => {
     });
   });
 
+  it("prefers PROJECT_ROOT over INIT_CWD", () => {
+    withProjectRoot("/tmp/explicit-root", () => {
+      withInitCwd("/tmp/init-cwd-root", () => {
+        assert.equal(install.findProjectRoot(), "/tmp/explicit-root");
+      });
+    });
+  });
+
+  it("uses INIT_CWD when PROJECT_ROOT is unset and the package is not in node_modules", () => {
+    const initCwd = createTempDir();
+    try {
+      withClearedRootEnv(() => {
+        withInitCwd(initCwd, () => {
+          assert.equal(install.findProjectRoot(), initCwd);
+        });
+      });
+    } finally {
+      fs.rmSync(initCwd, { recursive: true, force: true });
+    }
+  });
+
+  it("walks out of a pnpm virtual store to the consumer project root", () => {
+    const consumerRoot = createTempDir();
+    const startDir = pnpmPackageDir(consumerRoot);
+    const nestedStoreRoot = path.dirname(path.dirname(path.dirname(startDir)));
+    fs.mkdirSync(startDir, { recursive: true });
+
+    try {
+      withClearedRootEnv(() => {
+        assert.equal(install.findProjectRoot(startDir), consumerRoot);
+        assert.notEqual(install.findProjectRoot(startDir), nestedStoreRoot);
+      });
+    } finally {
+      fs.rmSync(consumerRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("walks out of a nested npm node_modules tree to the consumer project root", () => {
+    const consumerRoot = createTempDir();
+    const startDir = path.join(
+      consumerRoot,
+      "node_modules",
+      "other-package",
+      "node_modules",
+      "@pterodactor3000",
+      "silica-animus",
+    );
+    fs.mkdirSync(startDir, { recursive: true });
+
+    try {
+      withClearedRootEnv(() => {
+        assert.equal(install.findProjectRoot(startDir), consumerRoot);
+      });
+    } finally {
+      fs.rmSync(consumerRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("ignores INIT_CWD when it points inside node_modules and uses the consumer root instead", () => {
+    const consumerRoot = createTempDir();
+    const startDir = pnpmPackageDir(consumerRoot);
+    fs.mkdirSync(startDir, { recursive: true });
+
+    try {
+      withClearedRootEnv(() => {
+        withInitCwd(startDir, () => {
+          assert.equal(install.findProjectRoot(startDir), consumerRoot);
+        });
+      });
+    } finally {
+      fs.rmSync(consumerRoot, { recursive: true, force: true });
+    }
+  });
+
   it("falls back to process.cwd when this package is not inside node_modules", () => {
-    withClearedProjectRoot(() => {
+    withClearedRootEnv(() => {
       const previousCwd = process.cwd();
       const tempDir = createTempDir();
       try {
@@ -432,7 +569,7 @@ describe("main", () => {
     assert.equal(manifest.files.includes(install.MANIFEST), false);
     assert.equal(
       logs.at(-1),
-      `${install.PACKAGE_NAME}: installed ${manifest.files.length} file(s)`,
+      `...installed ${manifest.files.length} file(s)`,
     );
   });
 
@@ -484,7 +621,7 @@ describe("install.js CLI", () => {
       assert.equal(result.error, undefined);
       assert.match(
         result.stdout,
-        new RegExp(`${install.PACKAGE_NAME}: installed \\d+ file\\(s\\)`),
+        /\.\.\.installed \d+ file\(s\)/,
       );
       assert.equal(
         fs.existsSync(path.join(tempDir, ".cursor", install.MANIFEST)),
@@ -495,7 +632,7 @@ describe("install.js CLI", () => {
     }
   });
 
-  it("discovers the consumer root from a node_modules install path", () => {
+  it("discovers the consumer root from an npm node_modules install path", () => {
     const consumerRoot = createTempDir();
     const packageDir = path.join(
       consumerRoot,
@@ -505,23 +642,8 @@ describe("install.js CLI", () => {
     );
 
     try {
-      fs.mkdirSync(packageDir, { recursive: true });
-      fs.copyFileSync(INSTALL_SCRIPT, path.join(packageDir, "install.js"));
-      fs.copyFileSync(
-        path.join(REPO_ROOT, "package.json"),
-        path.join(packageDir, "package.json"),
-      );
-      fs.symlinkSync(path.join(REPO_ROOT, "skills"), path.join(packageDir, "skills"));
-      fs.symlinkSync(path.join(REPO_ROOT, "rules"), path.join(packageDir, "rules"));
-
-      const env = { ...process.env };
-      delete env.PROJECT_ROOT;
-
-      const result = spawnSync(process.execPath, [path.join(packageDir, "install.js")], {
-        cwd: consumerRoot,
-        encoding: "utf8",
-        env,
-      });
+      stageInstallerPackage(packageDir);
+      const result = spawnInstaller(packageDir, { cwd: consumerRoot });
 
       assert.equal(result.status, 0, result.stderr);
       assert.equal(fs.existsSync(path.join(consumerRoot, "AGENTS.md")), true);
@@ -535,6 +657,52 @@ describe("install.js CLI", () => {
         ),
         true,
       );
+      assert.equal(
+        fs.existsSync(path.join(packageDir, "AGENTS.md")),
+        false,
+      );
+    } finally {
+      fs.rmSync(consumerRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("discovers the consumer root from a pnpm virtual store install path", () => {
+    const consumerRoot = createTempDir();
+    const packageDir = pnpmPackageDir(consumerRoot);
+    const nestedStoreRoot = path.dirname(path.dirname(path.dirname(packageDir)));
+
+    try {
+      stageInstallerPackage(packageDir);
+      const result = spawnInstaller(packageDir, {
+        cwd: packageDir,
+        env: { INIT_CWD: consumerRoot },
+      });
+
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(fs.existsSync(path.join(consumerRoot, "AGENTS.md")), true);
+      assert.equal(
+        fs.existsSync(path.join(consumerRoot, ".cursor", install.MANIFEST)),
+        true,
+      );
+      assert.equal(fs.existsSync(path.join(nestedStoreRoot, "AGENTS.md")), false);
+      assert.equal(fs.existsSync(path.join(packageDir, "AGENTS.md")), false);
+    } finally {
+      fs.rmSync(consumerRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("walks out of a pnpm virtual store when INIT_CWD is unset", () => {
+    const consumerRoot = createTempDir();
+    const packageDir = pnpmPackageDir(consumerRoot);
+    const nestedStoreRoot = path.dirname(path.dirname(path.dirname(packageDir)));
+
+    try {
+      stageInstallerPackage(packageDir);
+      const result = spawnInstaller(packageDir, { cwd: packageDir });
+
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(fs.existsSync(path.join(consumerRoot, "AGENTS.md")), true);
+      assert.equal(fs.existsSync(path.join(nestedStoreRoot, "AGENTS.md")), false);
     } finally {
       fs.rmSync(consumerRoot, { recursive: true, force: true });
     }
