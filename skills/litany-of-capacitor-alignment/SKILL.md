@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, clarification, confirmation, failure, and completion. This litany's framing templates take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, clarification, confirmation, failure, and completion. This litany's framing templates name the fields and sections. Line layout from that file always applies.
 
 ## When to invoke
 
@@ -190,7 +190,8 @@ Emit:
 
 ```text
 // [CAPACITOR ALIGNMENT] :: [FRAME SEALED] //
-Change: <change-id> · Confidence: <HIGH | MEDIUM | LOW>
+Change: <change-id>
+Confidence: <HIGH | MEDIUM | LOW>
 Observation: <one line>
 Initial framing: <one line>
 Reframed problem: <one line, or INITIAL FRAMING CONFIRMED>

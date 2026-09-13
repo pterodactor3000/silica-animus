@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas name the fields and sections. Line layout from that file always applies.
 
 Use this skill when the user says "fabricate project", "sync PRD to Linear", "create project from roadmap", "update project from PRD", or "canticle-of-sacred-fabrication".
 
@@ -68,7 +68,7 @@ After Step 5 overview, wait for chat reply. **Never use `AskQuestion`**: overvie
 
 ```
 // [AWAITING CONFIRMATION] //
-Approve **<create | update>** for project "<name>"? Reply: `approve` · `skip` · or describe edits.
+Approve **<create | update>** for project "<name>"? Reply: `approve`, `skip`, or describe edits.
 ```
 
 - Default is **no writes**: silence or ambiguity means skip.
@@ -82,8 +82,12 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE**: sec
 
 ```text
 // [SACRED FABRICATION] :: [OVERVIEW] //
-Mode: <create | update> · Provider: <name> · Project: <PRD project name>
-PRD: v<version> · Roadmap: <slice count> slices · <stream count> streams
+Mode: <create | update>
+Provider: <name>
+Project: <PRD project name>
+PRD: v<version>
+Roadmap slices: <slice count>
+Roadmap streams: <stream count>
 
 // [PROJECT] //
 Name: <from PRD frontmatter>
@@ -101,10 +105,11 @@ Description sections: <comma-separated section names to write, e.g. Vision, Succ
 
 // [PR AUDIT] :: [UPDATE MODE ONLY] //
 <PR #N>: linked issue <IDENTIFIER>: in scope: <yes | no>: <reason>
-… or `No repository MCP.` · or `No linked PRs in scope.`
+… or `No repository MCP.`
+… or `No linked PRs in scope.`
 
 // [AWAITING CONFIRMATION] //
-Approve **<create | update>** for project "<name>"? Reply: `approve` · `skip` · or describe edits.
+Approve **<create | update>** for project "<name>"? Reply: `approve`, `skip`, or describe edits.
 ```
 
 Overview rules:
@@ -118,7 +123,9 @@ Overview rules:
 
 ```text
 // [FABRICATION SUMMARY] //
-Provider: <name> · Mode: <create | update> · Executed: <YYYY-MM-DD>
+Provider: <name>
+Mode: <create | update>
+Executed: <YYYY-MM-DD>
 
 // [PROJECT] //
 <name>: <created | updated>: <provider identifier or URL if returned>

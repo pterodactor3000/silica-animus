@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas name the fields and sections. Line layout from that file always applies.
 
 Use this skill when the user says "clean backlog", "triage issues", "close duplicates", "tag untriaged", "flag stale", or "canticle-of-cleaning".
 
@@ -79,12 +79,12 @@ One line at the bottom:
 
 ```
 // [AWAITING CONFIRMATION] //
-Approve **<action>** for all <N> issues above? Reply: `approve all` · `skip` · or list IDs to include/exclude.
+Approve **<action>** for all <N> issues above? Reply: `approve all`, `skip`, or list IDs to include/exclude.
 ```
 
 Then **end the turn**. No tools. No `AskQuestion`. Wait for the user's next message.
 
-After the user replies, record approved · skipped · modified, then post the next category overview (if any). After all categories, run Step 6 once.
+After the user replies, record approved, skipped, and modified, then post the next category overview (if any). After all categories, run Step 6 once.
 
 When N = 0, skip the category silently.
 
@@ -102,16 +102,20 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE**: sec
 
 ### Findings (before approval: counts only)
 
-Show this first. Keep to **≤ 8 lines**. No per-issue detail here: that goes in category overviews.
+Show this first. Counts only. One labeled field per line. No per-issue detail here: that goes in category overviews.
 
 ```text
 // [FINDINGS] //
-Provider: <name> · Scope: <team | project> · Scanned: <N total>, <M active>
-
-Counts: duplicates <N> · unassigned <N> · missing AC <N> · missing milestone <N> · stale <N>
-
+Provider: <name>
+Scope: <team | project>
+Scanned total: <N>
+Scanned active: <M>
+Duplicates: <N>
+Unassigned: <N>
+Missing AC: <N>
+Missing milestone: <N>
+Stale: <N>
 Already clean: <one line>
-
 Proposed: <comma-separated actions with counts, or `No changes needed.`>
 ```
 
@@ -119,12 +123,12 @@ Then **in the same reply**, if the first category with N > 0 is duplicates, post
 
 Findings rules:
 
-- Counts and one-line "already clean" / `Proposed:` stay on their summary lines (not per-issue lists).
+- Counts, `Already clean:`, and `Proposed:` are field-list lines. No per-issue lists in findings.
 - Per-issue detail always in the overview block below, never in findings alone.
 
 ### Category overview (required: user reads this before approving)
 
-**Must be visible chat text**, not a tool prompt. One block per category turn. Each issue starts on its own line; `What:` / `Flag:` may indent under it.
+**Must be visible chat text**, not a tool prompt. One block per category turn. Each issue starts on its own line; `What:`, `Flag:`, `State:`, and `Milestone:` indent under it.
 
 ```text
 // [OVERVIEW] :: [<CATEGORY NAME>] //
@@ -132,11 +136,15 @@ Action: <what will happen if approved, e.g. "Add label needs-assignee">
 
 <IDENTIFIER>: <short plain title, not raw tracker slug>
   What: <one line: what this task delivers>
-  Flag: <why this issue is listed, e.g. "no assignee · Todo · milestone: Handout management">
+  Flag: <why this issue is listed>
+  State: <status or None.>
+  Milestone: <name or None.>
 
 <IDENTIFIER>: <short plain title>
   What: <one line>
   Flag: <why listed>
+  State: <status or None.>
+  Milestone: <name or None.>
 … cap at 20; append `… and N more.`
 ```
 
@@ -144,7 +152,7 @@ Overview rules:
 
 - **Short plain title**: strip `// [S-NN]::[change-id] // feat:` prefixes; keep readable (e.g. "Square UI containers").
 - **What**: from description/outcome; ≤ 15 words; say what the user gets, not internal IDs.
-- **Flag**: category-specific reason plus status, assignee, milestone when relevant.
+- **Flag**: category-specific reason. Put status on `State:` and milestone on `Milestone:`.
 - Duplicates: include canonical ID and why it wins.
 - Stale: include days since last update.
 - Stale: include days since last update.
@@ -154,8 +162,15 @@ Example (full turn: this is the entire assistant reply for that category):
 
 ```text
 // [FINDINGS] //
-Provider: Linear · Scope: Tech Heresy · Scanned: 24 total, 5 active
-Counts: duplicates 0 · unassigned 5 · missing AC 0 · missing milestone 0 · stale 0
+Provider: Linear
+Scope: Tech Heresy
+Scanned total: 24
+Scanned active: 5
+Duplicates: 0
+Unassigned: 5
+Missing AC: 0
+Missing milestone: 0
+Stale: 0
 Already clean: duplicates closed; AC tagged; milestones set; updated yesterday
 Proposed: needs-assignee (5)
 
@@ -164,21 +179,27 @@ Action: Add label needs-assignee
 
 TEC-19: Square UI containers
   What: Squared corners on every screen: visual-only restyle
-  Flag: no assignee · Todo · milestone: Polish & theming
+  Flag: no assignee
+  State: Todo
+  Milestone: Polish & theming
 
 TEC-20: Dashboard tile style
   What: Themed header strip and uniform handout tiles on dashboard
-  Flag: no assignee · Todo · milestone: Polish & theming
+  Flag: no assignee
+  State: Todo
+  Milestone: Polish & theming
 
 // [AWAITING CONFIRMATION] //
-Approve **needs-assignee** for all 5 issues above? Reply: `approve all` · `skip` · or list IDs.
+Approve **needs-assignee** for all 5 issues above? Reply: `approve all`, `skip`, or list IDs.
 ```
 
 ### Summary (after execution)
 
 ```text
 // [CLEANING SUMMARY] //
-Provider: <name> · Approved: <categories> · Executed: <YYYY-MM-DD>
+Provider: <name>
+Approved: <categories>
+Executed: <YYYY-MM-DD>
 
 // [CLOSED DUPLICATES] //
 <IDENTIFIER> → closed as duplicate of <CANONICAL_ID>

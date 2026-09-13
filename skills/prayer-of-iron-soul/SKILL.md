@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, clarification, confirmation, failure, and completion. This prayer's lesson-record schema takes precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, clarification, confirmation, failure, and completion. This prayer's lesson-record schema names the fields and sections. Line layout from that file always applies.
 
 Append one recurring rule to `context/foundation/lessons.md`. A lesson is a reusable rule, not a one-off incident record.
 

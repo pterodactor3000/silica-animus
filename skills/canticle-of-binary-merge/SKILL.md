@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas name the fields and sections. Line layout from that file always applies.
 
 Use this skill when the user says "open PR", "create pull request", "binary merge", "push and PR", or "canticle-of-binary-merge".
 
@@ -104,7 +104,7 @@ After Step 6 preview, wait for chat reply. **Never use `AskQuestion`.**
 
 ```
 // [AWAITING CONFIRMATION] //
-Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve` · `skip` · or describe edits.
+Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve`, `skip`, or describe edits.
 ```
 
 - Default: no writes.
@@ -118,7 +118,11 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE**: sec
 
 ```text
 // [BINARY MERGE] :: [PREVIEW] //
-Branch: <branch> → <base> · Commits: <N> · Provider: <repo MCP> · Tracker: <task MCP | none>
+Branch: <branch>
+Base: <base>
+Commits: <N>
+Provider: <repo MCP>
+Tracker: <task MCP | none>
 
 // [PUSH] //
 <already on remote | will push N commits to origin/<branch>>
@@ -140,7 +144,9 @@ Test plan:
 … or `None detected: PR will not auto-close issues.`
 
 // [ISSUE UPDATES] //
-<IDENTIFIER>: state: <current> → <review-ready> · branch: <name if set>
+<IDENTIFIER>:
+  State: <current> → <review-ready>
+  Branch: <name if set>
 … or `None: no task MCP.`
 
 // [SYNAPTIC ALIGNMENT COMMENTS] //
@@ -149,7 +155,7 @@ Test plan:
 <https://…/pull/N: one sentence brief (draft)>
 
 // [AWAITING CONFIRMATION] //
-Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve` · `skip` · or describe edits.
+Approve **binary merge** for branch `<branch>` → `<base>`? Reply: `approve`, `skip`, or describe edits.
 ```
 
 Preview rules:
@@ -162,7 +168,9 @@ Preview rules:
 
 ```text
 // [BINARY MERGE SUMMARY] //
-Branch: <branch> · Base: <base> · Executed: <YYYY-MM-DD>
+Branch: <branch>
+Base: <base>
+Executed: <YYYY-MM-DD>
 
 // [PULL REQUEST] //
 <URL>: <title>

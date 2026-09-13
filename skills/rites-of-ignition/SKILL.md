@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's phase and verification templates take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's phase and verification templates name the fields and sections. Line layout from that file always applies.
 
 ## Resolve the plan
 
@@ -61,7 +61,8 @@ Emit:
 
 ```text
 // [MOTIVE IMPLEMENTATION] :: [PLAN LOADED] //
-Change: <change-id> · Phase: <N and title>
+Change: <change-id>
+Phase: <N and title>
 Progress: <completed>/<total>
 Next operation: <progress item>
 ```
@@ -110,7 +111,8 @@ For each phase with passing automated verification, pause for manual verificatio
 
 ```text
 // [MOTIVE IMPLEMENTATION] :: [MANUAL VERIFICATION REQUIRED] //
-Phase: <N> · Automated verification: passed
+Phase: <N>
+Automated verification: passed
 Completed checks:
 - <automated command or assertion>
 Manual checks required:
@@ -146,7 +148,8 @@ When a next phase exists, report:
 
 ```text
 // [MOTIVE IMPLEMENTATION] :: [PHASE SEALED] //
-Phase: <N> · Commit: <short SHA or none>
+Phase: <N>
+Commit: <short SHA or none>
 Progress: <completed>/<total>
 
 // [AWAITING CONFIRMATION] //
@@ -170,7 +173,8 @@ Emit:
 
 ```text
 // [MOTIVE IMPLEMENTATION] :: [IMPLEMENTATION SEALED] //
-Change: <change-id> · Phases: <completed>/<total>
+Change: <change-id>
+Phases: <completed>/<total>
 Files changed: <key paths>
 Plan: context/changes/<change-id>/plan.md
 Status: implemented

@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's roadmap and tracker schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's roadmap and tracker schemas name the fields and sections. Line layout from that file always applies.
 
 Use this skill when the user says "add a slice", "new roadmap slice", "create slice", "alter roadmap", or "rites-of-sanctified-alteration".
 
@@ -88,7 +88,7 @@ Example: `// [S-04]::dashboard-tile-style // feat: themed header strip on dashbo
 
 ```
 // [AWAITING CONFIRMATION] //
-Approve **roadmap slice S-NN**? Reply: `approve` · `skip` · or describe edits.
+Approve **roadmap slice S-NN**? Reply: `approve`, `skip`, or describe edits.
 ```
 
 - Default: no write.
@@ -98,7 +98,7 @@ Approve **roadmap slice S-NN**? Reply: `approve` · `skip` · or describe edits.
 
 ```
 // [AWAITING CONFIRMATION] //
-Create matching task in <provider>? Reply: `yes` · `no` · or `<team/project/milestone overrides>`.
+Create matching task in <provider>? Reply: `yes`, `no`, or `<team/project/milestone overrides>`.
 ```
 
 - Default: no issue.
@@ -112,7 +112,9 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE** in s
 
 ```text
 // [SANCTIFIED ALTERATION] :: [PREVIEW] //
-Next ID: S-NN · Change ID: <kebab-case> · Status: <proposed | ready | blocked>
+Next ID: S-NN
+Change ID: <kebab-case>
+Status: <proposed | ready | blocked>
 
 // [ROADMAP] :: [AT A GLANCE ROW] //
 | S-NN | <change-id> | <outcome truncated> | <prerequisites> | <PRD refs> | <status> |
@@ -151,7 +153,7 @@ Description:
 - PRD refs: <refs>
 - Prerequisites: <refs>
 
-Approve **roadmap slice S-NN**? Reply: `approve` · `skip` · or describe edits.
+Approve **roadmap slice S-NN**? Reply: `approve`, `skip`, or describe edits.
 ```
 
 Preview rules:
@@ -164,7 +166,9 @@ Preview rules:
 
 ```text
 // [ALTERATION SUMMARY] //
-Slice: S-NN · Change ID: <change-id> · Executed: <YYYY-MM-DD>
+Slice: S-NN
+Change ID: <change-id>
+Executed: <YYYY-MM-DD>
 
 // [ROADMAP] //
 roadmap.md: <updated | skipped>

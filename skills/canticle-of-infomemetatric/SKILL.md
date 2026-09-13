@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific schemas name the fields and sections. Line layout from that file always applies.
 
 Use this skill when the user says "create issues from roadmap", "sync roadmap to Linear", "seed tracker from roadmap", "mirror issues to GitHub", "canticle-of-issue-creation", or "canticle-of-infomemetatric".
 
@@ -93,7 +93,7 @@ Example: `// [S-04]::dashboard-tile-style // feat: themed header strip on dashbo
 
 ```
 // [AWAITING CONFIRMATION] //
-Approve **create** of <N> issues in <provider>? Reply: `approve` · `skip` · or list slice IDs to include/exclude.
+Approve **create** of <N> issues in <provider>? Reply: `approve`, `skip`, or list slice IDs to include/exclude.
 ```
 
 - Default: no writes.
@@ -104,7 +104,7 @@ Approve **create** of <N> issues in <provider>? Reply: `approve` · `skip` · or
 
 ```
 // [AWAITING CONFIRMATION] //
-Mirror <N> issues to <repository provider> (<repo>)? Reply: `yes` · `no` · or list primary IDs / slice IDs to include/exclude.
+Mirror <N> issues to <repository provider> (<repo>)? Reply: `yes`, `no`, or list primary IDs / slice IDs to include/exclude.
 ```
 
 - Default: no mirror.
@@ -120,7 +120,12 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE** in s
 
 ```text
 // [INFOMEMETATRIC] :: [OVERVIEW] //
-Provider: <primary name> · Repo MCP: <name + repo | none> · Roadmap: <slice count> · Create: <N> · Exists: <M> · Ambiguous: <K>
+Provider: <primary name>
+Repo MCP: <name + repo | none>
+Roadmap: <slice count>
+Create: <N>
+Exists: <M>
+Ambiguous: <K>
 
 // [CREATE] //
 <S-NN | F-NN>: <change-id>: <full prefixed title>
@@ -138,11 +143,13 @@ Provider: <primary name> · Repo MCP: <name + repo | none> · Roadmap: <slice co
 … or `None.` Resolve before create, or exclude from approve.
 
 // [MIRROR] //
-Available: <yes · provider · repo | no>
-Gate 2 runs after primary creates when Available is yes.
+Mirror available: yes | no
+Mirror provider: <name or None.>
+Mirror repo: <repo or None.>
+Gate 2 runs after primary creates when Mirror available is yes.
 
 // [AWAITING CONFIRMATION] //
-Approve **create** of <N> issues in <provider>? Reply: `approve` · `skip` · or list slice IDs to include/exclude.
+Approve **create** of <N> issues in <provider>? Reply: `approve`, `skip`, or list slice IDs to include/exclude.
 ```
 
 Overview rules:
@@ -156,7 +163,9 @@ Overview rules:
 
 ```text
 // [INFOMEMETATRIC SUMMARY] //
-Primary: <name> · Mirror: <name | none | declined> · Executed: <YYYY-MM-DD>
+Primary: <name>
+Mirror: <name | none | declined>
+Executed: <YYYY-MM-DD>
 
 // [CREATED] //
 <IDENTIFIER>: <S-NN | F-NN>: <title>

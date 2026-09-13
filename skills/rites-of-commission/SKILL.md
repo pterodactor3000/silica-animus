@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's change-record schema takes precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's change-record schema names the fields and sections. Line layout from that file always applies.
 
 Create one active change folder and its identity record. A change is one unit of work. Its research, planning, implementation, reviews, and related artifacts live under `context/changes/<change-id>/`.
 
@@ -145,8 +145,10 @@ After success, report:
 
 ```text
 // [COMMISSION] :: [SUMMARY] //
-Change ID: <change-id> · Status: new
-Record: context/changes/<change-id>/change.md · Created: <YYYY-MM-DD>
+Change ID: <change-id>
+Status: new
+Record: context/changes/<change-id>/change.md
+Created: <YYYY-MM-DD>
 
 // [NEXT DIRECTIVE] //
 Invoke: rites-of-true-aim <change-id>

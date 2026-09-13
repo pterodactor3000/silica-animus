@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [DOCTRINA AUGMENTATA] :: [FAILED] //` with operation and decisive reason.
 - End completion with `// [NEXT DIRECTIVE] //` only when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's archive and roadmap schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's archive and roadmap schemas name the fields and sections. Line layout from that file always applies.
 
 Move a completed change from `context/changes/<change-id>/` to `context/archive/<created-date>-<change-id>/`. Stamp `change.md` with archived status, preserve history with `git mv` when available, and close an exact matching roadmap item when present.
 
@@ -170,7 +170,8 @@ Emit:
 // [DOCTRINA AUGMENTATA] :: [ARCHIVISATION SEALED] //
 Change: <change-id>
 Archive: context/archive/<created-date>-<change-id>/
-change.md: status archived · archived_at <timestamp>
+Status: archived
+Archived at: <timestamp>
 Roadmap: <closed <roadmap-id> | no exact match | skipped>
 Commit: <short SHA | not created>
 

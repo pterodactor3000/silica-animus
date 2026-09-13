@@ -26,19 +26,27 @@ Begin each substantial lifecycle message with:
 // [<RITE>] :: [<PHASE>] //
 ```
 
-Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Separate rite and phase with ` :: `. Do not use em dashes.
+Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Put each verified input on its own labeled line. Separate rite and phase with ` :: `. Do not use em dashes.
 
 ## Line layout
 
-These rules apply to every chat message that uses lifecycle headers or list-style report sections. Skill templates inherit them unless a skill explicitly overrides.
+These rules apply to every chat message that uses lifecycle headers or list-style report sections. Skill templates inherit them. A skill may name fields and section order. It may not join fields onto one line or wrap a report into a paragraph.
 
 - Every `// [...] //` header is alone on its line. Body text begins on the following line. Never place body text on the same line as the header.
 - Emit real newlines. Templates in fenced blocks imply line breaks in the emitted chat, not a single wrapped paragraph.
-- One list item, issue, finding, or row per line. No paragraphs for multi-item sections. Never join multiple items with commas, spaces, semicolons, or `·` on one line when the template shows one item per line.
+- Every lifecycle report body is a field list. This includes ANALYSIS, PREVIEW, OVERVIEW, FINDINGS, SUMMARY, status, scope, readiness, and sealed-completion blocks.
+- One labeled field per line. One list item, issue, finding, or row per line. One sentence per extra fact.
+- Never join report fields with commas, spaces, semicolons, or `·`.
 - Empty sections still get `None.` (or the skill's empty token) on the line under that header.
 - Prefer fenced `text` code blocks for chat-output templates so newlines stay visible in the skill source.
-- Structured multi-field blocks (for example `What:` / `Flag:` under one issue, or `F1:` finding cards) may use indented continuation lines. Each top-level item still starts on its own line.
-- Single-line summary fields (for example `Provider: … · Scope: …` or `Proposed: needs-assignee (5)`) may stay on one line when the template shows a summary, not a per-item list.
+- Structured multi-field blocks (for example `What:` / `Flag:` under one issue, or `F1:` finding cards) may use indented continuation lines. Each continuation is still one labeled field per line.
+- Confirmation command words may stay on one line: `Reply: approve, skip, or describe edits.` Do not use `·` to join report fields.
+
+```text
+// [<RITE>] :: [ANALYSIS] //
+Change: <change-id>
+Status: <status>
+```
 
 ## Initialization quote
 
@@ -124,4 +132,4 @@ Cogitation Unit prompts to the user use the structured protocol above. Questions
 
 ## Skill-specific formats
 
-Explicit skill templates take precedence for field order and section names. Line layout from this file still applies unless a skill explicitly overrides it. Preserve artifact schemas and tracker-specific `PREVIEW`, `OVERVIEW`, `FINDINGS`, `VERDICT`, and summary formats when they provide clearer domain output.
+Explicit skill templates take precedence for field names, field order, and section names. Line layout from this file always applies. Preserve artifact schemas and tracker-specific `PREVIEW`, `OVERVIEW`, `FINDINGS`, `VERDICT`, and summary section names when they provide clearer domain output.

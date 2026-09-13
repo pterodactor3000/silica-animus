@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This hymn's findings and report schema take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This hymn's findings and report schema name the fields and sections. Line layout from that file always applies.
 
 Examine the current project state before substantial agent-assisted work. This rite is read-only: it identifies risk, explains impact, and produces a prioritized report. It never installs packages, upgrades dependencies, edits configuration, or runs automatic security fixes.
 

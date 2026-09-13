@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with `::`. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific status schema takes precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This canticle's tracker-specific status schema names the fields and sections. Line layout from that file always applies.
 
 Use this skill when the user says "status", "standup", "what's blocked", "what should I take", "triage", or "canticle-of-data-harvest".
 
@@ -90,7 +90,9 @@ Structure the report with these headers exactly. Line layout follows [Cogitation
 
 ```text
 // [DATA HARVEST] :: [STATUS REPORT] //
-Provider: <name> · Scope: <me | team | project> · As of: <YYYY-MM-DD>
+Provider: <name>
+Scope: <me | team | project>
+As of: <YYYY-MM-DD>
 
 // [BLOCKED] //
 <IDENTIFIER>: <title>: <blocker or reason>
@@ -120,7 +122,9 @@ Example (multi-issue sections; newlines are mandatory):
 
 ```text
 // [DATA HARVEST] :: [STATUS REPORT] //
-Provider: Linear · Scope: me · As of: 2026-08-08
+Provider: Linear
+Scope: me
+As of: 2026-08-08
 
 // [BLOCKED] //
 ENG-12: Fix auth refresh: blocked by ENG-9

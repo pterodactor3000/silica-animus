@@ -25,11 +25,12 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
+- Emit `// [TRUE AIM] :: [ANALYSIS] //` as the field list in ## Analysis report. One labeled field per line.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's plan and brief schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's plan and brief schemas name the fields and sections. Line layout from that file always applies.
 
 Turn one roadmap item into a complete, actionable implementation plan. This rite plans one Change ID at a time. It does not implement the plan.
 
@@ -81,6 +82,28 @@ Respect upstream decisions:
 
 Do not plan from an archived change. If the resolved location is under `context/archive/`, stop and direct the user to create a new change.
 
+## Analysis report
+
+After roadmap resolution and upstream gather, emit this field list before research. Keep every field. Write `None.` when a field has no value. One labeled field per line. One sentence per extra fact. Do not wrap these fields into a paragraph.
+
+```text
+// [TRUE AIM] :: [ANALYSIS] //
+Change: <change-id>
+Roadmap: <roadmap ID or None.>
+Status: <ready | blocked | missing | ...>
+Blocked: no | <reason>
+PRD in scope: <FR-... or None.>
+Guardrails in scope: <ids or None.>
+Prerequisite: <id and roadmap status, or None.>
+Baseline: <what foundation baseline claims, or None.>
+Live evidence: <what code confirms, or None.>
+Research: <path or None.>
+Frame: <path or None.>
+Lessons: <present or None.>
+Unknowns: <recorded unknowns that remain out of scope, or None.>
+Proceed: yes | no. <one-line reason>
+```
+
 ## Research before questions
 
 Before asking design questions, research actual code and prior work. Delegate parallel focused investigations when available:
@@ -105,7 +128,8 @@ Present the assessment and ask the user to confirm it under:
 
 ```text
 // [TRUE AIM] :: [COMPLEXITY ASSESSMENT] //
-Change: <change-id> · Assessment: <Low | Medium | High>
+Change: <change-id>
+Assessment: <Low | Medium | High>
 Evidence: <verified scope and integration factors>
 Questions remaining: <count and decision areas>
 
@@ -143,9 +167,10 @@ Present the phase outline and get user approval before writing plan files:
 
 ```text
 // [TRUE AIM] :: [PHASE PROPOSAL] //
-Phase 1: <name> · <outcome>
-Phase 2: <name> · <outcome>
-...
+Phase 1: <name>
+Outcome: <outcome>
+Phase 2: <name>
+Outcome: <outcome>
 
 // [AWAITING CONFIRMATION] //
 Approve phases, request revision, or specify a split or merge.
@@ -327,4 +352,17 @@ Before reporting completion, verify:
 7. References point to real files and code locations.
 8. The plan contains no unresolved material questions.
 
-Report completion under `// [TRUE AIM] :: [PLAN SEALED] //` with the plan and brief paths, roadmap item, phase count, and key risks. Follow with `// [NEXT DIRECTIVE] //`. Prefer `Invoke: hymn-of-consecration-of-a-new-machine <change-id>`, then `Invoke: rites-of-ignition <change-id> phase 1` after a passing review. Do not implement automatically.
+Report completion as this field list. Do not implement automatically.
+
+```text
+// [TRUE AIM] :: [PLAN SEALED] //
+Plan: context/changes/<change-id>/plan.md
+Brief: context/changes/<change-id>/plan-brief.md
+Roadmap: <roadmap ID>
+Phases: <count>
+Risks: <key risks or None.>
+
+// [NEXT DIRECTIVE] //
+Invoke: hymn-of-consecration-of-a-new-machine <change-id>
+Then: rites-of-ignition <change-id> phase 1 after a passing review.
+```

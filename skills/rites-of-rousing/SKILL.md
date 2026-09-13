@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Report errors in `// [<RITE>] :: [FAILED] //` with the operation and decisive reason.
 - End completed work with `// [NEXT DIRECTIVE] //` when a manual next step exists. Never invoke a downstream rite automatically.
 - Separate rite and phase with ` :: `. Do not use em dashes.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's roadmap schema takes precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This rite's roadmap schema names the fields and sections. Line layout from that file always applies.
 
 Turn a product requirements document into an ordered roadmap. This rite decomposes and sequences work. It does not choose frameworks, libraries, schemas, file paths, implementation details, estimates, points, or delivery dates.
 
@@ -58,9 +58,12 @@ Show the score and Open Question count under:
 
 ```text
 // [ROUSING] :: [PRD READINESS SCAN] //
-Vision: <present | absent> · User story: <present | absent>
-Must-have requirement: <present | absent> · Business logic: <present | absent>
-Readiness: <N>/4 · Open Questions: <N>
+Vision: <present | absent>
+User story: <present | absent>
+Must-have requirement: <present | absent>
+Business logic: <present | absent>
+Readiness: <N>/4
+Open Questions: <N>
 ```
 
 - Score 3 or 4: continue.

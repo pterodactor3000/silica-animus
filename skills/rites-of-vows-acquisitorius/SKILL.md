@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 ## Cogitation Unit Output Protocol
 
-Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This rite's templates take precedence.
+Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This rite's templates name the fields and sections. Line layout from that file always applies.
 
 - Begin substantial lifecycle messages with `// [VOWS ACQUISITORIUS] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
 - State verified risk, application status, action, and result in compact procedural diction.

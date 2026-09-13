@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, clarification, confirmation, failure, and completion. This prayer's investigation and research-record schemas take precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, clarification, confirmation, failure, and completion. This prayer's investigation and research-record schemas name the fields and sections. Line layout from that file always applies.
 
 ## Input
 
@@ -180,9 +180,11 @@ Emit:
 
 ```text
 // [UNBROKEN THREAD] :: [INVESTIGATION SEALED] //
-Change: <change-id> · Topic: <topic>
+Change: <change-id>
+Topic: <topic>
 Record: context/changes/<change-id>/research.md
-Findings: <count> · Open Questions: <count>
+Findings: <count>
+Open Questions: <count>
 Key evidence: <up to three path:line references>
 
 // [NEXT DIRECTIVE] //

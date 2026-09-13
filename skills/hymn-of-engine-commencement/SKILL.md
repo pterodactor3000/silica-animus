@@ -29,7 +29,7 @@ Apply this protocol to every message emitted in chat. It applies only to agent c
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
 - Never invoke a downstream rite automatically.
-- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This hymn's review schema takes precedence.
+- Follow [Cogitation Output Conventions](../conventions.md) for line layout, every input gate, confirmation, failure, and completion. This hymn's review schema names the fields and sections. Line layout from that file always applies.
 
 ## Resolve input
 
@@ -44,7 +44,8 @@ With no input, select the most recently updated active change whose status is `i
 
 ```text
 // [MOTIVE CONSECRATION] :: [REVIEW TARGET] //
-Candidate: <change-id> · <plan path>
+Candidate: <change-id>
+Plan: <plan path>
 
 // [AWAITING CONFIRMATION] //
 Confirm candidate, transmit another Change ID or plan path, or stop.
@@ -75,10 +76,13 @@ Emit:
 
 ```text
 // [MOTIVE CONSECRATION] :: [REVIEW SCOPE] //
-Change: <change-id> · Scope: <phase N | completed phases>
+Change: <change-id>
+Scope: <phase N | completed phases>
 Progress: <completed>/<total>
-Planned paths: <count> · Changed paths: <count>
-Unplanned paths: <count> · Missing paths: <count>
+Planned paths: <count>
+Changed paths: <count>
+Unplanned paths: <count>
+Missing paths: <count>
 ```
 
 ## Gather evidence
@@ -123,7 +127,9 @@ Emit:
 
 ```markdown
 // [MOTIVE CONSECRATION] :: [IMPLEMENTATION REVIEW] //
-Change: <change-id> · Scope: <phase scope> · Date: <YYYY-MM-DD>
+Change: <change-id>
+Scope: <phase scope>
+Date: <YYYY-MM-DD>
 Grounding: <verified files, commits, and commands>
 
 // [VERDICTS] //
@@ -180,7 +186,10 @@ After triage, emit:
 
 ```text
 // [MOTIVE CONSECRATION] :: [REVIEW SEALED] //
-Fixed: <count> · Skipped: <count> · Accepted: <count> · Dismissed: <count>
+Fixed: <count>
+Skipped: <count>
+Accepted: <count>
+Dismissed: <count>
 Verdict: <updated verdict>
 Report: <path>
 
