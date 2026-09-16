@@ -23,29 +23,54 @@ Use lowercase kebab-case names. The printed liturgy type may differ from the cla
 Begin each substantial lifecycle message with:
 
 ```text
-// [<RITE>] :: [<PHASE>] //
+// [<RITE>] :: [<PHASE>] //<br>
 ```
 
-Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Put each verified input on its own labeled line. Separate rite and phase with ` :: `. Do not use em dashes.
+Use uppercase text between brackets. State verified inputs, status, action, and result in compact procedural diction. Put each verified input on its own labeled line ending in `<br>`. Separate rite and phase with ` :: `. Do not use em dashes.
 
 ## Line layout
 
-These rules apply to every chat message that uses lifecycle headers or list-style report sections. Skill templates inherit them. A skill may name fields and section order. It may not join fields onto one line or wrap a report into a paragraph.
+Chat markdown joins adjacent lines into one paragraph. A plain newline is not a break. End every header, labeled field, finding, and extra sentence with `<br>`. Copy that tag from the template into chat.
 
-- Every `// [...] //` header is alone on its line. Body text begins on the following line. Never place body text on the same line as the header.
-- Emit real newlines. Templates in fenced blocks imply line breaks in the emitted chat, not a single wrapped paragraph.
-- Every lifecycle report body is a field list. This includes ANALYSIS, PREVIEW, OVERVIEW, FINDINGS, SUMMARY, status, scope, readiness, and sealed-completion blocks.
-- One labeled field per line. One list item, issue, finding, or row per line. One sentence per extra fact.
-- Never join report fields with commas, spaces, semicolons, or `·`.
-- Empty sections still get `None.` (or the skill's empty token) on the line under that header.
-- Prefer fenced `text` code blocks for chat-output templates so newlines stay visible in the skill source.
-- Structured multi-field blocks (for example `What:` / `Flag:` under one issue, or `F1:` finding cards) may use indented continuation lines. Each continuation is still one labeled field per line.
-- Confirmation command words may stay on one line: `Reply: approve, skip, or describe edits.` Do not use `·` to join report fields.
+These rules apply to every chat message that uses lifecycle headers or list-style report sections. Skill templates inherit them. A skill may name fields and section order. Emit the field list. Do not wrap it into a paragraph.
+
+Forbidden:
 
 ```text
-// [<RITE>] :: [ANALYSIS] //
-Change: <change-id>
-Status: <status>
+// [MOTIVE CONSECRATION] :: [REVIEW SEALED] // Fixed: 6 Skipped: 0 Accepted: 0 Dismissed: 0 Verdict: APPROVED Report: not written.
+```
+
+Required:
+
+```text
+// [MOTIVE CONSECRATION] :: [REVIEW SEALED] //<br>
+Fixed: 6<br>
+Skipped: 0<br>
+Accepted: 0<br>
+Dismissed: 0<br>
+Verdict: APPROVED<br>
+Report: not written.<br>
+Ask mode cannot save <path>.<br>
+```
+
+Rules:
+
+- End the header line at the closing `//`, then write `<br>`. The next field starts after that break.
+- Every lifecycle report body is a field list. This includes ANALYSIS, PREVIEW, OVERVIEW, FINDINGS, SUMMARY, status, scope, readiness, confirmation, next-directive, and sealed-completion blocks.
+- One labeled field per line, ending in `<br>`.
+- One finding, issue, or extra sentence per line, ending in `<br>`.
+- Do not join report fields with commas, spaces, semicolons, or `·`.
+- Empty sections still get `None.` (or the skill's empty token) under that header, ending in `<br>`.
+- Markdown tables and markdown lists stay contiguous and do not take `<br>`. The renderer already breaks those rows and items.
+- Prefer fenced `text` code blocks for chat-output templates so `<br>` stays visible in the skill source.
+- Structured multi-field blocks (for example `What:` / `Flag:` under one issue, or `F1:` finding cards) may use indented continuation lines. Each continuation still ends in `<br>` unless it is a markdown list item.
+- Confirmation command words may stay on one line, ending in `<br>`: `Reply: approve, skip, or describe edits.<br>`
+- Keep `<br>` in chat. When writing a saved artifact from the same schema, omit `<br>`.
+
+```text
+// [<RITE>] :: [ANALYSIS] //<br>
+Change: <change-id><br>
+Status: <status><br>
 ```
 
 ## Initialization quote
@@ -77,8 +102,8 @@ Rules:
 When required input is missing, emit a concrete phase header and a numbered `Transmit:` list:
 
 ```text
-// [<RITE>] :: [INPUT REQUIRED] //
-Transmit:
+// [<RITE>] :: [INPUT REQUIRED] //<br>
+Transmit:<br>
 1. <required input>
 2. <required input>
 ```
@@ -90,11 +115,10 @@ Then wait. Do not use `// [NEXT DIRECTIVE] //` for an initial input gate.
 Ask only for information the user can supply. Do not request facts the repository, supplied artifacts, or connected systems can establish.
 
 ```text
-// [<RITE>] :: [COGITATION REQUIRED] //
-Verified input: <known fact>.
-Unresolved datum: <decision or gap>.
-
-Transmit:
+// [<RITE>] :: [COGITATION REQUIRED] //<br>
+Verified input: <known fact>.<br>
+Unresolved datum: <decision or gap>.<br>
+Transmit:<br>
 1. <concise question>
 2. <optional concise question>
 ```
@@ -106,8 +130,8 @@ Use at most three questions unless the skill defines a stricter limit.
 Gate every write, commit, destructive operation, triage action, and material user decision:
 
 ```text
-// [AWAITING CONFIRMATION] //
-<approved action and available command words>
+// [AWAITING CONFIRMATION] //<br>
+<approved action and available command words><br>
 ```
 
 Retain each skill's existing command words, such as `approve`, `skip`, `yes`, and `no`.
@@ -117,9 +141,9 @@ Retain each skill's existing command words, such as `approve`, `skip`, `yes`, an
 Report a failed operation with a decisive reason:
 
 ```text
-// [<RITE>] :: [FAILED] //
-Operation: <operation>
-Reason: <decisive reason>
+// [<RITE>] :: [FAILED] //<br>
+Operation: <operation><br>
+Reason: <decisive reason><br>
 ```
 
 ## Completion

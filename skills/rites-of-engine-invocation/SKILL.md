@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -45,8 +45,8 @@ Read [bootstrap-config.md](references/bootstrap-config.md) before execution.
 6. Present the resolved starter, project name, package manager, language, deployment target, feature flags, and scaffolding confidence under `// [SYNAPTIC ALIGNMENT] :: [PREFLIGHT] //`, followed by:
 
    ```text
-   // [AWAITING CONFIRMATION] //
-   Confirm resolved binding, transmit an in-memory correction, or stop.
+   // [AWAITING CONFIRMATION] //<br>
+   Confirm resolved binding, transmit an in-memory correction, or stop.<br>
    ```
 
    Then wait.
@@ -154,11 +154,11 @@ audit_command: <command|skipped>
 ## Completion response
 
 ```text
-// [SYNAPTIC ALIGNMENT] :: [MATERIALIZATION COMPLETE] //
-Starter: <starter id>
-Scaffold: <files moved and conflicts>
-Audit: <summary>
-Verification record: <path>
+// [SYNAPTIC ALIGNMENT] :: [MATERIALIZATION COMPLETE] //<br>
+Starter: <starter id><br>
+Scaffold: <files moved and conflicts><br>
+Audit: <summary><br>
+Verification record: <path><br>
 ```
 
 State any manual follow-up. Emit `// [NEXT DIRECTIVE] //` with `Invoke: rites-of-rousing` when a PRD exists and roadmap is next, or `Invoke: litany-of-sacred-priming` when deployment platform is undecided. Stop. Do not automatically invoke another workflow.

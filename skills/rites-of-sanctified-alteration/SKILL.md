@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -70,7 +70,7 @@ Acceptance criteria format: prefer Given/When/Then bullets or a `#### Acceptance
 Use this prefix **verbatim** on every created issue:
 
 ```
-// [S-NN]::[change-id] // <type>: <description under 10 words>
+// [S-NN]::[change-id] // <type>: <description under 10 words><br>
 ```
 
 | Part            | Rule                                                                                 |
@@ -87,8 +87,8 @@ Example: `// [S-04]::dashboard-tile-style // feat: themed header strip on dashbo
 ### Gate 1: roadmap (after preview)
 
 ```
-// [AWAITING CONFIRMATION] //
-Approve **roadmap slice S-NN**? Reply: `approve`, `skip`, or describe edits.
+// [AWAITING CONFIRMATION] //<br>
+Approve **roadmap slice S-NN**? Reply: `approve`, `skip`, or describe edits.<br>
 ```
 
 - Default: no write.
@@ -97,8 +97,8 @@ Approve **roadmap slice S-NN**? Reply: `approve`, `skip`, or describe edits.
 ### Gate 2: issue (after roadmap write)
 
 ```
-// [AWAITING CONFIRMATION] //
-Create matching task in <provider>? Reply: `yes`, `no`, or `<team/project/milestone overrides>`.
+// [AWAITING CONFIRMATION] //<br>
+Create matching task in <provider>? Reply: `yes`, `no`, or `<team/project/milestone overrides>`.<br>
 ```
 
 - Default: no issue.
@@ -111,15 +111,15 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE** in s
 ### Preview (before roadmap approval)
 
 ```text
-// [SANCTIFIED ALTERATION] :: [PREVIEW] //
-Next ID: S-NN
-Change ID: <kebab-case>
-Status: <proposed | ready | blocked>
+// [SANCTIFIED ALTERATION] :: [PREVIEW] //<br>
+Next ID: S-NN<br>
+Change ID: <kebab-case><br>
+Status: <proposed | ready | blocked><br>
 
-// [ROADMAP] :: [AT A GLANCE ROW] //
+// [ROADMAP] :: [AT A GLANCE ROW] //<br>
 | S-NN | <change-id> | <outcome truncated> | <prerequisites> | <PRD refs> | <status> |
 
-// [ROADMAP] :: [SLICE BODY] //
+// [ROADMAP] :: [SLICE BODY] //<br>
 ### S-NN: <Slice title>
 
 - **Outcome:** <user can …>
@@ -132,20 +132,20 @@ Status: <proposed | ready | blocked>
 - **Risk:** <one line>
 - **Status:** <status>
 
-// [ROADMAP] :: [BACKLOG HANDOFF ROW] //
+// [ROADMAP] :: [BACKLOG HANDOFF ROW] //<br>
 | S-NN | <change-id> | <suggested issue title sans prefix> | <yes | no> | <notes> |
 
-// [ISSUE TRACKER PREVIEW] //
-Provider: <name or `none detected`>
-Title: // [S-NN]::[change-id] // <type>: <≤10 words>
-Team/Project: <inferred or `: specify on approve`>
-Milestone: <inferred or :>
-Description:
+// [ISSUE TRACKER PREVIEW] //<br>
+Provider: <name or `none detected`><br>
+Title: // [S-NN]::[change-id] // <type>: <≤10 words><br>
+Team/Project: <inferred or `: specify on approve`><br>
+Milestone: <inferred or :><br>
+Description:<br>
 ## Outcome
-<one line>
+<one line><br>
 
 ## Acceptance Criteria
-<user-supplied AC>
+<user-supplied AC><br>
 
 ## Roadmap
 - Slice: S-NN
@@ -153,7 +153,7 @@ Description:
 - PRD refs: <refs>
 - Prerequisites: <refs>
 
-Approve **roadmap slice S-NN**? Reply: `approve`, `skip`, or describe edits.
+Approve **roadmap slice S-NN**? Reply: `approve`, `skip`, or describe edits.<br>
 ```
 
 Preview rules:
@@ -165,20 +165,20 @@ Preview rules:
 ### Summary (after execution)
 
 ```text
-// [ALTERATION SUMMARY] //
-Slice: S-NN
-Change ID: <change-id>
-Executed: <YYYY-MM-DD>
+// [ALTERATION SUMMARY] //<br>
+Slice: S-NN<br>
+Change ID: <change-id><br>
+Executed: <YYYY-MM-DD><br>
 
-// [ROADMAP] //
-roadmap.md: <updated | skipped>
+// [ROADMAP] //<br>
+roadmap.md: <updated | skipped><br>
 
-// [ISSUE] //
-<IDENTIFIER>: <created | skipped>: <title>
+// [ISSUE] //<br>
+<IDENTIFIER>: <created | skipped>: <title><br>
 … or `None: user declined or no MCP.`
 
-// [FAILED] //
-<item>: <reason>
+// [FAILED] //<br>
+<item>: <reason><br>
 … or `None.`
 ```
 

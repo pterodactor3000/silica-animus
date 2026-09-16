@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [IRON SOUL] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [IRON SOUL] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `append`, `edit`, and `cancel`.
@@ -38,8 +38,8 @@ Append one recurring rule to `context/foundation/lessons.md`. A lesson is a reus
 If a freeform description is included, retain it only as a Rule suggestion. Otherwise, emit:
 
 ```text
-// [IRON SOUL] :: [INPUT REQUIRED] //
-Transmit:
+// [IRON SOUL] :: [INPUT REQUIRED] //<br>
+Transmit:<br>
 1. Context: subsystem, phase, or file pattern.
 2. Problem: concrete failure without the rule.
 3. Rule: imperative instruction, one or two sentences.
@@ -67,8 +67,8 @@ Then wait.
 3. Ask:
 
    ```text
-   // [AWAITING CONFIRMATION] //
-   `append` this lesson, `edit` its fields, or `cancel`.
+   // [AWAITING CONFIRMATION] //<br>
+   `append` this lesson, `edit` its fields, or `cancel`.<br>
    ```
 
 4. On `append`, create `context/foundation/lessons.md` when absent:
@@ -84,9 +84,9 @@ Then wait.
 7. Emit:
 
    ```text
-   // [IRON SOUL] :: [LESSON SEALED] //
-   Artifact: context/foundation/lessons.md
-   Rule: <title>
+   // [IRON SOUL] :: [LESSON SEALED] //<br>
+   Artifact: context/foundation/lessons.md<br>
+   Rule: <title><br>
    ```
 
    Then stop.

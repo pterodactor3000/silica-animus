@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [CAPACITOR ALIGNMENT] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [CAPACITOR ALIGNMENT] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, hypothesis status, and result.
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
@@ -53,8 +53,8 @@ Accept a problem statement, a Change ID, or a file path.
 When no input is supplied, emit:
 
 ```text
-// [CAPACITOR ALIGNMENT] :: [AWAITING PRIMARY IMPULSE] //
-Transmit:
+// [CAPACITOR ALIGNMENT] :: [AWAITING PRIMARY IMPULSE] //<br>
+Transmit:<br>
 1. Observation: what is happening or what scope is in question.
 2. Initial framing: suspected cause or proposed approach.
 3. Proposed direction: the response currently under consideration.
@@ -74,13 +74,13 @@ Record these separately and preserve the user's wording:
 Echo the separation before investigation:
 
 ```text
-// [CAPACITOR ALIGNMENT] :: [INITIAL IMPULSE] //
-Observation: <literal observable>
-Initial framing: <user theory or approach>
-Proposed direction: <requested response>
+// [CAPACITOR ALIGNMENT] :: [INITIAL IMPULSE] //<br>
+Observation: <literal observable><br>
+Initial framing: <user theory or approach><br>
+Proposed direction: <requested response><br>
 
-// [AWAITING CONFIRMATION] //
-Confirm this separation or correct the record. Observation remains evidence; cause and direction remain hypotheses until verified.
+// [AWAITING CONFIRMATION] //<br>
+Confirm this separation or correct the record. Observation remains evidence; cause and direction remain hypotheses until verified.<br>
 ```
 
 Ask one short narrowing round before research. Questions must clarify the observation's scope or pattern. They must not propose solutions.
@@ -92,7 +92,7 @@ Read the relevant code, documents, and adjacent context. Build only plausible di
 Present:
 
 ```text
-// [CAPACITOR ALIGNMENT] :: [DIMENSION MAP] //
+// [CAPACITOR ALIGNMENT] :: [DIMENSION MAP] //<br>
 1. <dimension>: <what evidence would indicate a break here>
 2. <dimension>: <what evidence would indicate a break here> [INITIAL FRAMING]
 3. <dimension>: <what evidence would indicate a break here>
@@ -189,16 +189,16 @@ Keep the brief focused. Do not include implementation phases, file-change prescr
 Emit:
 
 ```text
-// [CAPACITOR ALIGNMENT] :: [FRAME SEALED] //
-Change: <change-id>
-Confidence: <HIGH | MEDIUM | LOW>
-Observation: <one line>
-Initial framing: <one line>
-Reframed problem: <one line, or INITIAL FRAMING CONFIRMED>
-Record: context/changes/<change-id>/frame.md
+// [CAPACITOR ALIGNMENT] :: [FRAME SEALED] //<br>
+Change: <change-id><br>
+Confidence: <HIGH | MEDIUM | LOW><br>
+Observation: <one line><br>
+Initial framing: <one line><br>
+Reframed problem: <one line, or INITIAL FRAMING CONFIRMED><br>
+Record: context/changes/<change-id>/frame.md<br>
 
-// [NEXT DIRECTIVE] //
-<Recommend rites-of-true-aim <change-id>, further verification, discussion, or stop.>
+// [NEXT DIRECTIVE] //<br>
+<Recommend rites-of-true-aim <change-id>, further verification, discussion, or stop.><br>
 ```
 
 Do not automatically invoke planning.

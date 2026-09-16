@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This litany's templates name the fields and sections. Line layout from that file always applies.
 
-- Begin substantial lifecycle messages with `// [SACRED PRIMING] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [SACRED PRIMING] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - State verified constraints, research status, recommendation, and result in compact procedural diction.
 - Gate every file write under `// [AWAITING CONFIRMATION] //`.
 - Never invoke a downstream rite automatically.
@@ -98,16 +98,16 @@ Before writing, inspect `context/foundation/infrastructure.md`.
 Present:
 
 ```text
-// [SACRED PRIMING] :: [DECISION READY] //
-Recommended platform: <platform>
-Runner-up: <platform>
-Hard constraints: <list>
-Uncertainties: <list>
-Research sources: <count>
-Target: <path>
+// [SACRED PRIMING] :: [DECISION READY] //<br>
+Recommended platform: <platform><br>
+Runner-up: <platform><br>
+Hard constraints: <list><br>
+Uncertainties: <list><br>
+Research sources: <count><br>
+Target: <path><br>
 
-// [AWAITING CONFIRMATION] //
-Approve write; select another shortlisted platform; revise constraints; or cancel.
+// [AWAITING CONFIRMATION] //<br>
+Approve write; select another shortlisted platform; revise constraints; or cancel.<br>
 ```
 
 Write only after explicit approval. Create `context/foundation/` only as part of approved output creation.
@@ -151,14 +151,14 @@ The artifact must include:
 After a successful write, emit:
 
 ```text
-// [SACRED PRIMING] :: [INFRASTRUCTURE DECISION RECORDED] //
-Platform: <recommended platform>
-Runner-up: <platform>
-Artifact: <path>
-Risks recorded: <count>
+// [SACRED PRIMING] :: [INFRASTRUCTURE DECISION RECORDED] //<br>
+Platform: <recommended platform><br>
+Runner-up: <platform><br>
+Artifact: <path><br>
+Risks recorded: <count><br>
 
-// [NEXT DIRECTIVE] //
-Invoke: rites-of-true-aim <change-id> when planning the next change, or rites-of-ignition <change-id> when a plan already exists. Do not deploy automatically.
+// [NEXT DIRECTIVE] //<br>
+Invoke: rites-of-true-aim <change-id> when planning the next change, or rites-of-ignition <change-id> when a plan already exists. Do not deploy automatically.<br>
 ```
 
 ## Guardrails

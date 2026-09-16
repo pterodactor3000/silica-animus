@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message, except confirmation gates. This rite is unattended and must not request approval.
 
-- Begin substantial lifecycle messages with `// [GETHSEMENOTH] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [GETHSEMENOTH] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Narrate gate verdicts, adaptations, commits, and pending manual rows. `/goal` evaluators rely on conversation evidence.
 - Never invoke interactive question tools.
 - Resolve ambiguity conservatively: touch fewer files, preserve behavior, and follow the plan's literal intent.
@@ -57,12 +57,12 @@ Classify differences between plan and repository:
 When uncertain, treat mismatch as structural.
 
 ```text
-// [GETHSEMENOTH] :: [STOPPED] //
-Phase: <N>
-Expected: <plan requirement>
-Found: <repository evidence>
-Reason: <why autonomous continuation would redesign scope>
-Resume: resolve issue, then rerun rites-of-goal-implementation <change-id> phase <N>.
+// [GETHSEMENOTH] :: [STOPPED] //<br>
+Phase: <N><br>
+Expected: <plan requirement><br>
+Found: <repository evidence><br>
+Reason: <why autonomous continuation would redesign scope><br>
+Resume: resolve issue, then rerun rites-of-goal-implementation <change-id> phase <N>.<br>
 ```
 
 ## Execute phase
@@ -125,15 +125,15 @@ When all automated Progress rows are complete:
 End every success or stop with:
 
 ```text
-// [GETHSEMENOTH] :: [RUN REPORT] //
-Change: <change-id>
-Phases: <completed>/<total>
-Commits: <phase and SHA list>
-Gate verdicts: <summary>
-Adaptations: <list|none>
-Pending manual verification:
+// [GETHSEMENOTH] :: [RUN REPORT] //<br>
+Change: <change-id><br>
+Phases: <completed>/<total><br>
+Commits: <phase and SHA list><br>
+Gate verdicts: <summary><br>
+Adaptations: <list|none><br>
+Pending manual verification:<br>
 - <verbatim Progress rows|none>
-Status: <implemented|stopped>
+Status: <implemented|stopped><br>
 ```
 
 ## Guardrails

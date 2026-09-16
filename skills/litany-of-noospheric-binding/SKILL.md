@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -60,8 +60,8 @@ Report the extracted priors and detected technology-forcing feature signals:
 Present the priors under `// [NOOSPHERIC BINDING] :: [PRIORS DETECTED] //`, then ask:
 
 ```text
-// [AWAITING CONFIRMATION] //
-Confirm extracted priors or transmit corrections. The PRD remains unchanged.
+// [AWAITING CONFIRMATION] //<br>
+Confirm extracted priors or transmit corrections. The PRD remains unchanged.<br>
 ```
 
 Keep corrections in memory only.
@@ -127,12 +127,12 @@ If the user explicitly wants a failing candidate, name every failed gate, presen
 For every lead, provide:
 
 ```text
-// [NOOSPHERIC BINDING] :: [CANDIDATE VERDICT] //
-Lead: <starter id> - <name>
-Scaffolding confidence: <verified | first-class | best-effort>
-Rationale: <one concise paragraph>
+// [NOOSPHERIC BINDING] :: [CANDIDATE VERDICT] //<br>
+Lead: <starter id> - <name><br>
+Scaffolding confidence: <verified | first-class | best-effort><br>
+Rationale: <one concise paragraph><br>
 
-Alternatives:
+Alternatives:<br>
 - <starter id> - <tradeoff>
 - <starter id> - <tradeoff>
 ```
@@ -156,12 +156,12 @@ Write only after an explicit choice. The body is one paragraph, no more than 200
 ## Completion response
 
 ```text
-// [NOOSPHERIC BINDING] :: [SEAL APPLIED] //
-Starter: <starter id>
-Path: <standard | custom>
-Scaffolding confidence: <verified | first-class | best-effort>
-Binding record: <path>
-Quality override: <true | false>
+// [NOOSPHERIC BINDING] :: [SEAL APPLIED] //<br>
+Starter: <starter id><br>
+Path: <standard | custom><br>
+Scaffolding confidence: <verified | first-class | best-effort><br>
+Binding record: <path><br>
+Quality override: <true | false><br>
 ```
 
 State any known friction and the next manual action. Emit `// [NEXT DIRECTIVE] //` with `Invoke: rites-of-engine-invocation`. Stop. Do not invoke a project-scaffolding workflow automatically.

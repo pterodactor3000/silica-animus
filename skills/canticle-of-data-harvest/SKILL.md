@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -38,9 +38,9 @@ Use this skill when the user says "status", "standup", "what's blocked", "what s
 1. **Discover provider**: scan enabled MCP servers for issue/task tools (`list_issues`, `search_issues`, `get_issue`, or equivalent). If the user names a provider, use it when available. If multiple qualify, prefer the named one; otherwise pick the first that can list issues assigned to the current user. If none is available, emit:
 
    ```text
-   // [DATA HARVEST] :: [FAILED] //
-   Operation: discover task-management provider
-   Reason: No enabled provider exposes issue-listing tools.
+   // [DATA HARVEST] :: [FAILED] //<br>
+   Operation: discover task-management provider<br>
+   Reason: No enabled provider exposes issue-listing tools.<br>
    ```
 
    Then stop.
@@ -52,7 +52,7 @@ Use this skill when the user says "status", "standup", "what's blocked", "what s
 6. **Normalize**: map each raw issue to the common shape in [provider-adapters.md](references/provider-adapters.md). Unknown fields stay empty; never invent data.
 7. **Classify**: apply rules in [triage-rules.md](references/triage-rules.md). Each issue lands in exactly one primary section.
 8. **Recommend picks**: choose at most three unblocked, in-scope issues (see Recommendations below).
-9. **Emit report**: use the output template exactly. Keep the whole report short. Follow conventions line layout: header alone, one issue per line.
+9. **Emit report**: use the output template exactly. Keep the whole report short. Follow conventions line layout: `<br>` after every header and every issue.
 
 ## Report Sections
 
@@ -86,72 +86,72 @@ Each recommendation is one line: `IDENTIFIER: title: <why now>` where _why now_ 
 
 In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text.
 
-Structure the report with these headers exactly. Line layout follows [Cogitation Output Conventions](../conventions.md): header alone on its line, one issue per following line, never mash items onto one line.
+Structure the report with these headers exactly. Line layout follows [Cogitation Output Conventions](../conventions.md): `<br>` after every header and every issue.
 
 ```text
-// [DATA HARVEST] :: [STATUS REPORT] //
-Provider: <name>
-Scope: <me | team | project>
-As of: <YYYY-MM-DD>
+// [DATA HARVEST] :: [STATUS REPORT] //<br>
+Provider: <name><br>
+Scope: <me | team | project><br>
+As of: <YYYY-MM-DD><br>
 
-// [BLOCKED] //
-<IDENTIFIER>: <title>: <blocker or reason>
+// [BLOCKED] //<br>
+<IDENTIFIER>: <title>: <blocker or reason><br>
 … or `None.`
 
-// [REVIEW READY] //
-<IDENTIFIER>: <title>: <reviewer or waiting-on if known>
+// [REVIEW READY] //<br>
+<IDENTIFIER>: <title>: <reviewer or waiting-on if known><br>
 … or `None.`
 
-// [OUT OF SCOPE] //
-<IDENTIFIER>: <title>: <reason>
+// [OUT OF SCOPE] //<br>
+<IDENTIFIER>: <title>: <reason><br>
 … or `None.`
 
-// [OUT OF RADAR] //
-<IDENTIFIER>: <title>: <why off radar, e.g. stale 21d, unassigned>
+// [OUT OF RADAR] //<br>
+<IDENTIFIER>: <title>: <why off radar, e.g. stale 21d, unassigned><br>
 … or `None.`
 
-// [RECOMMENDED] //
+// [RECOMMENDED] //<br>
 1. <IDENTIFIER>: <title>: <why now>
 … up to 3 items, or `None: nothing ready; resolve blocked items first.`
 
-// [NEXT DIRECTIVE] //
-<single recommended action, or state that blocked items require resolution>
+// [NEXT DIRECTIVE] //<br>
+<single recommended action, or state that blocked items require resolution><br>
 ```
 
-Example (multi-issue sections; newlines are mandatory):
+Example (multi-issue sections; `<br>` after every header and every issue):
 
 ```text
-// [DATA HARVEST] :: [STATUS REPORT] //
-Provider: Linear
-Scope: me
-As of: 2026-08-08
+// [DATA HARVEST] :: [STATUS REPORT] //<br>
+Provider: Linear<br>
+Scope: me<br>
+As of: 2026-08-08<br>
 
-// [BLOCKED] //
-ENG-12: Fix auth refresh: blocked by ENG-9
-ENG-18: Ship billing webhook: waiting on vendor API key
+// [BLOCKED] //<br>
+ENG-12: Fix auth refresh: blocked by ENG-9<br>
+ENG-18: Ship billing webhook: waiting on vendor API key<br>
 
-// [REVIEW READY] //
-ENG-7: Dashboard tiles: awaiting review
+// [REVIEW READY] //<br>
+ENG-7: Dashboard tiles: awaiting review<br>
 
-// [OUT OF SCOPE] //
-None.
+// [OUT OF SCOPE] //<br>
+None.<br>
 
-// [OUT OF RADAR] //
-ENG-3: Icebox polish: stale 21d, unassigned
+// [OUT OF RADAR] //<br>
+ENG-3: Icebox polish: stale 21d, unassigned<br>
 
-// [RECOMMENDED] //
+// [RECOMMENDED] //<br>
 1. ENG-15: Add invite flow: High, in current cycle
 2. ENG-22: Tighten rate limits: unblocks ENG-18
 
-// [NEXT DIRECTIVE] //
-Unblock ENG-12 and ENG-18, then take ENG-15.
+// [NEXT DIRECTIVE] //<br>
+Unblock ENG-12 and ENG-18, then take ENG-15.<br>
 ```
 
 Rules for output:
 
-- Follow conventions line layout. Recommended items use a numbered list (`1.` `2.` `3.`), still one issue per line.
+- Follow conventions line layout. Recommended items use a numbered list (`1.` `2.` `3.`). Each issue still ends with `<br>` except those numbered list lines.
 - Use the tracker's human identifier (e.g. `ENG-123`, `#42`, `PROJ-123`), not internal UUIDs.
-- If a section has no items, write `None.` on the line under that header.
+- If a section has no items, write `None.<br>` under that header.
 - Do not invent issues, assignees, or blockers: only report what MCP returned.
 - If classification is ambiguous, pick the best fit and append `(?)` to the reason.
 

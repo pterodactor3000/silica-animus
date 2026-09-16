@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -51,9 +51,9 @@ Use this skill when the user says "create issues from roadmap", "sync roadmap to
 For a missing roadmap or unavailable primary provider, emit:
 
 ```text
-// [INFOMEMETATRIC] :: [FAILED] //
-Operation: <operation>
-Reason: <decisive reason>
+// [INFOMEMETATRIC] :: [FAILED] //<br>
+Operation: <operation><br>
+Reason: <decisive reason><br>
 ```
 
 Then stop.
@@ -63,7 +63,7 @@ Then stop.
 Use this prefix **verbatim** on every created primary and mirror issue (same as rites-of-sanctified-alteration):
 
 ```
-// [S-NN]::[change-id] // <type>: <description under 10 words>
+// [S-NN]::[change-id] // <type>: <description under 10 words><br>
 ```
 
 | Part            | Rule                                                                                 |
@@ -92,8 +92,8 @@ Example: `// [S-04]::dashboard-tile-style // feat: themed header strip on dashbo
 ### Gate 1: primary create (after overview)
 
 ```
-// [AWAITING CONFIRMATION] //
-Approve **create** of <N> issues in <provider>? Reply: `approve`, `skip`, or list slice IDs to include/exclude.
+// [AWAITING CONFIRMATION] //<br>
+Approve **create** of <N> issues in <provider>? Reply: `approve`, `skip`, or list slice IDs to include/exclude.<br>
 ```
 
 - Default: no writes.
@@ -103,8 +103,8 @@ Approve **create** of <N> issues in <provider>? Reply: `approve`, `skip`, or lis
 ### Gate 2: repository mirror (after primary execution, only if repository MCP present)
 
 ```
-// [AWAITING CONFIRMATION] //
-Mirror <N> issues to <repository provider> (<repo>)? Reply: `yes`, `no`, or list primary IDs / slice IDs to include/exclude.
+// [AWAITING CONFIRMATION] //<br>
+Mirror <N> issues to <repository provider> (<repo>)? Reply: `yes`, `no`, or list primary IDs / slice IDs to include/exclude.<br>
 ```
 
 - Default: no mirror.
@@ -114,42 +114,42 @@ Mirror <N> issues to <repository provider> (<repo>)? Reply: `yes`, `no`, or list
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE** in section headers and labels. Issue title prefixes (`// [S-NN]::[change-id] //`) keep documented ID casing for tracker writes. Line layout follows [Cogitation Output Conventions](../conventions.md): header alone, one create/exists/ambiguous row per line.
+In emitted output, **all characters between `[` and `]` must be UPPERCASE** in section headers and labels. Issue title prefixes (`// [S-NN]::[change-id] //`) keep documented ID casing for tracker writes. Line layout follows [Cogitation Output Conventions](../conventions.md): `<br>` after every header and every create, exists, or ambiguous row.
 
 ### Overview (before Gate 1: required)
 
 ```text
-// [INFOMEMETATRIC] :: [OVERVIEW] //
-Provider: <primary name>
-Repo MCP: <name + repo | none>
-Roadmap: <slice count>
-Create: <N>
-Exists: <M>
-Ambiguous: <K>
+// [INFOMEMETATRIC] :: [OVERVIEW] //<br>
+Provider: <primary name><br>
+Repo MCP: <name + repo | none><br>
+Roadmap: <slice count><br>
+Create: <N><br>
+Exists: <M><br>
+Ambiguous: <K><br>
 
-// [CREATE] //
-<S-NN | F-NN>: <change-id>: <full prefixed title>
-  Team/Project: <inferred or `: specify on approve`>
-  Milestone: <inferred or :>
-  AC: <present | none in roadmap>
+// [CREATE] //<br>
+<S-NN | F-NN>: <change-id>: <full prefixed title><br>
+  Team/Project: <inferred or `: specify on approve`><br>
+  Milestone: <inferred or :><br>
+  AC: <present | none in roadmap><br>
 … one block per create candidate; or `None.`
 
-// [EXISTS] //
-<S-NN | F-NN>: <primary IDENTIFIER>: <title match note>
+// [EXISTS] //<br>
+<S-NN | F-NN>: <primary IDENTIFIER>: <title match note><br>
 … or `None.`
 
-// [AMBIGUOUS] //
-<S-NN | F-NN>: <match count> candidates: <identifiers>
+// [AMBIGUOUS] //<br>
+<S-NN | F-NN>: <match count> candidates: <identifiers><br>
 … or `None.` Resolve before create, or exclude from approve.
 
-// [MIRROR] //
-Mirror available: yes | no
-Mirror provider: <name or None.>
-Mirror repo: <repo or None.>
-Gate 2 runs after primary creates when Mirror available is yes.
+// [MIRROR] //<br>
+Mirror available: yes | no<br>
+Mirror provider: <name or None.><br>
+Mirror repo: <repo or None.><br>
+Gate 2 runs after primary creates when Mirror available is yes.<br>
 
-// [AWAITING CONFIRMATION] //
-Approve **create** of <N> issues in <provider>? Reply: `approve`, `skip`, or list slice IDs to include/exclude.
+// [AWAITING CONFIRMATION] //<br>
+Approve **create** of <N> issues in <provider>? Reply: `approve`, `skip`, or list slice IDs to include/exclude.<br>
 ```
 
 Overview rules:
@@ -162,25 +162,25 @@ Overview rules:
 ### Summary (after execution)
 
 ```text
-// [INFOMEMETATRIC SUMMARY] //
-Primary: <name>
-Mirror: <name | none | declined>
-Executed: <YYYY-MM-DD>
+// [INFOMEMETATRIC SUMMARY] //<br>
+Primary: <name><br>
+Mirror: <name | none | declined><br>
+Executed: <YYYY-MM-DD><br>
 
-// [CREATED] //
-<IDENTIFIER>: <S-NN | F-NN>: <title>
+// [CREATED] //<br>
+<IDENTIFIER>: <S-NN | F-NN>: <title><br>
 … or `None.`
 
-// [MIRRORED] //
-<primary IDENTIFIER> ↔ <mirror IDENTIFIER or URL>
+// [MIRRORED] //<br>
+<primary IDENTIFIER> ↔ <mirror IDENTIFIER or URL><br>
 … or `None: declined, skipped, or no repository MCP.`
 
-// [SKIPPED] //
-<item>: <reason>
+// [SKIPPED] //<br>
+<item>: <reason><br>
 … or `None.`
 
-// [FAILED] //
-<item>: <reason>
+// [FAILED] //<br>
+<item>: <reason><br>
 … or `None.`
 ```
 

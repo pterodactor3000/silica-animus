@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [DOCTRINA AUGMENTATA] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every archive confirmation in `// [AWAITING CONFIRMATION] //`, preserving the command words `archive`, `resume`, and `cancel`.
@@ -42,8 +42,8 @@ Accept a kebab-case Change ID or a path to `context/changes/<change-id>/`.
 When no input is supplied, emit:
 
 ```text
-// [DOCTRINA AUGMENTATA] :: [INPUT REQUIRED] //
-Transmit:
+// [DOCTRINA AUGMENTATA] :: [INPUT REQUIRED] //<br>
+Transmit:<br>
 1. Change ID.
 2. Active change-folder path.
 ```
@@ -74,10 +74,10 @@ Before warning or moving anything, verify:
 When either check fails, emit:
 
 ```text
-// [DOCTRINA AUGMENTATA] :: [FAILED] //
-Operation: archive preflight
-Reason: <uncommitted change-folder path or pre-existing staged path>
-Required action: Commit, stash, or unstage the reported work, then invoke this rite again.
+// [DOCTRINA AUGMENTATA] :: [FAILED] //<br>
+Operation: archive preflight<br>
+Reason: <uncommitted change-folder path or pre-existing staged path><br>
+Required action: Commit, stash, or unstage the reported work, then invoke this rite again.<br>
 ```
 
 Then stop. Do not offer a warning override.
@@ -97,16 +97,16 @@ Collect these non-blocking warnings:
 Present all warnings together:
 
 ```text
-// [DOCTRINA AUGMENTATA] :: [ARCHIVE ASSESSMENT] //
-Change: <change-id>
-Source: context/changes/<change-id>/
-Destination: context/archive/<created-date>-<change-id>/
+// [DOCTRINA AUGMENTATA] :: [ARCHIVE ASSESSMENT] //<br>
+Change: <change-id><br>
+Source: context/changes/<change-id>/<br>
+Destination: context/archive/<created-date>-<change-id>/<br>
 
-// [FINDINGS] //
-<warnings, or `None. Archive readiness verified.`>
+// [FINDINGS] //<br>
+<warnings, or `None. Archive readiness verified.`><br>
 
-// [AWAITING CONFIRMATION] //
-`archive` despite warnings, `resume` implementation, or `cancel`.
+// [AWAITING CONFIRMATION] //<br>
+`archive` despite warnings, `resume` implementation, or `cancel`.<br>
 ```
 
 With no warnings, continue directly. On `resume`, provide `/rites-of-ignition <change-id>` and stop. On `cancel`, leave all paths unchanged and stop.
@@ -167,16 +167,16 @@ Do not pass `--no-verify`, signing-bypass flags, or amend options. If a hook fai
 Emit:
 
 ```text
-// [DOCTRINA AUGMENTATA] :: [ARCHIVISATION SEALED] //
-Change: <change-id>
-Archive: context/archive/<created-date>-<change-id>/
-Status: archived
-Archived at: <timestamp>
-Roadmap: <closed <roadmap-id> | no exact match | skipped>
-Commit: <short SHA | not created>
+// [DOCTRINA AUGMENTATA] :: [ARCHIVISATION SEALED] //<br>
+Change: <change-id><br>
+Archive: context/archive/<created-date>-<change-id>/<br>
+Status: archived<br>
+Archived at: <timestamp><br>
+Roadmap: <closed <roadmap-id> | no exact match | skipped><br>
+Commit: <short SHA | not created><br>
 
-// [NEXT DIRECTIVE] //
-Open a new change with `/rites-of-commission <new-change-id>` when further work is required.
+// [NEXT DIRECTIVE] //<br>
+Open a new change with `/rites-of-commission <new-change-id>` when further work is required.<br>
 ```
 
 ## Boundaries

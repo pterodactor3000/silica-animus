@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This rite's templates name the fields and sections. Line layout from that file always applies.
 
-- Begin substantial lifecycle messages with `// [ELECTRO TRACTION] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [ELECTRO TRACTION] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact procedural diction. State verified inputs, action, and result.
 - Gate every write under `// [AWAITING CONFIRMATION] //`.
 - Report failed operations under `// [ELECTRO TRACTION] :: [FAILED] //` with operation and decisive reason.
@@ -99,27 +99,27 @@ Before requesting approval, verify:
 Present:
 
 ```text
-// [ELECTRO TRACTION] :: [DRAFT READY] //
-Target: <path>
-Scope: <repository|directory>
-Evidence inspected: <key paths>
-Body words: <count>
-Sections: <ordered list>
+// [ELECTRO TRACTION] :: [DRAFT READY] //<br>
+Target: <path><br>
+Scope: <repository|directory><br>
+Evidence inspected: <key paths><br>
+Body words: <count><br>
+Sections: <ordered list><br>
 
-// [AWAITING CONFIRMATION] //
-Approve write; revise; or cancel.
+// [AWAITING CONFIRMATION] //<br>
+Approve write; revise; or cancel.<br>
 ```
 
 Write only after explicit approval. Then report:
 
 ```text
-// [ELECTRO TRACTION] :: [GUIDE SEALED] //
-Path: <path>
-Body words: <count>
-Sections: <ordered list>
+// [ELECTRO TRACTION] :: [GUIDE SEALED] //<br>
+Path: <path><br>
+Body words: <count><br>
+Sections: <ordered list><br>
 
-// [NEXT DIRECTIVE] //
-Test this guide with a fresh agent session on a real task.
+// [NEXT DIRECTIVE] //<br>
+Test this guide with a fresh agent session on a real task.<br>
 ```
 
 ## Update path
@@ -139,15 +139,15 @@ Treat existing content as authorial. Default to surgical edits.
 Then emit:
 
 ```text
-// [ELECTRO TRACTION] :: [UPDATE ANALYSIS] //
-Target: <path>
-KEEP: <count>
-UPDATE: <count>
-REMOVE: <count>
-MISSING: <count>
+// [ELECTRO TRACTION] :: [UPDATE ANALYSIS] //<br>
+Target: <path><br>
+KEEP: <count><br>
+UPDATE: <count><br>
+REMOVE: <count><br>
+MISSING: <count><br>
 
-// [AWAITING CONFIRMATION] //
-Choose: apply targeted updates; full regenerate; show analysis again; or cancel.
+// [AWAITING CONFIRMATION] //<br>
+Choose: apply targeted updates; full regenerate; show analysis again; or cancel.<br>
 ```
 
 For targeted updates, preserve `KEEP` wording. Edit only approved `UPDATE`, `REMOVE`, and `MISSING` items. Full regeneration requires explicit approval. Re-run draft validation before writing.

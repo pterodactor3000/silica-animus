@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This rite's templates name the fields and sections. Line layout from that file always applies.
 
-- Begin substantial lifecycle messages with `// [VOWS ACQUISITORIUS] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [VOWS ACQUISITORIUS] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - State verified risk, application status, action, and result in compact procedural diction.
 - Gate every write, progress update, and commit under `// [AWAITING CONFIRMATION] //`.
 - Never invoke a downstream rite automatically.
@@ -44,8 +44,8 @@ For plan-driven work, read the whole plan, especially `## Progress`, then read `
 If no plan or standalone risk is available, emit:
 
 ```text
-// [VOWS ACQUISITORIUS] :: [INPUT REQUIRED] //
-Transmit:
+// [VOWS ACQUISITORIUS] :: [INPUT REQUIRED] //<br>
+Transmit:<br>
 1. Change ID and optional phase, plan path, or browser-level risk.
 ```
 
@@ -120,13 +120,13 @@ If the test stays green, its assertion is decorative. Return to PLAN or GENERATE
 After a green run and reverted deliberate break, present:
 
 ```text
-// [VOWS ACQUISITORIUS] :: [RISK VERIFIED] //
-Risk: <named risk>
-Spec: <path>
-Verification: green; deliberate break detected
+// [VOWS ACQUISITORIUS] :: [RISK VERIFIED] //<br>
+Risk: <named risk><br>
+Spec: <path><br>
+Verification: green; deliberate break detected<br>
 
-// [AWAITING CONFIRMATION] //
-Approve progress update; revise test; or stop.
+// [AWAITING CONFIRMATION] //<br>
+Approve progress update; revise test; or stop.<br>
 ```
 
 On approval, flip only the matching automated `## Progress` row from `- [ ]` to `- [x]`. In standalone mode, report the protected risk and spec, then stop.
@@ -151,14 +151,14 @@ When another eligible phase remains, report status and await confirmation to con
 When all relevant Progress rows are complete, update `change.md` to `status: implemented` only after user approval. Commit remaining plan and status changes separately if needed.
 
 ```text
-// [VOWS ACQUISITORIUS] :: [E2E SEALED] //
-Change: <change-id>
-Risks protected: <count>
-Specs added: <paths>
-Progress: <completed>/<total>
+// [VOWS ACQUISITORIUS] :: [E2E SEALED] //<br>
+Change: <change-id><br>
+Risks protected: <count><br>
+Specs added: <paths><br>
+Progress: <completed>/<total><br>
 
-// [NEXT DIRECTIVE] //
-Invoke: hymn-of-engine-commencement <change-id>
+// [NEXT DIRECTIVE] //<br>
+Invoke: hymn-of-engine-commencement <change-id><br>
 ```
 
 ## Guardrails

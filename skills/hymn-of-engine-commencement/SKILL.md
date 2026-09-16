@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [MOTIVE CONSECRATION] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [MOTIVE CONSECRATION] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state reviewed scope, evidence, verdict, and required decision.
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
@@ -43,12 +43,12 @@ Accept:
 With no input, select the most recently updated active change whose status is `implementing` or `implemented`, then emit:
 
 ```text
-// [MOTIVE CONSECRATION] :: [REVIEW TARGET] //
-Candidate: <change-id>
-Plan: <plan path>
+// [MOTIVE CONSECRATION] :: [REVIEW TARGET] //<br>
+Candidate: <change-id><br>
+Plan: <plan path><br>
 
-// [AWAITING CONFIRMATION] //
-Confirm candidate, transmit another Change ID or plan path, or stop.
+// [AWAITING CONFIRMATION] //<br>
+Confirm candidate, transmit another Change ID or plan path, or stop.<br>
 ```
 
 Then wait.
@@ -75,14 +75,14 @@ Determine actual changed files from the plan-era commit range. If no reliable ra
 Emit:
 
 ```text
-// [MOTIVE CONSECRATION] :: [REVIEW SCOPE] //
-Change: <change-id>
-Scope: <phase N | completed phases>
-Progress: <completed>/<total>
-Planned paths: <count>
-Changed paths: <count>
-Unplanned paths: <count>
-Missing paths: <count>
+// [MOTIVE CONSECRATION] :: [REVIEW SCOPE] //<br>
+Change: <change-id><br>
+Scope: <phase N | completed phases><br>
+Progress: <completed>/<total><br>
+Planned paths: <count><br>
+Changed paths: <count><br>
+Unplanned paths: <count><br>
+Missing paths: <count><br>
 ```
 
 ## Gather evidence
@@ -126,13 +126,13 @@ Verdicts:
 Emit:
 
 ```markdown
-// [MOTIVE CONSECRATION] :: [IMPLEMENTATION REVIEW] //
-Change: <change-id>
-Scope: <phase scope>
-Date: <YYYY-MM-DD>
-Grounding: <verified files, commits, and commands>
+// [MOTIVE CONSECRATION] :: [IMPLEMENTATION REVIEW] //<br>
+Change: <change-id><br>
+Scope: <phase scope><br>
+Date: <YYYY-MM-DD><br>
+Grounding: <verified files, commits, and commands><br>
 
-// [VERDICTS] //
+// [VERDICTS] //<br>
 | Dimension | Verdict |
 | --- | --- |
 | Plan Adherence | PASS | WARNING | FAIL |
@@ -142,7 +142,7 @@ Grounding: <verified files, commits, and commands>
 | Pattern Consistency | PASS | WARNING | FAIL |
 | Success Criteria | PASS | WARNING | FAIL |
 
-// [FINDINGS] //
+// [FINDINGS] //<br>
 ### F1: <short title>
 - **Severity:** CRITICAL | WARNING | OBSERVATION
 - **Impact:** LOW | MEDIUM | HIGH
@@ -152,15 +152,20 @@ Grounding: <verified files, commits, and commands>
 - **Fix:** <specific correction>
 - **Decision:** PENDING
 
-// [VERDICT] //
-APPROVED | NEEDS ATTENTION | REJECTED: <one-line rationale>
+// [VERDICT] //<br>
+APPROVED | NEEDS ATTENTION | REJECTED: <one-line rationale><br>
 ```
 
 If no findings exist, report the passing evidence and verdict without inventing concerns.
 
 ## Save and triage
 
-Ask under `// [AWAITING CONFIRMATION] //` whether to triage now, save and triage later, or save only.
+Ask:
+
+```text
+// [AWAITING CONFIRMATION] //<br>
+Triage now, save and triage later, or save only.<br>
+```
 
 On save, write:
 
@@ -185,16 +190,17 @@ Record non-edits as `SKIPPED`, `ACCEPTED`, or `DISMISSED`. Never edit code, plan
 After triage, emit:
 
 ```text
-// [MOTIVE CONSECRATION] :: [REVIEW SEALED] //
-Fixed: <count>
-Skipped: <count>
-Accepted: <count>
-Dismissed: <count>
-Verdict: <updated verdict>
-Report: <path>
+// [MOTIVE CONSECRATION] :: [REVIEW SEALED] //<br>
+Fixed: <count><br>
+Skipped: <count><br>
+Accepted: <count><br>
+Dismissed: <count><br>
+Verdict: <updated verdict><br>
+Report: <path><br>
+F1: <FIXED | SKIPPED | ACCEPTED | DISMISSED>. <resolution><br>
 
-// [NEXT DIRECTIVE] //
-<Recommend rites-of-ignition for approved fixes, canticle-of-binary-merge for review-ready committed work, or stop.>
+// [NEXT DIRECTIVE] //<br>
+Recommend rites-of-ignition for approved fixes, canticle-of-binary-merge for review-ready committed work, or stop.<br>
 ```
 
 ## Guardrails

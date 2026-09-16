@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [UNBROKEN THREAD] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [UNBROKEN THREAD] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state scope, evidence, confidence, and result.
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
@@ -38,9 +38,9 @@ Accept a research question, Change ID, or path to relevant files.
 When no research question is supplied, emit:
 
 ```text
-// [UNBROKEN THREAD] :: [AWAITING QUERY] //
-Transmit research question or target area.
-Optional: Change ID, relevant files, known constraints, and desired depth.
+// [UNBROKEN THREAD] :: [AWAITING QUERY] //<br>
+Transmit research question or target area.<br>
+Optional: Change ID, relevant files, known constraints, and desired depth.<br>
 ```
 
 Then wait.
@@ -65,14 +65,14 @@ Decompose the question into focused research dimensions. For an ambiguous reques
 Present the chosen scope:
 
 ```text
-// [UNBROKEN THREAD] :: [INVESTIGATION SCOPE] //
-Question: <original query>
-Dimensions: <area A>; <area B>; <area C>
-Depth: <targeted | comprehensive>
-Evidence sources: live code; tests; configuration; change history
+// [UNBROKEN THREAD] :: [INVESTIGATION SCOPE] //<br>
+Question: <original query><br>
+Dimensions: <area A>; <area B>; <area C><br>
+Depth: <targeted | comprehensive><br>
+Evidence sources: live code; tests; configuration; change history<br>
 
-// [AWAITING CONFIRMATION] //
-Confirm scope or transmit correction.
+// [AWAITING CONFIRMATION] //<br>
+Confirm scope or transmit correction.<br>
 ```
 
 Do not ask the user for facts the repository can answer.
@@ -179,16 +179,16 @@ For follow-up questions, append a `## Follow-up Research: <timestamp>` section t
 Emit:
 
 ```text
-// [UNBROKEN THREAD] :: [INVESTIGATION SEALED] //
-Change: <change-id>
-Topic: <topic>
-Record: context/changes/<change-id>/research.md
-Findings: <count>
-Open Questions: <count>
-Key evidence: <up to three path:line references>
+// [UNBROKEN THREAD] :: [INVESTIGATION SEALED] //<br>
+Change: <change-id><br>
+Topic: <topic><br>
+Record: context/changes/<change-id>/research.md<br>
+Findings: <count><br>
+Open Questions: <count><br>
+Key evidence: <up to three path:line references><br>
 
-// [NEXT DIRECTIVE] //
-<Recommend litany-of-capacitor-alignment, rites-of-true-aim, follow-up investigation, or stop.>
+// [NEXT DIRECTIVE] //<br>
+<Recommend litany-of-capacitor-alignment, rites-of-true-aim, follow-up investigation, or stop.><br>
 ```
 
 Do not automatically invoke the recommended rite.

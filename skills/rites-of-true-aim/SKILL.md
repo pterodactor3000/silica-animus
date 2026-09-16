@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Emit `// [TRUE AIM] :: [ANALYSIS] //` as the field list in ## Analysis report. One labeled field per line.
@@ -45,8 +45,8 @@ Accept one of:
 When no input is supplied, emit:
 
 ```text
-// [TRUE AIM] :: [INPUT REQUIRED] //
-Transmit:
+// [TRUE AIM] :: [INPUT REQUIRED] //<br>
+Transmit:<br>
 1. Ready roadmap Change ID or roadmap ID.
 2. Task description, frame brief, research record, or existing plan path.
 ```
@@ -87,21 +87,21 @@ Do not plan from an archived change. If the resolved location is under `context/
 After roadmap resolution and upstream gather, emit this field list before research. Keep every field. Write `None.` when a field has no value. One labeled field per line. One sentence per extra fact. Do not wrap these fields into a paragraph.
 
 ```text
-// [TRUE AIM] :: [ANALYSIS] //
-Change: <change-id>
-Roadmap: <roadmap ID or None.>
-Status: <ready | blocked | missing | ...>
-Blocked: no | <reason>
-PRD in scope: <FR-... or None.>
-Guardrails in scope: <ids or None.>
-Prerequisite: <id and roadmap status, or None.>
-Baseline: <what foundation baseline claims, or None.>
-Live evidence: <what code confirms, or None.>
-Research: <path or None.>
-Frame: <path or None.>
-Lessons: <present or None.>
-Unknowns: <recorded unknowns that remain out of scope, or None.>
-Proceed: yes | no. <one-line reason>
+// [TRUE AIM] :: [ANALYSIS] //<br>
+Change: <change-id><br>
+Roadmap: <roadmap ID or None.><br>
+Status: <ready | blocked | missing | ...><br>
+Blocked: no | <reason><br>
+PRD in scope: <FR-... or None.><br>
+Guardrails in scope: <ids or None.><br>
+Prerequisite: <id and roadmap status, or None.><br>
+Baseline: <what foundation baseline claims, or None.><br>
+Live evidence: <what code confirms, or None.><br>
+Research: <path or None.><br>
+Frame: <path or None.><br>
+Lessons: <present or None.><br>
+Unknowns: <recorded unknowns that remain out of scope, or None.><br>
+Proceed: yes | no. <one-line reason><br>
 ```
 
 ## Research before questions
@@ -127,14 +127,14 @@ Assess complexity from the verified scope:
 Present the assessment and ask the user to confirm it under:
 
 ```text
-// [TRUE AIM] :: [COMPLEXITY ASSESSMENT] //
-Change: <change-id>
-Assessment: <Low | Medium | High>
-Evidence: <verified scope and integration factors>
-Questions remaining: <count and decision areas>
+// [TRUE AIM] :: [COMPLEXITY ASSESSMENT] //<br>
+Change: <change-id><br>
+Assessment: <Low | Medium | High><br>
+Evidence: <verified scope and integration factors><br>
+Questions remaining: <count and decision areas><br>
 
-// [AWAITING CONFIRMATION] //
-Confirm assessment, raise complexity, or reduce complexity with rationale.
+// [AWAITING CONFIRMATION] //<br>
+Confirm assessment, raise complexity, or reduce complexity with rationale.<br>
 ```
 
 Ask only questions that require a human product or solution decision and are not resolved by the roadmap, PRD, upstream documents, or codebase.
@@ -166,14 +166,14 @@ Build a phased plan before writing it:
 Present the phase outline and get user approval before writing plan files:
 
 ```text
-// [TRUE AIM] :: [PHASE PROPOSAL] //
-Phase 1: <name>
-Outcome: <outcome>
-Phase 2: <name>
-Outcome: <outcome>
+// [TRUE AIM] :: [PHASE PROPOSAL] //<br>
+Phase 1: <name><br>
+Outcome: <outcome><br>
+Phase 2: <name><br>
+Outcome: <outcome><br>
 
-// [AWAITING CONFIRMATION] //
-Approve phases, request revision, or specify a split or merge.
+// [AWAITING CONFIRMATION] //<br>
+Approve phases, request revision, or specify a split or merge.<br>
 ```
 
 ## Write artifacts
@@ -355,14 +355,14 @@ Before reporting completion, verify:
 Report completion as this field list. Do not implement automatically.
 
 ```text
-// [TRUE AIM] :: [PLAN SEALED] //
-Plan: context/changes/<change-id>/plan.md
-Brief: context/changes/<change-id>/plan-brief.md
-Roadmap: <roadmap ID>
-Phases: <count>
-Risks: <key risks or None.>
+// [TRUE AIM] :: [PLAN SEALED] //<br>
+Plan: context/changes/<change-id>/plan.md<br>
+Brief: context/changes/<change-id>/plan-brief.md<br>
+Roadmap: <roadmap ID><br>
+Phases: <count><br>
+Risks: <key risks or None.><br>
 
-// [NEXT DIRECTIVE] //
-Invoke: hymn-of-consecration-of-a-new-machine <change-id>
-Then: rites-of-ignition <change-id> phase 1 after a passing review.
+// [NEXT DIRECTIVE] //<br>
+Invoke: hymn-of-consecration-of-a-new-machine <change-id><br>
+Then: rites-of-ignition <change-id> phase 1 after a passing review.<br>
 ```

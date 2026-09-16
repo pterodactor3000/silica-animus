@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -48,12 +48,12 @@ The first token is a Change ID reference. Everything after it is freeform intent
 When no argument is provided, emit:
 
 ```text
-// [COMMISSION] :: [INPUT REQUIRED] //
-Transmit a kebab-case Change ID and optional intent.
+// [COMMISSION] :: [INPUT REQUIRED] //<br>
+Transmit a kebab-case Change ID and optional intent.<br>
 
-rites-of-commission oauth-login
-rites-of-commission oauth-login add Google sign-in for faster onboarding
-rites-of-commission @context/changes/oauth-login/
+rites-of-commission oauth-login<br>
+rites-of-commission oauth-login add Google sign-in for faster onboarding<br>
+rites-of-commission @context/changes/oauth-login/<br>
 ```
 
 Then wait.
@@ -81,17 +81,17 @@ Check all conditions before creating any file:
 On invalid ID, stop with:
 
 ```text
-// [COMMISSION] :: [FAILED] //
-Operation: validate Change ID
-Reason: "<id>" is not kebab-case. Use lowercase letters, digits, and single hyphens only, such as "oauth-login".
+// [COMMISSION] :: [FAILED] //<br>
+Operation: validate Change ID<br>
+Reason: "<id>" is not kebab-case. Use lowercase letters, digits, and single hyphens only, such as "oauth-login".<br>
 ```
 
 On collision, stop with:
 
 ```text
-// [COMMISSION] :: [FAILED] //
-Operation: reserve Change ID
-Reason: change "<id>" already exists at <path>. Pick a different Change ID or work inside the existing folder.
+// [COMMISSION] :: [FAILED] //<br>
+Operation: reserve Change ID<br>
+Reason: change "<id>" already exists at <path>. Pick a different Change ID or work inside the existing folder.<br>
 ```
 
 If `context/changes/` is absent, stop with `// [COMMISSION] :: [FAILED] //`, identify the missing parent, and direct the user to **rites-of-waking**. Do not create the parent structure here.
@@ -144,14 +144,14 @@ When `context/foundation/roadmap.md` exists, search it for the Change ID and rep
 After success, report:
 
 ```text
-// [COMMISSION] :: [SUMMARY] //
-Change ID: <change-id>
-Status: new
-Record: context/changes/<change-id>/change.md
-Created: <YYYY-MM-DD>
+// [COMMISSION] :: [SUMMARY] //<br>
+Change ID: <change-id><br>
+Status: new<br>
+Record: context/changes/<change-id>/change.md<br>
+Created: <YYYY-MM-DD><br>
 
-// [NEXT DIRECTIVE] //
-Invoke: rites-of-true-aim <change-id>
+// [NEXT DIRECTIVE] //<br>
+Invoke: rites-of-true-aim <change-id><br>
 ```
 
 Recommend **rites-of-true-aim** by default. Recommend discovery or framing first only when the user's intent clearly describes an unverified bug cause, ambiguous problem, or a feature needing substantial codebase investigation.

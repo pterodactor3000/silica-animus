@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -43,8 +43,8 @@ Use this skill when the user says "review code", "check this PR", "review my cha
 If review scope is unavailable, emit:
 
 ```text
-// [DIAGNOSTIC INTERROGATION] :: [INPUT REQUIRED] //
-Transmit:
+// [DIAGNOSTIC INTERROGATION] :: [INPUT REQUIRED] //<br>
+Transmit:<br>
 1. Staged diff, pull request, branch, or file paths.
 2. Optional review focus.
 ```
@@ -102,25 +102,25 @@ Then wait.
 
 In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text.
 
-Structure the review with these headers exactly. Line layout follows [Cogitation Output Conventions](../conventions.md): header alone on its line, one finding per following line.
+Structure the review with these headers exactly. Line layout follows [Cogitation Output Conventions](../conventions.md): `<br>` after every header and every finding.
 
 ```text
-// [DIAGNOSTIC INTERROGATION] :: [FINDINGS] //
+// [DIAGNOSTIC INTERROGATION] :: [FINDINGS] //<br>
 
-// [CRITICAL] //
-<file:line>: <finding>
+// [CRITICAL] //<br>
+<file:line>: <finding><br>
 
-// [WARNING] //
-<file:line>: <finding>
+// [WARNING] //<br>
+<file:line>: <finding><br>
 
-// [SUGGESTION] //
-<file:line>: <finding>
+// [SUGGESTION] //<br>
+<file:line>: <finding><br>
 
-// [VERDICT] //
-APPROVE | REQUEST CHANGES | NEEDS DISCUSSION: <one-line rationale>
+// [VERDICT] //<br>
+APPROVE | REQUEST CHANGES | NEEDS DISCUSSION: <one-line rationale><br>
 
-// [NEXT DIRECTIVE] //
-<single required human action, or `None: review disposition is complete.`>
+// [NEXT DIRECTIVE] //<br>
+<single required human action, or `None: review disposition is complete.`><br>
 ```
 
 Rules for output:

@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This litany's templates name the fields and sections. Line layout from that file always applies.
 
-- Begin substantial lifecycle messages with `// [WAR DOCTRINA ALPHA] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [WAR DOCTRINA ALPHA] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact procedural diction. State signal, evidence, decision, and consequence.
 - Gate each artifact write under `// [AWAITING CONFIRMATION] //`.
 - Never invoke another rite automatically.
@@ -38,8 +38,8 @@ If no concrete signal is supplied, request three to five recurring frictions and
 Ask one data question:
 
 ```text
-// [WAR DOCTRINA ALPHA] :: [DATA CONSTRAINT] //
-Transmit:
+// [WAR DOCTRINA ALPHA] :: [DATA CONSTRAINT] //<br>
+Transmit:<br>
 1. Mock, local, read-only, or non-sensitive data.
 2. Real company, customer, or production data.
 3. Unknown.
@@ -113,14 +113,14 @@ State the consequence of the selected route. Do not start another workflow unles
 Offer to save the final map:
 
 ```text
-// [WAR DOCTRINA ALPHA] :: [MAP READY] //
-Signals classified: <count>
-Recommended candidate: <candidate|none>
-Data constraint: <classification>
-Target: context/team/opportunity-map.md
+// [WAR DOCTRINA ALPHA] :: [MAP READY] //<br>
+Signals classified: <count><br>
+Recommended candidate: <candidate|none><br>
+Data constraint: <classification><br>
+Target: context/team/opportunity-map.md<br>
 
-// [AWAITING CONFIRMATION] //
-Approve write; provide another path; retain in chat only; or cancel.
+// [AWAITING CONFIRMATION] //<br>
+Approve write; provide another path; retain in chat only; or cancel.<br>
 ```
 
 Create the target directory only after explicit approval. Use this structure:
@@ -147,13 +147,13 @@ Create the target directory only after explicit approval. Use this structure:
 On completion:
 
 ```text
-// [WAR DOCTRINA ALPHA] :: [MAP SEALED] //
-Artifact: <path>
-Decision: <build|buy|complement|wait>
-Candidate: <name|none>
+// [WAR DOCTRINA ALPHA] :: [MAP SEALED] //<br>
+Artifact: <path><br>
+Decision: <build|buy|complement|wait><br>
+Candidate: <name|none><br>
 
-// [NEXT DIRECTIVE] //
-Follow selected next move when ready.
+// [NEXT DIRECTIVE] //<br>
+Follow selected next move when ready.<br>
 ```
 
 ## Guardrails

@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout), except confirmation gates. CI has no user available for decisions.
 
-- Begin substantial lifecycle messages with `// [PRIMUS ANALYTICUM INFINITUS] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [PRIMUS ANALYTICUM INFINITUS] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Never invoke interactive question tools.
 - Resolve ambiguity conservatively and record it in report.
 - Do not edit source code, tests, plans, or configuration.

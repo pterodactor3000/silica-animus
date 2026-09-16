@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -52,8 +52,8 @@ Skip for a small bug, isolated refactor, or narrow feature. Help frame and plan 
 3. If neither exists, issue this response and wait:
 
 ```text
-// [COGITATOR ARRAY] :: [AWAITING PRIMARY IMPULSE] //
-State the proposed work in your own words:
+// [COGITATOR ARRAY] :: [AWAITING PRIMARY IMPULSE] //<br>
+State the proposed work in your own words:<br>
 1. What is to be built or changed?
 2. Who experiences the problem?
 3. What notes, sketches, or constraints must the array ingest?
@@ -203,16 +203,16 @@ Before completing:
 Use this response shape:
 
 ```text
-// [COGITATOR ARRAY] :: [THOUGHT-SEQUENCE SEALED] //
-Project: <name>
-Context: <greenfield | brownfield>
-Completed phases: <list>
-Requirements drafted: <count>
-Quality status: <accepted | warned>
-Artifact: context/foundation/shape-notes.md
+// [COGITATOR ARRAY] :: [THOUGHT-SEQUENCE SEALED] //<br>
+Project: <name><br>
+Context: <greenfield | brownfield><br>
+Completed phases: <list><br>
+Requirements drafted: <count><br>
+Quality status: <accepted | warned><br>
+Artifact: context/foundation/shape-notes.md<br>
 
-// [NEXT DIRECTIVE] //
-Invoke: rites-of-reforging
+// [NEXT DIRECTIVE] //<br>
+Invoke: rites-of-reforging<br>
 ```
 
 ## Binding guardrails

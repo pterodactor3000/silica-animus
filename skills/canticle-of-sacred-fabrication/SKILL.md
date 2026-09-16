@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -67,8 +67,8 @@ Record every detected change for the audit comment and overview.
 After Step 5 overview, wait for chat reply. **Never use `AskQuestion`**: overview must stay visible.
 
 ```
-// [AWAITING CONFIRMATION] //
-Approve **<create | update>** for project "<name>"? Reply: `approve`, `skip`, or describe edits.
+// [AWAITING CONFIRMATION] //<br>
+Approve **<create | update>** for project "<name>"? Reply: `approve`, `skip`, or describe edits.<br>
 ```
 
 - Default is **no writes**: silence or ambiguity means skip.
@@ -76,40 +76,40 @@ Approve **<create | update>** for project "<name>"? Reply: `approve`, `skip`, or
 
 ## Output Format
 
-In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text (e.g. `[PTERODACTOR3000]` in audit comments). Line layout follows [Cogitation Output Conventions](../conventions.md): header alone, one row/block per line, never mash multi-item sections onto one line.
+In emitted output, **all characters between `[` and `]` must be UPPERCASE**: section headers, labels, and any dynamic bracket text (e.g. `[PTERODACTOR3000]` in audit comments). Line layout follows [Cogitation Output Conventions](../conventions.md): `<br>` after every header and every row or block.
 
 ### Overview (before approval: required)
 
 ```text
-// [SACRED FABRICATION] :: [OVERVIEW] //
-Mode: <create | update>
-Provider: <name>
-Project: <PRD project name>
-PRD: v<version>
-Roadmap slices: <slice count>
-Roadmap streams: <stream count>
+// [SACRED FABRICATION] :: [OVERVIEW] //<br>
+Mode: <create | update><br>
+Provider: <name><br>
+Project: <PRD project name><br>
+PRD: v<version><br>
+Roadmap slices: <slice count><br>
+Roadmap streams: <stream count><br>
 
-// [PROJECT] //
-Name: <from PRD frontmatter>
-Summary: <one line from Vision & Problem Statement>
-Description sections: <comma-separated section names to write, e.g. Vision, Success Criteria, User Stories, FR index>
+// [PROJECT] //<br>
+Name: <from PRD frontmatter><br>
+Summary: <one line from Vision & Problem Statement><br>
+Description sections: <comma-separated section names to write, e.g. Vision, Success Criteria, User Stories, FR index><br>
 
-// [MILESTONES] //
-<Stream letter or ordinal>: <Theme>: Chain: <F-01 → S-01 → …>
-  Scope: <one line from stream Note or derived from slice outcomes>
+// [MILESTONES] //<br>
+<Stream letter or ordinal>: <Theme>: Chain: <F-01 → S-01 → …><br>
+  Scope: <one line from stream Note or derived from slice outcomes><br>
 … one block per stream; or `None: roadmap has no Streams section.`
 
-// [CHANGES] :: [UPDATE MODE ONLY] //
-<field or milestone>: <what changed>: <why, from PRD/roadmap diff>
+// [CHANGES] :: [UPDATE MODE ONLY] //<br>
+<field or milestone>: <what changed>: <why, from PRD/roadmap diff><br>
 … or `None: already in sync.`
 
-// [PR AUDIT] :: [UPDATE MODE ONLY] //
-<PR #N>: linked issue <IDENTIFIER>: in scope: <yes | no>: <reason>
+// [PR AUDIT] :: [UPDATE MODE ONLY] //<br>
+<PR #N>: linked issue <IDENTIFIER>: in scope: <yes | no>: <reason><br>
 … or `No repository MCP.`
 … or `No linked PRs in scope.`
 
-// [AWAITING CONFIRMATION] //
-Approve **<create | update>** for project "<name>"? Reply: `approve`, `skip`, or describe edits.
+// [AWAITING CONFIRMATION] //<br>
+Approve **<create | update>** for project "<name>"? Reply: `approve`, `skip`, or describe edits.<br>
 ```
 
 Overview rules:
@@ -122,28 +122,28 @@ Overview rules:
 ### Summary (after execution)
 
 ```text
-// [FABRICATION SUMMARY] //
-Provider: <name>
-Mode: <create | update>
-Executed: <YYYY-MM-DD>
+// [FABRICATION SUMMARY] //<br>
+Provider: <name><br>
+Mode: <create | update><br>
+Executed: <YYYY-MM-DD><br>
 
-// [PROJECT] //
-<name>: <created | updated>: <provider identifier or URL if returned>
+// [PROJECT] //<br>
+<name>: <created | updated>: <provider identifier or URL if returned><br>
 
-// [MILESTONES] //
-<name>: <created | updated | unchanged>
+// [MILESTONES] //<br>
+<name>: <created | updated | unchanged><br>
 … or `None.`
 
-// [AUDIT COMMENTS] //
-<target>: posted
+// [AUDIT COMMENTS] //<br>
+<target>: posted<br>
 … or `None.`
 
-// [PR AUDIT COMMENTS] //
-<PR #N>: posted
+// [PR AUDIT COMMENTS] //<br>
+<PR #N>: posted<br>
 … or `None.`
 
-// [SKIPPED / FAILED] //
-<item>: <reason>
+// [SKIPPED / FAILED] //<br>
+<item>: <reason><br>
 … or `None.`
 ```
 

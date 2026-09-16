@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This hymn's scorecard format names the fields and sections. Line layout from that file always applies.
 
-- Begin substantial lifecycle messages with `// [CREDO OMNISSIAH] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [CREDO OMNISSIAH] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - State path, evidence, finding, and consequence in compact procedural diction.
 - Do not edit rule content. Reordering requires explicit user approval.
 - Never invoke a downstream rite automatically.
@@ -97,12 +97,12 @@ If ordering is weak, propose moved, retained, lowered, and removed sections. Do 
 Then request confirmation:
 
 ```text
-// [CREDO OMNISSIAH] :: [ORDERING PROPOSAL] //
-Target: <path>
-Proposed moves: <sections>
+// [CREDO OMNISSIAH] :: [ORDERING PROPOSAL] //<br>
+Target: <path><br>
+Proposed moves: <sections><br>
 
-// [AWAITING CONFIRMATION] //
-Reorder all sections; move critical rules only; show diff; or retain current order.
+// [AWAITING CONFIRMATION] //<br>
+Reorder all sections; move critical rules only; show diff; or retain current order.<br>
 ```
 
 Only after explicit approval may you move complete section blocks. Preserve all rule wording byte-for-byte. Apply one edit. Remind the user to test one structural change in a fresh agent session before making another.

@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -102,13 +102,13 @@ Do not put change-scoped work here. Research, plans, and reviews that belong to 
 Report all six artifacts, using `created` or `present` for each:
 
 ```text
-// [WAKING] :: [CONTEXT MANIFEST] //
-context/changes/                [created|present]
-context/changes/README.md       [created|present]
-context/archive/                [created|present]
-context/archive/README.md       [created|present]
-context/foundation/             [created|present]
-context/foundation/README.md    [created|present]
+// [WAKING] :: [CONTEXT MANIFEST] //<br>
+context/changes/                [created|present]<br>
+context/changes/README.md       [created|present]<br>
+context/archive/                [created|present]<br>
+context/archive/README.md       [created|present]<br>
+context/foundation/             [created|present]<br>
+context/foundation/README.md    [created|present]<br>
 ```
 
 Then state:

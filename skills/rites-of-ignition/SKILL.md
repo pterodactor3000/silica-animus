@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [MOTIVE IMPLEMENTATION] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [MOTIVE IMPLEMENTATION] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state plan step, verified result, mismatch, or required human confirmation.
 - Use `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [FINDINGS] //`, `// [AWAITING CONFIRMATION] //`, `// [<RITE>] :: [FAILED] //`, `// [<RITE>] :: [SUMMARY] //`, and `// [NEXT DIRECTIVE] //` where applicable.
 - Do not use em dashes in headers or generated chat output.
@@ -41,8 +41,8 @@ Accept:
 When no input is supplied, emit:
 
 ```text
-// [MOTIVE IMPLEMENTATION] :: [AWAITING PLAN] //
-Transmit a Change ID, optional phase number, or plan path.
+// [MOTIVE IMPLEMENTATION] :: [AWAITING PLAN] //<br>
+Transmit a Change ID, optional phase number, or plan path.<br>
 ```
 
 Then wait.
@@ -60,11 +60,11 @@ Before changing code:
 Emit:
 
 ```text
-// [MOTIVE IMPLEMENTATION] :: [PLAN LOADED] //
-Change: <change-id>
-Phase: <N and title>
-Progress: <completed>/<total>
-Next operation: <progress item>
+// [MOTIVE IMPLEMENTATION] :: [PLAN LOADED] //<br>
+Change: <change-id><br>
+Phase: <N and title><br>
+Progress: <completed>/<total><br>
+Next operation: <progress item><br>
 ```
 
 ## Implement a phase
@@ -85,14 +85,14 @@ Implement all required work for the current phase before moving onward. Reuse ex
 When repository reality materially conflicts with the plan, stop before adapting:
 
 ```text
-// [MOTIVE IMPLEMENTATION] :: [PLAN MISMATCH] //
-Phase: <N>
-Expected: <plan statement>
-Observed: <repository evidence>
-Impact: <why intent, safety, or verification changes>
+// [MOTIVE IMPLEMENTATION] :: [PLAN MISMATCH] //<br>
+Phase: <N><br>
+Expected: <plan statement><br>
+Observed: <repository evidence><br>
+Impact: <why intent, safety, or verification changes><br>
 
-// [AWAITING CONFIRMATION] //
-Choose: adapt and continue; skip this work; or stop for rites-of-true-aim replanning.
+// [AWAITING CONFIRMATION] //<br>
+Choose: adapt and continue; skip this work; or stop for rites-of-true-aim replanning.<br>
 ```
 
 Do not proceed until the user chooses. Record a chosen adaptation in the plan only when it changes the plan's durable contract and the user approved it.
@@ -110,16 +110,16 @@ After implementation:
 For each phase with passing automated verification, pause for manual verification:
 
 ```text
-// [MOTIVE IMPLEMENTATION] :: [MANUAL VERIFICATION REQUIRED] //
-Phase: <N>
-Automated verification: passed
-Completed checks:
+// [MOTIVE IMPLEMENTATION] :: [MANUAL VERIFICATION REQUIRED] //<br>
+Phase: <N><br>
+Automated verification: passed<br>
+Completed checks:<br>
 - <automated command or assertion>
-Manual checks required:
+Manual checks required:<br>
 - <manual criterion>
 
-// [AWAITING CONFIRMATION] //
-Confirm manual verification, report failure, or request plan revision.
+// [AWAITING CONFIRMATION] //<br>
+Confirm manual verification, report failure, or request plan revision.<br>
 ```
 
 Do not check off manual criteria until the user confirms them.
@@ -147,13 +147,13 @@ Never infer issue references from branch names, filenames, or Change IDs.
 When a next phase exists, report:
 
 ```text
-// [MOTIVE IMPLEMENTATION] :: [PHASE SEALED] //
-Phase: <N>
-Commit: <short SHA or none>
-Progress: <completed>/<total>
+// [MOTIVE IMPLEMENTATION] :: [PHASE SEALED] //<br>
+Phase: <N><br>
+Commit: <short SHA or none><br>
+Progress: <completed>/<total><br>
 
-// [AWAITING CONFIRMATION] //
-Choose: continue to Phase <N+1>; clear context then resume; or inspect the completed phase.
+// [AWAITING CONFIRMATION] //<br>
+Choose: continue to Phase <N+1>; clear context then resume; or inspect the completed phase.<br>
 ```
 
 If the user asks to run multiple phases consecutively, continue without the between-phase gate.
@@ -172,15 +172,15 @@ When every progress row is complete:
 Emit:
 
 ```text
-// [MOTIVE IMPLEMENTATION] :: [IMPLEMENTATION SEALED] //
-Change: <change-id>
-Phases: <completed>/<total>
-Files changed: <key paths>
-Plan: context/changes/<change-id>/plan.md
-Status: implemented
+// [MOTIVE IMPLEMENTATION] :: [IMPLEMENTATION SEALED] //<br>
+Change: <change-id><br>
+Phases: <completed>/<total><br>
+Files changed: <key paths><br>
+Plan: context/changes/<change-id>/plan.md<br>
+Status: implemented<br>
 
-// [NEXT DIRECTIVE] //
-Recommend hymn-of-engine-commencement <change-id> for implementation review, hymn-of-prevention-of-malfunction for convention code review, hymn-of-consecration-of-a-new-machine only when the plan changes, or stop.
+// [NEXT DIRECTIVE] //<br>
+Recommend hymn-of-engine-commencement <change-id> for implementation review, hymn-of-prevention-of-malfunction for convention code review, hymn-of-consecration-of-a-new-machine only when the plan changes, or stop.<br>
 ```
 
 ## Guardrails

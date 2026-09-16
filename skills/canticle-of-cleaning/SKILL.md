@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -78,8 +78,8 @@ Post the full `// [CLEANING] :: [OVERVIEW <CATEGORY>] //` block: every issue wit
 One line at the bottom:
 
 ```
-// [AWAITING CONFIRMATION] //
-Approve **<action>** for all <N> issues above? Reply: `approve all`, `skip`, or list IDs to include/exclude.
+// [AWAITING CONFIRMATION] //<br>
+Approve **<action>** for all <N> issues above? Reply: `approve all`, `skip`, or list IDs to include/exclude.<br>
 ```
 
 Then **end the turn**. No tools. No `AskQuestion`. Wait for the user's next message.
@@ -105,18 +105,18 @@ In emitted output, **all characters between `[` and `]` must be UPPERCASE**: sec
 Show this first. Counts only. One labeled field per line. No per-issue detail here: that goes in category overviews.
 
 ```text
-// [FINDINGS] //
-Provider: <name>
-Scope: <team | project>
-Scanned total: <N>
-Scanned active: <M>
-Duplicates: <N>
-Unassigned: <N>
-Missing AC: <N>
-Missing milestone: <N>
-Stale: <N>
-Already clean: <one line>
-Proposed: <comma-separated actions with counts, or `No changes needed.`>
+// [FINDINGS] //<br>
+Provider: <name><br>
+Scope: <team | project><br>
+Scanned total: <N><br>
+Scanned active: <M><br>
+Duplicates: <N><br>
+Unassigned: <N><br>
+Missing AC: <N><br>
+Missing milestone: <N><br>
+Stale: <N><br>
+Already clean: <one line><br>
+Proposed: <comma-separated actions with counts, or `No changes needed.`><br>
 ```
 
 Then **in the same reply**, if the first category with N > 0 is duplicates, post its overview immediately below findings. Otherwise post the first non-empty category overview. Do not split findings and first overview across turns.
@@ -131,20 +131,20 @@ Findings rules:
 **Must be visible chat text**, not a tool prompt. One block per category turn. Each issue starts on its own line; `What:`, `Flag:`, `State:`, and `Milestone:` indent under it.
 
 ```text
-// [OVERVIEW] :: [<CATEGORY NAME>] //
-Action: <what will happen if approved, e.g. "Add label needs-assignee">
+// [OVERVIEW] :: [<CATEGORY NAME>] //<br>
+Action: <what will happen if approved, e.g. "Add label needs-assignee"><br>
 
-<IDENTIFIER>: <short plain title, not raw tracker slug>
-  What: <one line: what this task delivers>
-  Flag: <why this issue is listed>
-  State: <status or None.>
-  Milestone: <name or None.>
+<IDENTIFIER>: <short plain title, not raw tracker slug><br>
+  What: <one line: what this task delivers><br>
+  Flag: <why this issue is listed><br>
+  State: <status or None.><br>
+  Milestone: <name or None.><br>
 
-<IDENTIFIER>: <short plain title>
-  What: <one line>
-  Flag: <why listed>
-  State: <status or None.>
-  Milestone: <name or None.>
+<IDENTIFIER>: <short plain title><br>
+  What: <one line><br>
+  Flag: <why listed><br>
+  State: <status or None.><br>
+  Milestone: <name or None.><br>
 … cap at 20; append `… and N more.`
 ```
 
@@ -161,62 +161,62 @@ Overview rules:
 Example (full turn: this is the entire assistant reply for that category):
 
 ```text
-// [FINDINGS] //
-Provider: Linear
-Scope: Tech Heresy
-Scanned total: 24
-Scanned active: 5
-Duplicates: 0
-Unassigned: 5
-Missing AC: 0
-Missing milestone: 0
-Stale: 0
-Already clean: duplicates closed; AC tagged; milestones set; updated yesterday
-Proposed: needs-assignee (5)
+// [FINDINGS] //<br>
+Provider: Linear<br>
+Scope: Tech Heresy<br>
+Scanned total: 24<br>
+Scanned active: 5<br>
+Duplicates: 0<br>
+Unassigned: 5<br>
+Missing AC: 0<br>
+Missing milestone: 0<br>
+Stale: 0<br>
+Already clean: duplicates closed; AC tagged; milestones set; updated yesterday<br>
+Proposed: needs-assignee (5)<br>
 
-// [OVERVIEW] :: [NEEDS-ASSIGNEE] //
-Action: Add label needs-assignee
+// [OVERVIEW] :: [NEEDS-ASSIGNEE] //<br>
+Action: Add label needs-assignee<br>
 
-TEC-19: Square UI containers
-  What: Squared corners on every screen: visual-only restyle
-  Flag: no assignee
-  State: Todo
-  Milestone: Polish & theming
+TEC-19: Square UI containers<br>
+  What: Squared corners on every screen: visual-only restyle<br>
+  Flag: no assignee<br>
+  State: Todo<br>
+  Milestone: Polish & theming<br>
 
-TEC-20: Dashboard tile style
-  What: Themed header strip and uniform handout tiles on dashboard
-  Flag: no assignee
-  State: Todo
-  Milestone: Polish & theming
+TEC-20: Dashboard tile style<br>
+  What: Themed header strip and uniform handout tiles on dashboard<br>
+  Flag: no assignee<br>
+  State: Todo<br>
+  Milestone: Polish & theming<br>
 
-// [AWAITING CONFIRMATION] //
-Approve **needs-assignee** for all 5 issues above? Reply: `approve all`, `skip`, or list IDs.
+// [AWAITING CONFIRMATION] //<br>
+Approve **needs-assignee** for all 5 issues above? Reply: `approve all`, `skip`, or list IDs.<br>
 ```
 
 ### Summary (after execution)
 
 ```text
-// [CLEANING SUMMARY] //
-Provider: <name>
-Approved: <categories>
-Executed: <YYYY-MM-DD>
+// [CLEANING SUMMARY] //<br>
+Provider: <name><br>
+Approved: <categories><br>
+Executed: <YYYY-MM-DD><br>
 
-// [CLOSED DUPLICATES] //
-<IDENTIFIER> → closed as duplicate of <CANONICAL_ID>
+// [CLOSED DUPLICATES] //<br>
+<IDENTIFIER> → closed as duplicate of <CANONICAL_ID><br>
 … or `None.`
 
-// [TAGGED] //
-<IDENTIFIER>: added: <label1>, <label2>
+// [TAGGED] //<br>
+<IDENTIFIER>: added: <label1>, <label2><br>
 … or `None.`
 
-// [SKIPPED / FAILED] //
-<IDENTIFIER>: <reason>
+// [SKIPPED / FAILED] //<br>
+<IDENTIFIER>: <reason><br>
 … or `None.`
 ```
 
 Output rules (plan + summary):
 
-- Follow [Cogitation Output Conventions](../conventions.md) line layout: header alone, one issue per line, no mashed lists.
+- Follow [Cogitation Output Conventions](../conventions.md) line layout: `<br>` after every header and every issue.
 - Use human identifiers (`ENG-123`, `#42`), not UUIDs.
 - Cap each section at **20 items**; append `… and N more.` when truncated.
 - Do not invent issues or actions: only report MCP data and confirmed results.

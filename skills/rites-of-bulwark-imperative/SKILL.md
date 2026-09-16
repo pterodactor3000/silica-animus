@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This rite's state and handoff templates name the fields and sections. Line layout from that file always applies.
 
-- Begin substantial lifecycle messages with `// [BULWARK IMPERATIVE] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [BULWARK IMPERATIVE] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - State evidence, risk, rollout status, and next handoff in compact procedural diction.
 - Gate guide creation and every guide update under `// [AWAITING CONFIRMATION] //`.
 - Stop at each downstream handoff. Never invoke another rite automatically.
@@ -116,14 +116,14 @@ Create three to five phases ordered by risk and cost. Typical phases:
 Present brief and rollout for confirmation:
 
 ```text
-// [BULWARK IMPERATIVE] :: [ROLLOUT READY] //
-Test base: <none|sparse|meaningful>
-Risks: <count>
-Proposed phases: <ordered names>
-Target: context/foundation/test-plan.md
+// [BULWARK IMPERATIVE] :: [ROLLOUT READY] //<br>
+Test base: <none|sparse|meaningful><br>
+Risks: <count><br>
+Proposed phases: <ordered names><br>
+Target: context/foundation/test-plan.md<br>
 
-// [AWAITING CONFIRMATION] //
-Approve guide; revise risks; revise phases; or cancel.
+// [AWAITING CONFIRMATION] //<br>
+Approve guide; revise risks; revise phases; or cancel.<br>
 ```
 
 After approval, create `context/foundation/` when needed and write:
@@ -159,14 +159,14 @@ For current phase, inspect the mapped change folder:
 Before each handoff, reconcile stale state only after approval. Print:
 
 ```text
-// [BULWARK IMPERATIVE] :: [HANDOFF READY] //
-Rollout phase: <N and name>
-Status: <status>
-Next rite: <name>
-Reason: <on-disk evidence>
+// [BULWARK IMPERATIVE] :: [HANDOFF READY] //<br>
+Rollout phase: <N and name><br>
+Status: <status><br>
+Next rite: <name><br>
+Reason: <on-disk evidence><br>
 
-// [NEXT DIRECTIVE] //
-Run: <exact invocation>
+// [NEXT DIRECTIVE] //<br>
+Run: <exact invocation><br>
 ```
 
 Stop after handoff. Do not execute the next rite.

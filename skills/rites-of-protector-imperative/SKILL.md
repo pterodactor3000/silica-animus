@@ -24,7 +24,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply [Cogitation Output Conventions](../conventions.md) (including line layout) to every chat message. This rite's templates name the fields and sections. Line layout from that file always applies.
 
-- Begin substantial lifecycle messages with `// [PROTECTOR IMPERATIVE] :: [<PHASE>] //`. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin substantial lifecycle messages with `// [PROTECTOR IMPERATIVE] :: [<PHASE>] //`. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - State phase, behavior, verification result, and required confirmation in compact procedural diction.
 - Gate commits, progress-changing writes, and material plan changes under `// [AWAITING CONFIRMATION] //`.
 - Never invoke another rite automatically.
@@ -36,8 +36,8 @@ Accept `<change-id> [phase N]` or a direct `plan.md` path. Refuse plans under `c
 When no plan is supplied:
 
 ```text
-// [PROTECTOR IMPERATIVE] :: [INPUT REQUIRED] //
-Transmit:
+// [PROTECTOR IMPERATIVE] :: [INPUT REQUIRED] //<br>
+Transmit:<br>
 1. Change ID, optional phase number, or plan path.
 ```
 
@@ -120,13 +120,13 @@ Before proposing a commit:
 Present:
 
 ```text
-// [PROTECTOR IMPERATIVE] :: [PHASE SEALED] //
-Phase: <N>
-Progress: <completed>/<total>
-Commit: <short SHA|none>
+// [PROTECTOR IMPERATIVE] :: [PHASE SEALED] //<br>
+Phase: <N><br>
+Progress: <completed>/<total><br>
+Commit: <short SHA|none><br>
 
-// [AWAITING CONFIRMATION] //
-Continue; clear context and resume; inspect phase; or stop.
+// [AWAITING CONFIRMATION] //<br>
+Continue; clear context and resume; inspect phase; or stop.<br>
 ```
 
 ## Completion
@@ -138,14 +138,14 @@ When every Progress row is complete:
 3. If needed, separately commit the plan and change-record closeout.
 
 ```text
-// [PROTECTOR IMPERATIVE] :: [IMPLEMENTATION SEALED] //
-Change: <change-id>
-Phases: <completed>/<total>
-Tests: <key paths>
-Status: implemented
+// [PROTECTOR IMPERATIVE] :: [IMPLEMENTATION SEALED] //<br>
+Change: <change-id><br>
+Phases: <completed>/<total><br>
+Tests: <key paths><br>
+Status: implemented<br>
 
-// [NEXT DIRECTIVE] //
-Invoke: hymn-of-engine-commencement <change-id>
+// [NEXT DIRECTIVE] //<br>
+Invoke: hymn-of-engine-commencement <change-id><br>
 ```
 
 ## Guardrails

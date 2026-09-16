@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -52,10 +52,10 @@ Do not use when the user is still exploring the problem and has no notes. Direct
 3. If it does not, emit:
 
    ```text
-   // [REFORGING] :: [INPUT REQUIRED] //
-   Source record unavailable: <path>
+   // [REFORGING] :: [INPUT REQUIRED] //<br>
+   Source record unavailable: <path><br>
 
-   Transmit:
+   Transmit:<br>
    1. Raw product or change notes.
    2. A replacement note path.
    3. `discovery` to begin product discovery.
@@ -83,11 +83,11 @@ For brownfield input, also require a `## Current System` section as part of the 
 If the score is below 2, name every missing signal and its consequence, then emit:
 
 ```text
-// [REFORGING] :: [INPUT DEFICIENT] //
-<missing signals and consequences>
+// [REFORGING] :: [INPUT DEFICIENT] //<br>
+<missing signals and consequences><br>
 
-// [AWAITING CONFIRMATION] //
-Choose `discovery`, `proceed with TODOs`, or `cancel`.
+// [AWAITING CONFIRMATION] //<br>
+Choose `discovery`, `proceed with TODOs`, or `cancel`.<br>
 ```
 
 Proceed only on explicit `proceed with TODOs`.
@@ -157,16 +157,16 @@ For a versioned save, calculate the next number from existing `prd-v*.md` files 
 After a successful write, report:
 
 ```text
-// [REFORGING MANIFEST] //
-Project: <project>
-Context: <greenfield | brownfield>
-Artifact: <path>
-Schema sections: <present>/<required>
-Open questions: <count>
-Status: draft
+// [REFORGING MANIFEST] //<br>
+Project: <project><br>
+Context: <greenfield | brownfield><br>
+Artifact: <path><br>
+Schema sections: <present>/<required><br>
+Open questions: <count><br>
+Status: draft<br>
 
-// [FORWARD TECHNICAL CONSIDERATIONS] //
-<captured items, or None.>
+// [FORWARD TECHNICAL CONSIDERATIONS] //<br>
+<captured items, or None.><br>
 ```
 
 State which sections are complete and which contain TODOs. Then emit `// [NEXT DIRECTIVE] //`: for greenfield recommend `Invoke: litany-of-noospheric-binding`; for brownfield recommend `Invoke: hymn-of-core-scanning`. Do not invoke another workflow automatically.

@@ -22,7 +22,7 @@ Then emit the applicable lifecycle header. Never omit, move, alter, or repeat th
 
 Apply this protocol to every message emitted in chat. It applies only to agent chat output: do not alter generated artifacts, external issue or pull-request payloads, HTML markers, or parser-required schemas.
 
-- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. The line after every `// [...] //` header must start on a new line: never place body text on the same line as the header.
+- Begin each substantial lifecycle message with `// [<RITE>] :: [<PHASE>] //`. All text between `[` and `]` is uppercase. End every `// [...] //` header and every labeled field with `<br>`. Chat markdown joins a plain newline into one paragraph.
 - Use compact, procedural Cogitation Unit diction: state verified inputs, status, action, and result. Do not add decorative roleplay or obscure required actions.
 - Use named sections where applicable: `// [<RITE>] :: [ANALYSIS] //`, `// [<RITE>] :: [PREVIEW] //`, `// [<RITE>] :: [FINDINGS] //`, `// [<RITE>] :: [SUMMARY] //`, `// [<RITE>] :: [FAILED] //`, and `// [NEXT DIRECTIVE] //`.
 - Place every write approval in `// [AWAITING CONFIRMATION] //`, preserving the existing command words such as `approve`, `skip`, `yes`, and `no`.
@@ -73,8 +73,8 @@ Use these evidence sources:
 Present the detected stack under `// [CORE SCAN] :: [DETECTED STACK] //`, then ask:
 
 ```text
-// [AWAITING CONFIRMATION] //
-Confirm detected stack or transmit corrections. Corrections apply only to this run.
+// [AWAITING CONFIRMATION] //<br>
+Confirm detected stack or transmit corrections. Corrections apply only to this run.<br>
 ```
 
 Then wait.
@@ -117,7 +117,7 @@ Pass when official, current, version-aligned documentation exists.
 Use this matrix:
 
 ```text
-// [CORE SCAN] :: [READINESS MATRIX] //
+// [CORE SCAN] :: [READINESS MATRIX] //<br>
 | Component | Contracts | Conventions | Familiarity | Documentation | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | <component> | pass | pass | pass | pass | ready |
@@ -188,11 +188,11 @@ gates_failed: <number>
 ## Completion response
 
 ```text
-// [CORE SCAN] :: [DIAGNOSTIC SEALED] //
-Project: <name>
-Readiness: <verdict>
-Assessment: <path>
-Compensation rules: <count>
+// [CORE SCAN] :: [DIAGNOSTIC SEALED] //<br>
+Project: <name><br>
+Readiness: <verdict><br>
+Assessment: <path><br>
+Compensation rules: <count><br>
 ```
 
 Stop after reporting. Emit `// [NEXT DIRECTIVE] //` with `Invoke: hymn-of-clear-thought`. Do not modify instruction files automatically and do not invoke subsequent workflows.
